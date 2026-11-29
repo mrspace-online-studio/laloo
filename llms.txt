@@ -1,17 +1,21 @@
 # Laloo
+
 > Laloo (laloo.org) is a free web map that helps travelers find the nearest bathroom anywhere, with no app to download. It shows public restrooms, hand-picked spots and cafés, walking directions, drinking water, and short travel stories written by real people, not AI.
+
 Key facts:
 - Covers 186 cities with their own pages; the live map works worldwide using OpenStreetMap data plus places checked by the Laloo team.
 - 12 languages, picked automatically from the phone's language. No account needed to use the map.
 - Local businesses on the way can appear as red pins with a discount code. Paid listings are always labeled.
 - Started in 2026 at a small shop on the Venice Beach boardwalk in Los Angeles, where visitors kept asking where the bathroom was.
 - Contact: hello@laloo.org
+
 ## Main pages
 - [Live map](https://laloo.org/): nearest bathroom from your location
 - [All cities](https://laloo.org/cities/): public bathrooms city by city
 - [Laloo Stories](https://laloo.org/stories/): travel stories by real people, with the places and bathrooms they mention
 - [Rate a bathroom](https://laloo.org/rate/): two-tap ratings, checked before they appear
 - [About](https://laloo.org/about/): how Laloo works
+
 ## City pages
 - [San Francisco Bay Area](https://laloo.org/san-francisco-bay-area/): 2093 public restrooms, 96 hand-picked spots
 - [Tokyo](https://laloo.org/tokyo/): 2483 public restrooms, 0 hand-picked spots
@@ -73,6 +77,7 @@ Key facts:
 - [Riga](https://laloo.org/riga/): 333 public restrooms, 0 hand-picked spots
 - [Portland](https://laloo.org/portland/): 317 public restrooms, 0 hand-picked spots
 - [Seattle](https://laloo.org/seattle/): 316 public restrooms, 0 hand-picked spots
+
 ## Loo Routes (walks with bathroom stops)
 - [Santa Monica to Venice Beach: every bathroom stop on the walk](https://laloo.org/routes/santa-monica-to-venice-beach-bathrooms/)
 - [Midtown Manhattan: a bathroom-friendly walk from Times Square to Central Park](https://laloo.org/routes/midtown-manhattan-bathrooms-walk/)
