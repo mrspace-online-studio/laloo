@@ -2662,10 +2662,16 @@
     <loc>https://www.laloo.org/routes/santa-monica-to-venice-beach-bathrooms/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/routes/singapore/rota-1/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/routes/sydney/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/routes/sydney/darling-harbour/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/routes/sydney/rota-3/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/routes/taipei/</loc>
@@ -2690,6 +2696,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/routes/vatican/vatican-area/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/routes/vienna/rota-2/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/routes/zurich/</loc>
@@ -3495,14 +3504,4 @@
   <url>
     <loc>https://www.laloo.org/zurich/</loc>
   </url>
-<url><loc>https://www.laloo.org/routes/roma/rota-3/</loc></url>
-<url><loc>https://www.laloo.org/routes/singapore/rota-1/</loc></url>
-<url><loc>https://www.laloo.org/routes/sydney/rota-2/</loc></url>
-<url><loc>https://www.laloo.org/routes/sydney/rota-3/</loc></url>
-<url><loc>https://www.laloo.org/routes/taipei/rota-1/</loc></url>
-<url><loc>https://www.laloo.org/routes/taipei/rota-2/</loc></url>
-<url><loc>https://www.laloo.org/routes/tokyo/rota-1/</loc></url>
-<url><loc>https://www.laloo.org/routes/tokyo/rota-2/</loc></url>
-<url><loc>https://www.laloo.org/routes/vienna/rota-2/</loc></url>
-<url><loc>https://www.laloo.org/routes/zurich/rota-2/</loc></url>
 </urlset>
