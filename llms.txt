@@ -17,12 +17,12 @@ Key facts:
 - [About](https://laloo.org/about/): how Laloo works
 
 ## City pages
-- [San Francisco Bay Area](https://laloo.org/san-francisco-bay-area/): 2099 public restrooms, 96 hand-picked spots
+- [San Francisco Bay Area](https://laloo.org/san-francisco-bay-area/): 2101 public restrooms, 96 hand-picked spots
 - [Tokyo](https://laloo.org/tokyo/): 2489 public restrooms, 0 hand-picked spots
 - [Nairobi](https://laloo.org/nairobi/): 2211 public restrooms, 0 hand-picked spots
 - [Los Angeles](https://laloo.org/los-angeles/): 1184 public restrooms, 118 hand-picked spots
-- [Paris](https://laloo.org/paris/): 1208 public restrooms, 96 hand-picked spots
-- [Moscow](https://laloo.org/moscow/): 1385 public restrooms, 0 hand-picked spots
+- [Paris](https://laloo.org/paris/): 1209 public restrooms, 96 hand-picked spots
+- [Moscow](https://laloo.org/moscow/): 1386 public restrooms, 0 hand-picked spots
 - [New York City](https://laloo.org/new-york/): 779 public restrooms, 96 hand-picked spots
 - [Taipei](https://laloo.org/taipei/): 1249 public restrooms, 0 hand-picked spots
 - [Sydney](https://laloo.org/sydney/): 1161 public restrooms, 0 hand-picked spots
@@ -57,26 +57,26 @@ Key facts:
 - [Sapporo](https://laloo.org/sapporo/): 478 public restrooms, 0 hand-picked spots
 - [Brisbane](https://laloo.org/brisbane/): 459 public restrooms, 0 hand-picked spots
 - [Guangzhou](https://laloo.org/guangzhou/): 458 public restrooms, 0 hand-picked spots
+- [Izmir](https://laloo.org/izmir/): 43 public restrooms, 83 hand-picked spots
 - [Cape Town](https://laloo.org/cape-town/): 456 public restrooms, 0 hand-picked spots
-- [Izmir](https://laloo.org/izmir/): 40 public restrooms, 83 hand-picked spots
 - [Auckland](https://laloo.org/auckland/): 447 public restrooms, 0 hand-picked spots
 - [Bangkok](https://laloo.org/bangkok/): 446 public restrooms, 0 hand-picked spots
 - [Barcelona](https://laloo.org/barcelona/): 445 public restrooms, 0 hand-picked spots
 - [Toronto](https://laloo.org/toronto/): 427 public restrooms, 0 hand-picked spots
 - [Prague](https://laloo.org/prague/): 420 public restrooms, 0 hand-picked spots
-- [Milan](https://laloo.org/milan/): 412 public restrooms, 0 hand-picked spots
+- [Milan](https://laloo.org/milan/): 413 public restrooms, 0 hand-picked spots
 - [Copenhagen](https://laloo.org/copenhagen/): 406 public restrooms, 0 hand-picked spots
 - [Helsinki](https://laloo.org/helsinki/): 401 public restrooms, 0 hand-picked spots
 - [Lisbon](https://laloo.org/lisbon/): 393 public restrooms, 0 hand-picked spots
 - [Madrid](https://laloo.org/madrid/): 372 public restrooms, 0 hand-picked spots
 - [Hamburg](https://laloo.org/hamburg/): 371 public restrooms, 0 hand-picked spots
-- [Frankfurt](https://laloo.org/frankfurt/): 356 public restrooms, 0 hand-picked spots
-- [Montreal](https://laloo.org/montreal/): 344 public restrooms, 0 hand-picked spots
+- [Frankfurt](https://laloo.org/frankfurt/): 357 public restrooms, 0 hand-picked spots
 - [Stockholm](https://laloo.org/stockholm/): 344 public restrooms, 0 hand-picked spots
 - [Lima](https://laloo.org/lima/): 334 public restrooms, 0 hand-picked spots
 - [Riga](https://laloo.org/riga/): 333 public restrooms, 0 hand-picked spots
-- [Seattle](https://laloo.org/seattle/): 322 public restrooms, 0 hand-picked spots
+- [Seattle](https://laloo.org/seattle/): 323 public restrooms, 0 hand-picked spots
 - [Portland](https://laloo.org/portland/): 317 public restrooms, 0 hand-picked spots
+- [Santiago](https://laloo.org/santiago/): 309 public restrooms, 0 hand-picked spots
 
 ## Loo Routes (walks with bathroom stops)
 - [Santa Monica to Venice Beach: every bathroom stop on the walk](https://laloo.org/routes/santa-monica-to-venice-beach-bathrooms/)
