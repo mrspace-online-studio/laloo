@@ -165,7 +165,12 @@ function showLogin(){ $("#app").hidden = true; $("#offline").hidden = true; $("#
 function showOffline(){ $("#app").hidden = true; $("#login").hidden = true; $("#offline").hidden = false; }
 async function showApp(){
   const me = await db("admins?select=email");
-  if (!me.length){ $("#lerr").textContent = "Bu hesap yönetici değil."; logout(); return; }
+  if (!me.length){
+    // Sadece görüntüleme yetkili ekip üyesi: ekip portalına gider
+    let role = null; try{ role = await db("rpc/laloo_team_role", "POST", {}); }catch(e){}
+    if (role === "viewer"){ location.replace("/team/"); return; }
+    $("#lerr").textContent = "Bu hesap yönetici değil."; logout(); return;
+  }
   $("#login").hidden = true; $("#offline").hidden = true; $("#app").hidden = false;
   $("#who").textContent = S.email || "";
   await loadCities();
@@ -717,6 +722,11 @@ async function set(){
     <div class="card">${STANDALONE ? `<p class="note" style="margin:0">Bu ayar tarayıcıya kaydedilir. Ana ekran uygulamasının hafızası tarayıcıdan ayrı olduğu için burada işe yaramaz. Haritayı hangi tarayıcıda açıyorsan (Safari, Chrome) orada laloo.org/admin.html'i aç ve giriş ekranındaki "Bu cihazı istatistiğe sayma" düğmesine bas.</p>` : `<div class="row"><span>${off ? "✅ Bu cihaz istatistiklere <b>sayılmıyor</b>." : "Bu cihaz şu an istatistiklere sayılıyor."}</span>
       <button class="b ${off ? "" : "p"}" id="nt">${off ? "Tekrar say" : "Bu cihazı sayma"}</button></div>
       <p class="hint">Senin ve çalışanların telefonlarında laloo.org/admin.html'i bir kez açıp bu düğmeye basın. Giriş yapmaya gerek yok, düğme giriş ekranının altında da var.</p>`}</div>
+    <h2>Ekip (sadece görüntüleme)</h2>
+    <div class="card"><p class="hint" style="margin-top:0">Yeni ekip arkadaşına link gönder. Linkten girip kendi e-postasını ve şifresini seçer; siteyi, kodu, tasarımı ve işlerin durumunu görür, hiçbir şeyi değiştiremez. Her link bir kişi içindir ve 14 gün geçerlidir.</p>
+      <div class="row"><button class="b p" id="vinv">Görüntüleme linki oluştur</button><a class="b" href="/team/" target="_blank" rel="noopener">Ekip portalını aç</a></div>
+      <div id="vout" style="margin-top:10px"></div>
+      <div id="vlist" style="margin-top:10px"></div></div>
     <h2>Şehir linki ve QR</h2>
     <div class="card"><p class="hint" style="margin-top:0">Otel, hostel ve belediye maillerinde kullan. Tıklayan doğrudan o şehrin sayfasına düşer, kaynak (ref) ölçümde görünür.</p>
       <div class="row"><select id="qc" style="max-width:260px"></select><input id="qr_ref" value="mail" style="max-width:160px" placeholder="kaynak, ör. hostel-mail"></div>
@@ -730,6 +740,7 @@ async function set(){
     </table></div>
     <p class="hint">Yeni şehir eklemek için bana şehir adını söylemen yeterli, sınırlarını ben hazırlarım.</p>`;
   cityQr();
+  viewers();
   if ($("#nt")) $("#nt").onclick = () => { try{ off ? localStorage.removeItem("laloo_notrack") : localStorage.setItem("laloo_notrack", "1"); }catch(e){} toast(off ? "Bu cihaz tekrar sayılıyor" : "Bu cihaz artık sayılmıyor"); set(); };
   $("#wipe").onclick = async () => {
     if (!confirm("Tüm ölçüm kayıtları kalıcı olarak silinsin mi?")) return;
@@ -739,6 +750,31 @@ async function set(){
     const c = cities.find(x => x.id === b.dataset.ct);
     await db(`cities?id=eq.${c.id}`, "PATCH", { active: !c.active }); await loadCities(); set();
   });
+}
+
+// ---------- EKİP GÖRÜNTÜLEYİCİLERİ ----------
+async function viewers(){
+  const need = `<p class="hint">Bu bölüm için Supabase'de laloo_viewer.sql bir kez çalıştırılmalı.</p>`;
+  const list = async () => {
+    let rows;
+    try{ rows = await db("rpc/laloo_viewer_list", "POST", {}); }catch(e){ $("#vlist").innerHTML = need; return; }
+    $("#vlist").innerHTML = rows.length ? `<div class="tbl"><table><tr><th>Kişi</th><th>Katıldı</th><th></th></tr>${rows.map(v =>
+      `<tr><td>${esc(v.email)}</td><td>${esc(String(v.created_at).slice(0, 10))}</td><td><button class="b r" data-vr="${esc(v.user_id)}">Erişimi kaldır</button></td></tr>`).join("")}</table></div>`
+      : `<p class="hint">Henüz kimse katılmadı.</p>`;
+    document.querySelectorAll("[data-vr]").forEach(b => b.onclick = async () => {
+      if (!b.dataset.sure){ b.dataset.sure = 1; b.textContent = "Emin misin?"; return; }
+      try{ await db("rpc/laloo_remove_viewer", "POST", { p_user:b.dataset.vr }); toast("Erişim kaldırıldı"); list(); }catch(e){ toast(e.message); }
+    });
+  };
+  $("#vinv").onclick = async () => {
+    let t;
+    try{ t = await db("rpc/laloo_create_viewer_invite", "POST", {}); }catch(e){ $("#vout").innerHTML = need; return; }
+    const u = "https://laloo.org/team/?invite=" + encodeURIComponent(t);
+    $("#vout").innerHTML = `<label>Davet linki (tek kişilik, 14 gün)<input readonly id="vurl" value="${esc(u)}"></label>
+      <div class="row" style="margin-top:8px"><button class="b p" id="vcp">Linki kopyala</button></div>`;
+    $("#vcp").onclick = () => { try{ navigator.clipboard.writeText(u); toast("Link kopyalandı"); }catch(e){ prompt("Link:", u); } };
+  };
+  list();
 }
 
 // ---------- ŞEHİR LİNKİ VE QR ----------

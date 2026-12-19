@@ -4,6 +4,7 @@
   "exclude": [
     "admin.html",
     "account.html",
-    "404.html"
+    "404.html",
+    "team/index.html"
   ]
 }
