@@ -9,11 +9,15 @@
     ".dd-go small{display:block;margin-bottom:10px;font:600 12px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.9}"+
     ".dd-go em{display:block;max-width:340px;font-style:normal;text-transform:uppercase;letter-spacing:.02em;font:800 clamp(21px,6vw,30px)/1.15 Georgia,'Times New Roman',serif}"+
     ".dd-go b{text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;padding:8px 14px;border-radius:999px;background:#D64A28;color:#fff;font:700 12px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}"+
+    "@font-face{font-family:'DD Script';src:url(/assets/sponsor/fonts/great-vibes-california.woff2) format('woff2');font-display:swap}"+
+    "@font-face{font-family:'DD Slab';src:url(/assets/sponsor/fonts/arvo-denim.woff2) format('woff2');font-weight:700;font-display:swap}"+
+    ".dd-cal{display:inline-block;font-family:'DD Script','Snell Roundhand','Segoe Script',cursive;font-weight:400;text-transform:none;letter-spacing:0;font-size:1.5em;line-height:.9;padding:0 .12em .05em;background:linear-gradient(180deg,#fff3c4 0%,#f0cc66 40%,#c4912f 75%,#f3d684 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}"+
+    ".dd-dn{display:inline-block;font-family:'DD Slab',Rockwell,Georgia,serif;font-weight:700;text-transform:uppercase;letter-spacing:.02em;color:#F4EEE2;line-height:1.05;padding:0 .12em;border-top:1.5px dashed #D64A28;border-bottom:1.5px dashed #D64A28;text-shadow:0 0 8px rgba(255,170,110,.55)}"+
     "@keyframes dd-go-in{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.dd-go{animation:none}}";
   function show(go){
     if(!document.getElementById("dd-go-css")){var st=document.createElement("style");st.id="dd-go-css";st.textContent=css;document.head.appendChild(st);}
     var s=document.createElement("div");s.className="dd-go";s.setAttribute("aria-hidden","true");
-    s.innerHTML='<img src="/assets/sponsor/damn-denim-logo.webp" alt="" width="360" height="234"><p><small>Presented by Damn Denim,</small><em>the California jeans house going worldwide</em></p><b>We ship jeans worldwide \u00b7 damndenim.us</b>';
+    s.innerHTML='<img src="/assets/sponsor/damn-denim-logo.webp" alt="" width="360" height="234"><p><small>Presented by <span class="dd-dn">Damn Denim</span>,</small><em>the <span class="dd-cal">California</span> jeans house going worldwide</em></p><b>We ship jeans worldwide \u00b7 damndenim.us</b>';
     document.body.appendChild(s);
     var gone=false,t=setTimeout(done,1500);
     function done(){if(gone)return;gone=true;clearTimeout(t);location.href=go;}
