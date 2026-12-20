@@ -131,9 +131,8 @@ if (/access_token=|error_description=/.test(location.hash)) location.replace("/a
 <link rel="stylesheet" href="explore.css?v=8">
 <style id="dd-sponsor-css">
   /* Damn Denim sponsorship: açılış/geçiş ekranı, kayan üst şerit, liste kartı. Hepsi bu blokta; kaldırmak için bu blok + body'deki dd- parçaları silinir. */
-  @font-face{font-family:"DD Script";src:url("assets/sponsor/fonts/great-vibes-california.woff2") format("woff2");font-display:swap}
   @font-face{font-family:"DD Slab";src:url("assets/sponsor/fonts/arvo-denim.woff2") format("woff2");font-weight:700;font-display:swap}
-  .dd-cal{display:inline-block;font-family:"DD Script","Snell Roundhand","Segoe Script",cursive;font-weight:400;font-style:normal;text-transform:none;letter-spacing:0;font-size:1.5em;line-height:.9;padding:0 .12em .05em;background:linear-gradient(180deg,#fff3c4 0%,#f0cc66 40%,#c4912f 75%,#f3d684 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+  .dd-cal{font-style:italic;color:#F2C14E;background:linear-gradient(180deg,#FFE7A3 0%,#F2C14E 55%,#D99A2B 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-right:.1em}
   .dd-dn{display:inline-block;font-family:"DD Slab",Rockwell,"Roboto Slab",Georgia,serif;font-weight:700;font-style:normal;text-transform:uppercase;letter-spacing:.02em;color:#F4EEE2;line-height:1.05;padding:0 .12em;border-top:1.5px dashed #D64A28;border-bottom:1.5px dashed #D64A28;text-shadow:0 0 8px rgba(255,170,110,.55)}
   .dd-strip{position:relative;z-index:1090;flex:0 0 auto;display:block;height:54px;overflow:hidden;background:#1B2B45 linear-gradient(90deg,#16233a 0%,#24395C 50%,#16233a 100%);color:#F4EEE2;text-decoration:none;font:750 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase}
   .dd-strip::before,.dd-strip::after{content:"";position:absolute;z-index:2;left:8px;right:8px;height:2px;background:repeating-linear-gradient(90deg,#D64A28 0 9px,transparent 9px 15px);pointer-events:none}
@@ -176,19 +175,29 @@ if (/access_token=|error_description=/.test(location.hash)) location.replace("/a
   .dd-scene-denim>*{position:relative;z-index:1}
   .dd-scene-denim img{display:block;width:min(64vw,290px);height:auto;filter:drop-shadow(0 0 16px rgba(255,170,110,.55)) drop-shadow(0 0 3px rgba(255,190,140,.4))}
   .dd-scene-denim p{margin:0;max-width:min(100%,340px)}
-  .dd-kicker{display:block;margin-bottom:10px;font:600 clamp(10.5px,3vw,12.5px)/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;opacity:.9}
+  .dd-kicker{display:block;margin-bottom:-4px;font:600 clamp(10.5px,3vw,12.5px)/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;opacity:.9}
   .dd-scene-denim em{display:block;font-style:normal;text-transform:uppercase;letter-spacing:.02em;font:800 clamp(21px,6vw,30px)/1.15 Georgia,"Times New Roman",serif}
   .dd-scene-denim .dd-ship{display:inline-block;margin-top:4px;padding:8px 14px;border-radius:999px;background:#D64A28;color:#fff;font:700 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
   .dd-splash.is-denim .dd-scene-laloo{opacity:0;transform:scale(.97)}
   .dd-splash.is-denim .dd-scene-denim{opacity:1;transform:none}
+  .dd-logo-wrap{position:relative;display:grid;place-items:center}
+  .dd-aura{position:absolute;z-index:0;left:50%;top:50%;width:118%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,#ff3d6e,#ff9f1c,#ffe14d,#3ddc84,#2ec5ff,#7b61ff,#ff3dd2,#ff3d6e);filter:blur(28px);opacity:.6;animation:dd-aura 4.8s linear infinite;pointer-events:none}
+  .dd-logo-wrap>img{position:relative;z-index:1}
+  .dd-scene-laloo .dd-aura{width:96%}
+  .dd-scene-laloo{overflow:hidden}
+  .dd-scene-laloo::before{content:"";position:absolute;top:0;bottom:0;left:0;width:300%;background:url("world-land.svg") 0 50%/auto 70% repeat-x;opacity:.7;animation:dd-pan 30s linear infinite}
+  .dd-scene-laloo::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,rgba(254,254,248,.55),rgba(254,254,248,0) 70%)}
+  .dd-scene-laloo>*{position:relative;z-index:1}
+  @keyframes dd-aura{0%{transform:translate(-50%,-50%) rotate(0) scale(.92);opacity:.5}25%{transform:translate(-50%,-50%) rotate(90deg) scale(1.06);opacity:.8}50%{transform:translate(-50%,-50%) rotate(180deg) scale(.92);opacity:.5}75%{transform:translate(-50%,-50%) rotate(270deg) scale(1.06);opacity:.8}100%{transform:translate(-50%,-50%) rotate(360deg) scale(.92);opacity:.5}}
+  @keyframes dd-pan{to{transform:translate3d(-33.333%,0,0)}}
   @keyframes dd-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  @media (prefers-reduced-motion:reduce){.dd-scene,.dd-splash{transition:opacity .2s linear}.dd-scene-denim,.dd-splash.is-denim .dd-scene-laloo{transform:none}.dd-scene-laloo img,.dd-scene-laloo p{animation:none}.dd-strip-track{animation:none}.dd-rot>span{transform:none;transition:opacity .2s linear}}
+  @media (prefers-reduced-motion:reduce){.dd-scene,.dd-splash{transition:opacity .2s linear}.dd-scene-denim,.dd-splash.is-denim .dd-scene-laloo{transform:none}.dd-scene-laloo img,.dd-scene-laloo p{animation:none}.dd-aura,.dd-scene-laloo::before{animation:none}.dd-strip-track{animation:none}.dd-rot>span{transform:none;transition:opacity .2s linear}}
 </style>
 </head>
 <body>
 <template id="dd-splash-tpl"><div class="dd-splash" id="dd-splash" aria-hidden="true">
-  <div class="dd-scene dd-scene-laloo"><img src="logo-header.png" alt="" width="434" height="120"><p>The worldwide bathroom finder in 180+ cities</p></div>
-  <div class="dd-scene dd-scene-denim"><img src="assets/sponsor/damn-denim-logo.webp" alt="" width="360" height="234"><p><span class="dd-kicker">Presented by <span class="dd-dn">Damn Denim</span>,</span><em>the <span class="dd-cal">California</span> jeans house going worldwide</em></p><span class="dd-ship">We ship jeans worldwide · damndenim.us</span></div>
+  <div class="dd-scene dd-scene-laloo"><span class="dd-logo-wrap"><span class="dd-aura"></span><img src="assets/sponsor/laloo-logo.webp" alt="" width="434" height="120"></span><p>The worldwide bathroom finder in 180+ cities</p></div>
+  <div class="dd-scene dd-scene-denim"><span class="dd-kicker">Laloo is presented by</span><span class="dd-logo-wrap"><span class="dd-aura"></span><img src="assets/sponsor/damn-denim-logo.webp" alt="" width="360" height="234"></span><p><em>The <span class="dd-cal">California</span> jeans house, shipping worldwide</em></p><span class="dd-ship">Shop at damndenim.us</span></div>
 </div></template>
 <script>
 // Damn Denim açılış ekranı: her girişte ~2,9 sn (Laloo, sonra Damn Denim); site içi bir sayfaya geçerken 1,5 sn Damn Denim. Dokununca geçer. Harita arkada normal yüklenir.
