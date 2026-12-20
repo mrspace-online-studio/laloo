@@ -28,14 +28,12 @@ User-agent: PerplexityBot
 User-agent: Perplexity-User
 Allow: /
 Disallow: /admin.html
-Disallow: /team/
 Disallow: /no-scrape/
 
 # Diger herkes (Google, Bing vb.)
 User-agent: *
 Allow: /
 Disallow: /admin.html
-Disallow: /team/
 Disallow: /no-scrape/
 
 Sitemap: https://www.laloo.org/sitemap.xml
