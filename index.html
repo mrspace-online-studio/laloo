@@ -130,66 +130,109 @@ if (/access_token=|error_description=/.test(location.hash)) location.replace("/a
 </style>
 <link rel="stylesheet" href="explore.css?v=8">
 <style id="dd-sponsor-css">
-  /* Damn Denim sponsorship: açılış ekranı, üst şerit, liste kartı. Hepsi bu blokta; kaldırmak için bu blok + body'deki dd- parçaları silinir. */
-  .dd-strip{position:relative;z-index:1090;flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:12px;min-height:40px;padding:5px 16px;background:#1B2B45 linear-gradient(90deg,#16233a 0%,#24395C 50%,#16233a 100%);color:#F4EEE2;text-decoration:none;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.12em;text-transform:uppercase;overflow:hidden}
-  .dd-strip::before,.dd-strip::after{content:"";position:absolute;left:10px;right:10px;height:2px;background:repeating-linear-gradient(90deg,#D64A28 0 9px,transparent 9px 15px);opacity:.9;pointer-events:none}
+  /* Damn Denim sponsorship: açılış/geçiş ekranı, kayan üst şerit, liste kartı. Hepsi bu blokta; kaldırmak için bu blok + body'deki dd- parçaları silinir. */
+  @font-face{font-family:"DD Slab";src:url("assets/sponsor/fonts/arvo-denim.woff2") format("woff2");font-weight:700;font-display:swap}
+  .dd-cal{font-style:italic;color:#F2C14E;background:linear-gradient(180deg,#FFE7A3 0%,#F2C14E 55%,#D99A2B 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-right:.1em}
+  .dd-dn{display:inline-block;font-family:"DD Slab",Rockwell,"Roboto Slab",Georgia,serif;font-weight:700;font-style:normal;text-transform:uppercase;letter-spacing:.02em;color:#F4EEE2;line-height:1.05;padding:0 .12em;border-top:1.5px dashed #D64A28;border-bottom:1.5px dashed #D64A28;text-shadow:0 0 8px rgba(255,170,110,.55)}
+  .dd-strip{position:relative;z-index:1090;flex:0 0 auto;display:block;height:54px;overflow:hidden;background:#1B2B45 linear-gradient(90deg,#16233a 0%,#24395C 50%,#16233a 100%);color:#F4EEE2;text-decoration:none;font:750 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+  .dd-strip::before,.dd-strip::after{content:"";position:absolute;z-index:2;left:8px;right:8px;height:2px;background:repeating-linear-gradient(90deg,#D64A28 0 9px,transparent 9px 15px);pointer-events:none}
   .dd-strip::before{top:4px}.dd-strip::after{bottom:4px}
-  .dd-strip img{display:block;width:auto;height:27px;filter:drop-shadow(0 0 6px rgba(255,170,110,.35))}
-  .dd-strip .dd-strip-go{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border:1px solid rgba(244,238,226,.45);border-radius:999px;font-weight:650;letter-spacing:.06em;text-transform:none}
-  .dd-strip:hover .dd-strip-go,.dd-strip:focus-visible .dd-strip-go{background:#D64A28;border-color:#D64A28;color:#fff}
+  .dd-strip-track{display:flex;width:max-content;height:100%;align-items:center;animation:dd-marquee 30s linear infinite;will-change:transform}
+  .dd-strip:hover .dd-strip-track,.dd-strip:focus-visible .dd-strip-track{animation-play-state:paused}
+  .dd-strip-set{display:flex;flex:none;align-items:center;gap:18px;padding-right:18px;white-space:nowrap}
+  .dd-strip-set i{font-style:normal;color:#D64A28;font-size:18px}
+  .dd-strip-set b{font-weight:800}
+  .dd-strip-laloo{display:block;height:30px;width:auto;padding:3px 8px;border-radius:9px;background:#fefef8}
+  .dd-strip-dd{display:block;height:42px;width:auto;filter:drop-shadow(0 0 7px rgba(255,170,110,.45))}
+  .dd-strip-cta{padding:7px 12px;border-radius:999px;background:#D64A28;color:#fff;font-weight:750}
   .dd-strip:focus-visible{outline:3px solid #F4EEE2;outline-offset:-5px}
-  @media (max-width:767px){.dd-strip{gap:9px;min-height:38px;padding:4px 12px;font-size:11px;letter-spacing:.1em}.dd-strip img{height:25px}.dd-strip .dd-strip-go{padding:4px 8px}}
-  @media (max-width:359px){.dd-strip .dd-strip-go{display:none}}
+  @keyframes dd-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+  @media (max-width:767px){.dd-strip{height:50px;font-size:13.5px}.dd-strip-dd{height:38px}.dd-strip-laloo{height:28px}.dd-strip-track{animation-duration:26s}}
 
-  .dd-card{position:relative;display:flex;align-items:stretch;gap:12px;margin:0 0 10px;padding:10px;border-radius:15px;background:#1B2B45 linear-gradient(135deg,#16233a,#24395C);color:#F4EEE2;text-decoration:none;overflow:hidden;contain:content}
-  .dd-card::after{content:"";position:absolute;inset:5px;border:1.5px dashed rgba(214,74,40,.75);border-radius:11px;pointer-events:none}
-  .dd-card-photo{flex:0 0 92px;width:92px;height:92px;object-fit:cover;border-radius:10px;background:#2B4878;display:block}
-  .dd-card-body{position:relative;z-index:1;display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:2px 4px 2px 0}
-  .dd-card-label{font:700 10.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F4EEE2;opacity:.75}
-  .dd-card-logo{display:block;width:auto;height:34px;filter:drop-shadow(0 0 7px rgba(255,170,110,.35))}
-  .dd-card-text{font:italic 400 16px/1.25 "Instrument Serif",Georgia,"Times New Roman",serif;color:#F4EEE2}
-  .dd-card-link{font:650 13px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#F7B49C;text-decoration:underline;text-underline-offset:3px}
+  .dd-card{position:relative;display:flex;align-items:center;gap:10px;min-height:118px;margin:0 0 10px;padding:14px 14px 14px 16px;border-radius:15px;background:#16233a;color:#F4EEE2;text-decoration:none;overflow:hidden;isolation:isolate;contain:content}
+  .dd-card-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:30% 40%}
+  .dd-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,22,38,.95) 0%,rgba(18,30,52,.88) 55%,rgba(18,30,52,.55) 100%)}
+  .dd-card::after{content:"";position:absolute;inset:5px;border:1.5px dashed rgba(214,74,40,.8);border-radius:11px;pointer-events:none}
+  .dd-card-body{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:7px}
+  .dd-card-label{font:700 10.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+  .dd-rot{display:grid;width:100%}
+  .dd-rot>span{grid-area:1/1;opacity:0;transform:translateY(6px);transition:opacity .45s ease,transform .45s ease;font:800 16px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.03em;text-transform:uppercase}
+  html:not([data-dd-rot]) .dd-rot>span:nth-child(1),html[data-dd-rot="0"] .dd-rot>span:nth-child(1),html[data-dd-rot="1"] .dd-rot>span:nth-child(2),html[data-dd-rot="2"] .dd-rot>span:nth-child(3),html[data-dd-rot="3"] .dd-rot>span:nth-child(4){opacity:1;transform:none}
+  .dd-card-link{display:inline-flex;text-transform:uppercase;letter-spacing:.05em;padding:7px 11px;border-radius:999px;background:#D64A28;color:#fff;font:700 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  .dd-card-logo{flex:none;display:block;width:auto;height:84px;filter:drop-shadow(0 0 10px rgba(255,170,110,.5))}
+  .dd-card:hover .dd-card-link{background:#b93b1d}
   .dd-card:focus-visible{outline:3px solid var(--blue,#1c4fa0);outline-offset:2px}
-  .dd-card:hover .dd-card-link{color:#fff}
+  @media (max-width:359px){.dd-card-logo{height:64px}.dd-rot>span{font-size:14px}}
 
   .dd-splash{position:fixed;inset:0;z-index:5000;background:#fefef8;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .38s ease}
   .dd-splash.is-out{opacity:0;pointer-events:none}
   .dd-scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:calc(24px + env(safe-area-inset-top,0px)) 28px calc(24px + env(safe-area-inset-bottom,0px));text-align:center;transition:opacity .5s ease,transform .7s cubic-bezier(.22,.61,.24,1)}
   .dd-scene-laloo img{display:block;width:min(66vw,320px);height:auto;animation:dd-rise .6s cubic-bezier(.22,.61,.24,1) both}
-  .dd-scene-laloo p{margin:0;max-width:21ch;color:#10223d;font:650 clamp(16px,4.6vw,21px)/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;animation:dd-rise .6s .12s cubic-bezier(.22,.61,.24,1) both}
+  .dd-scene-laloo p{margin:0;max-width:22ch;color:#10223d;text-transform:uppercase;letter-spacing:.04em;font:800 clamp(16px,4.6vw,21px)/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;animation:dd-rise .6s .12s cubic-bezier(.22,.61,.24,1) both}
   .dd-scene-denim{opacity:0;transform:scale(1.04);color:#F4EEE2;background:#16233a}
   .dd-scene-denim::before{content:"";position:absolute;inset:0;background:url("assets/sponsor/damn-denim-fabric.webp") center/cover no-repeat;opacity:.9}
   .dd-scene-denim::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(22,35,58,.05),rgba(10,16,28,.6) 82%)}
   .dd-scene-denim>*{position:relative;z-index:1}
-  .dd-scene-denim img{display:block;width:min(60vw,270px);height:auto;filter:drop-shadow(0 0 16px rgba(255,170,110,.55)) drop-shadow(0 0 3px rgba(255,190,140,.4))}
+  .dd-scene-denim img{display:block;width:min(64vw,290px);height:auto;filter:drop-shadow(0 0 16px rgba(255,170,110,.55)) drop-shadow(0 0 3px rgba(255,190,140,.4))}
   .dd-scene-denim p{margin:0;max-width:min(100%,340px)}
-  .dd-kicker{display:block;margin-bottom:10px;font:600 clamp(10.5px,3vw,12.5px)/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;opacity:.9}
-  .dd-scene-denim em{display:block;font:italic 400 clamp(22px,6.4vw,32px)/1.18 "Instrument Serif",Georgia,"Times New Roman",serif}
+  .dd-kicker{display:block;margin-bottom:-4px;font:600 clamp(10.5px,3vw,12.5px)/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;opacity:.9}
+  .dd-scene-denim em{display:block;font-style:normal;text-transform:uppercase;letter-spacing:.02em;font:800 clamp(21px,6vw,30px)/1.15 Georgia,"Times New Roman",serif}
+  .dd-scene-denim .dd-ship{display:inline-block;margin-top:4px;padding:8px 14px;border-radius:999px;background:#D64A28;color:#fff;font:700 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
   .dd-splash.is-denim .dd-scene-laloo{opacity:0;transform:scale(.97)}
   .dd-splash.is-denim .dd-scene-denim{opacity:1;transform:none}
+  .dd-logo-wrap{position:relative;display:grid;place-items:center}
+  .dd-aura{position:absolute;z-index:0;left:50%;top:50%;width:150%;aspect-ratio:1.7;border-radius:50%;background:radial-gradient(closest-side,rgba(244,238,226,.5),rgba(244,238,226,.18) 55%,rgba(244,238,226,0));filter:blur(14px);opacity:.8;transform:translate(-50%,-50%);animation:dd-fog 7s ease-in-out infinite alternate;pointer-events:none}
+  .dd-aura::before,.dd-aura::after{content:"";position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(244,238,226,.45),rgba(244,238,226,0));animation:dd-fog2 9s ease-in-out infinite alternate}
+  .dd-aura::before{left:-12%;top:18%;width:55%;height:60%}
+  .dd-aura::after{right:-10%;top:26%;width:50%;height:55%;animation-duration:11s;animation-direction:alternate-reverse}
+  .dd-logo-wrap>img{position:relative;z-index:1}
+  .dd-scene-laloo .dd-aura{background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.5) 55%,rgba(255,255,255,0));opacity:.9}.dd-scene-laloo .dd-aura::before,.dd-scene-laloo .dd-aura::after{background:radial-gradient(closest-side,rgba(255,255,255,.8),rgba(255,255,255,0))}
+  .dd-scene-laloo{overflow:hidden}
+  .dd-scene-laloo::before{content:"";position:absolute;top:0;bottom:0;left:0;width:300%;background:url("world-land.svg") 0 50%/auto 70% repeat-x;opacity:.7;animation:dd-pan 30s linear infinite}
+  .dd-scene-laloo::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,rgba(254,254,248,.55),rgba(254,254,248,0) 70%)}
+  .dd-scene-laloo>*{position:relative;z-index:1}
+  @keyframes dd-fog{0%{transform:translate(-53%,-50%) scale(1)}100%{transform:translate(-47%,-52%) scale(1.08)}}@keyframes dd-fog2{0%{transform:translate(0,0)}100%{transform:translate(14%,-8%)}}
+  @keyframes dd-pan{to{transform:translate3d(-33.333%,0,0)}}
   @keyframes dd-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  @media (prefers-reduced-motion:reduce){.dd-scene,.dd-splash{transition:opacity .2s linear}.dd-scene-denim,.dd-splash.is-denim .dd-scene-laloo{transform:none}.dd-scene-laloo img,.dd-scene-laloo p{animation:none}}
+  @media (prefers-reduced-motion:reduce){.dd-scene,.dd-splash{transition:opacity .2s linear}.dd-scene-denim,.dd-splash.is-denim .dd-scene-laloo{transform:none}.dd-scene-laloo img,.dd-scene-laloo p{animation:none}.dd-aura,.dd-aura::before,.dd-aura::after,.dd-scene-laloo::before{animation:none}.dd-strip-track{animation:none}.dd-rot>span{transform:none;transition:opacity .2s linear}}
 </style>
 </head>
 <body>
 <template id="dd-splash-tpl"><div class="dd-splash" id="dd-splash" aria-hidden="true">
-  <div class="dd-scene dd-scene-laloo"><img src="logo-header.png" alt="" width="434" height="120"><p>The worldwide bathroom finder in 180+ cities</p></div>
-  <div class="dd-scene dd-scene-denim"><img src="assets/sponsor/damn-denim-logo.webp" alt="" width="360" height="234"><p><span class="dd-kicker">Presented by Damn Denim,</span><em>the California jeans house going worldwide</em></p></div>
+  <div class="dd-scene dd-scene-laloo"><span class="dd-logo-wrap"><span class="dd-aura"></span><img src="assets/sponsor/laloo-logo.webp" alt="" width="434" height="120"></span><p>The worldwide bathroom finder in 180+ cities</p></div>
+  <div class="dd-scene dd-scene-denim"><span class="dd-kicker">Laloo is presented by</span><span class="dd-logo-wrap"><span class="dd-aura"></span><img src="assets/sponsor/damn-denim-logo.webp" alt="" width="360" height="234"></span><p><em>The <span class="dd-cal">California</span> jeans house, shipping worldwide</em></p><span class="dd-ship">Shop at damndenim.us</span></div>
 </div></template>
 <script>
-// Damn Denim açılış ekranı: oturum başına bir kez, ~2,9 sn, dokununca geçer. Harita arkada normal yüklenir.
+// Damn Denim açılış ekranı: her girişte ~2,9 sn (Laloo, sonra Damn Denim); site içi bir sayfaya geçerken 1,5 sn Damn Denim. Dokununca geçer. Harita arkada normal yüklenir.
 (function(){
-  var seen=true;
-  try{seen=sessionStorage.getItem("laloo_dd_splash")==="1";sessionStorage.setItem("laloo_dd_splash","1");}catch(e){}
-  if(seen)return;
   var tpl=document.getElementById("dd-splash-tpl");if(!tpl||!tpl.content)return;
-  document.body.appendChild(tpl.content.cloneNode(true));
-  var s=document.getElementById("dd-splash"),t1,t2,gone=false;
-  function done(){if(gone)return;gone=true;clearTimeout(t1);clearTimeout(t2);s.classList.add("is-out");document.removeEventListener("keydown",key);setTimeout(function(){s.remove();},420);}
-  function key(e){if(e.key==="Escape"||e.key==="Enter"||e.key===" ")done();}
-  t1=setTimeout(function(){s.classList.add("is-denim");},1300);
-  t2=setTimeout(done,2900);
-  s.addEventListener("click",done);document.addEventListener("keydown",key);
+  var cur=null;
+  function show(go){
+    if(cur)cur.remove();
+    document.body.appendChild(tpl.content.cloneNode(true));
+    var s=document.getElementById("dd-splash"),t1,t2,gone=false;cur=s;
+    if(go)s.classList.add("is-denim");
+    function key(e){if(e.key==="Escape"||e.key==="Enter"||e.key===" ")done();}
+    function done(){
+      if(gone)return;gone=true;clearTimeout(t1);clearTimeout(t2);document.removeEventListener("keydown",key);
+      if(go){location.href=go;return;}
+      s.classList.add("is-out");setTimeout(function(){s.remove();if(cur===s)cur=null;},420);
+    }
+    if(!go)t1=setTimeout(function(){s.classList.add("is-denim");},1300);
+    t2=setTimeout(done,go?1500:2900);
+    s.addEventListener("click",done);document.addEventListener("keydown",key);
+  }
+  show();
+  addEventListener("pageshow",function(e){if(e.persisted)show();});
+  document.addEventListener("click",function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest&&e.target.closest("a[href]");
+    if(!a||(a.target&&a.target!=="_self")||a.hasAttribute("download"))return;
+    var u;try{u=new URL(a.getAttribute("href"),location.href);}catch(x){return;}
+    if(u.origin!==location.origin||(u.pathname===location.pathname&&u.search===location.search))return;
+    if(/\.(png|jpe?g|webp|svg|pdf|json|txt|xml)$/i.test(u.pathname))return;
+    e.preventDefault();show(u.href);
+  },true);
 })();
 </script>
 <a class="skip-link" href="#place-list" data-i="skip_results">Skip to places</a>
@@ -198,7 +241,7 @@ if (/access_token=|error_description=/.test(location.hash)) location.replace("/a
   <nav class="header-nav" aria-label="Laloo"><a href="/cities/" data-i="nav_cities">Cities</a><a href="/routes/" data-i="nav_routes">Loo Routes</a><a href="/stories/" data-i="nav_stories">Stories</a><a href="/about/" data-i="nav_about">About</a></nav>
   <a class="account-link" href="/account.html" data-i="my_laloo">My Laloo</a>
 </header>
-<a class="dd-strip" href="https://damndenim.us/" target="_blank" rel="sponsored noopener" aria-label="Sponsored by Damn Denim. Opens damndenim.us in a new tab"><span>Sponsored by</span><img src="assets/sponsor/damn-denim-logo.webp" alt="" width="360" height="234" decoding="async" fetchpriority="low"><span class="dd-strip-go">damndenim.us ↗</span></a>
+<a class="dd-strip" href="https://damndenim.us/" target="_blank" rel="sponsored noopener" aria-label="Sponsored by Damn Denim, the California jeans house shipping worldwide. Opens damndenim.us in a new tab"><span class="dd-strip-track" aria-hidden="true"><span class="dd-strip-set"><img class="dd-strip-laloo" src="logo-header.png" alt="" width="434" height="120" decoding="async"><span>Finding bathrooms in <b>180+ cities</b> worldwide</span><i>✦</i><span>Sponsored by</span><img class="dd-strip-dd" src="assets/sponsor/damn-denim-logo.webp" alt="" width="360" height="234" decoding="async"><span><span class="dd-cal">California's</span> jeans house, <b>shipping worldwide</b></span><i>✦</i><span>Looking for jeans? Great prices at</span><span class="dd-strip-cta">damndenim.us ↗</span><i>✦</i></span><span class="dd-strip-set"><img class="dd-strip-laloo" src="logo-header.png" alt="" width="434" height="120" decoding="async"><span>Finding bathrooms in <b>180+ cities</b> worldwide</span><i>✦</i><span>Sponsored by</span><img class="dd-strip-dd" src="assets/sponsor/damn-denim-logo.webp" alt="" width="360" height="234" decoding="async"><span><span class="dd-cal">California's</span> jeans house, <b>shipping worldwide</b></span><i>✦</i><span>Looking for jeans? Great prices at</span><span class="dd-strip-cta">damndenim.us ↗</span><i>✦</i></span></span></a>
 <main class="workspace">
   <aside class="explorer is-collapsed" aria-label="Places">
     <button id="panel-handle" class="panel-handle" type="button" aria-expanded="false" aria-controls="place-list" aria-label="Expand places"><span class="handle-grip" aria-hidden="true"></span><span class="handle-label">Drag up</span><span class="handle-chevron" aria-hidden="true">⌃</span></button>
@@ -469,8 +512,9 @@ function savePlace(p){
   renderPlaces();
   if (viewMode === "saved") draw();
 }
-// Damn Denim sponsor kartı: listede 3. yerden sonra, sonra her 20 yerde bir. Fotoğraf yalnız görünürken yüklenir.
-const DD_CARD = `<a class="dd-card" href="https://damndenim.us/" target="_blank" rel="sponsored noopener" aria-label="Sponsored: Damn Denim, the California jeans house. Opens damndenim.us in a new tab"><img class="dd-card-photo" src="assets/sponsor/damn-denim-pocket.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><span class="dd-card-body"><span class="dd-card-label">Sponsored</span><img class="dd-card-logo" src="assets/sponsor/damn-denim-logo.webp" alt="" width="360" height="234" loading="lazy" decoding="async"><span class="dd-card-text">California jeans, going worldwide.</span><span class="dd-card-link">damndenim.us ↗</span></span></a>`;
+// Damn Denim sponsor kartı: listede 3. yerden sonra, sonra her 20 yerde bir. Satırlar 3,2 sn'de bir değişir (tek zamanlayıcı, sekme gizliyken durur).
+const DD_CARD = `<a class="dd-card" href="https://damndenim.us/" target="_blank" rel="sponsored noopener" aria-label="Sponsored: Damn Denim, the California jeans house shipping worldwide. Opens damndenim.us in a new tab"><img class="dd-card-bg" src="assets/sponsor/damn-denim-card.webp" alt="" width="640" height="320" loading="lazy" decoding="async"><span class="dd-card-body"><span class="dd-card-label">Sponsored</span><span class="dd-rot"><span>The <span class="dd-cal">California</span> jeans house, shipping worldwide.</span><span>Looking for jeans? Great prices here.</span><span>New and pre-loved <span class="dd-dn">denim</span>, sent across the US.</span><span>Your next pair ships anywhere in the world.</span></span><span class="dd-card-link">Shop damndenim.us ↗</span></span><img class="dd-card-logo" src="assets/sponsor/damn-denim-logo.webp" alt="" width="360" height="234" loading="lazy" decoding="async"></a>`;
+{ let ddRot = 0; setInterval(() => { if (!document.hidden && document.querySelector(".dd-card")) { ddRot = (ddRot + 1) % 4; document.documentElement.dataset.ddRot = ddRot; } }, 3200); }
 function renderPlaces(){
   activePlaces = placesInView();
   document.getElementById("saved-count").textContent = savedPlaces.length;

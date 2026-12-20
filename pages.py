@@ -254,6 +254,7 @@ def page(lang, title, desc, canon, alts, body, slug_for_lang):
 </main>
 <footer><a href="/">laloo.org · {esc(T[lang]["home"])}</a> · <a href="{'/cities/' if lang == 'en' else f'/{lang}/cities/'}">{esc(T[lang]["all"])}</a> · <a href="{'/about/' if lang == 'en' else f'/{lang}/about/'}">{esc(ABOUT[lang])}</a> · <a href="https://www.trustpilot.com/review/laloo.org" rel="noopener">Trustpilot</a><br>{esc(T[lang]["src"])}{HONEYPOT}</footer>
 {REFJS}
+<script src="/assets/sponsor/dd-splash.js" defer></script>
 </body>
 </html>
 """
@@ -448,6 +449,7 @@ article p{{font-size:18px;line-height:1.7}}.gal{{display:grid;grid-template-colu
 </main>
 <footer><a href="/">laloo.org</a> · <a href="/stories/">Laloo Stories</a> · <a href="/join/">Early members</a>{HONEYPOT}</footer>
 {REFJS}
+<script src="/assets/sponsor/dd-splash.js" defer></script>
 </body>
 </html>
 """
