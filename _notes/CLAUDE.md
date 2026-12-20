@@ -58,3 +58,4 @@ Her oturumda önce bu dosya okunur, sonra sadece ilgili dosyanın ilgili kısmı
 
 - 12-20: Damn Denim sponsorluğu: açılış ekranı (oturumda bir kez, ~2,9 sn, dokununca geçer), üst şerit, listede sponsor kartı (3. yerden sonra, sonra her 20 yerde bir). index.html içinde dd- ile başlayan parçalar + assets/sponsor/. Ayrı dal ve PR; main'e birleştirilmedi.
 - 12-20: Damn Denim v2: açılış her girişte, site içi linke tıklayınca 1,5 sn Damn Denim geçiş ekranı (yalnız harita sayfasından; şehir/rota sayfaları pages.py üretir, ona dokunulmadı). Üst şerit kayan yazı (Laloo + Damn Denim, büyük logolar), liste kartı büyük logo + 4 değişen satır.
+- 12-20: Şehir, rota ve hikaye sayfalarına geçiş ekranı: pages.py iki şablona assets/sponsor/dd-splash.js eklendi (sayfalar bir sonraki üretimde alır).
