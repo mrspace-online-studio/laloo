@@ -16,7 +16,7 @@
     "@keyframes dd-go-in{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.dd-go,.dd-go .dd-aura{animation:none}}";
   function show(go){
     if(!document.getElementById("dd-go-css")){var st=document.createElement("style");st.id="dd-go-css";st.textContent=css;document.head.appendChild(st);}
-    var s=document.createElement("div");s.className="dd-go";s.setAttribute("aria-hidden","true");
+    var s=document.createElement("div");s.className="dd-go";s.setAttribute("lang","en");s.setAttribute("aria-hidden","true");
     s.innerHTML='<small>Laloo is presented by</small><span class="dd-w"><span class="dd-aura"></span><img src="/assets/sponsor/damn-denim-logo.webp" alt="" width="360" height="234"></span><p><em>The <span class="dd-cal">California</span> jeans house, shipping worldwide</em></p><b>Shop at damndenim.us</b>';
     document.body.appendChild(s);
     var gone=false,t=setTimeout(done,1500);

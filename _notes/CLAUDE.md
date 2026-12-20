@@ -60,3 +60,4 @@ Her oturumda önce bu dosya okunur, sonra sadece ilgili dosyanın ilgili kısmı
 - 12-20: Damn Denim v2: açılış her girişte, site içi linke tıklayınca 1,5 sn Damn Denim geçiş ekranı (yalnız harita sayfasından; şehir/rota sayfaları pages.py üretir, ona dokunulmadı). Üst şerit kayan yazı (Laloo + Damn Denim, büyük logolar), liste kartı büyük logo + 4 değişen satır.
 - 12-20: Şehir, rota ve hikaye sayfalarına geçiş ekranı: pages.py iki şablona assets/sponsor/dd-splash.js eklendi (sayfalar bir sonraki üretimde alır).
 - 12-20: Haritadaki erken üye rozeti artık sayı göstermiyor; 12 dilde "2027'de ilk üyelerden ol" çağrısı. Sayaç (member_counter) rozeti gösterip göstermemeye karar vermeye devam ediyor.
+- 12-20: Düzeltme: sponsor yazıları lang="en" (Türkçede büyük harf İ olmasın), kartta değişen satırlar artık üst üste binmiyor.
