@@ -57,3 +57,4 @@ Her oturumda önce bu dosya okunur, sonra sadece ilgili dosyanın ilgili kısmı
 - 11-14: Codex: Google doğrulama etiketi, tüm açık sayfalarla otomatik sitemap, dağıtım sonrası IndexNow bildirimi; ayrı dal ve PR, yayın/doğrulama yapılmadı.
 
 - 12-20: Damn Denim sponsorluğu: açılış ekranı (oturumda bir kez, ~2,9 sn, dokununca geçer), üst şerit, listede sponsor kartı (3. yerden sonra, sonra her 20 yerde bir). index.html içinde dd- ile başlayan parçalar + assets/sponsor/. Ayrı dal ve PR; main'e birleştirilmedi.
+- 12-20: Haritadaki erken üye rozeti artık sayı göstermiyor; 12 dilde "2027'de ilk üyelerden ol" çağrısı. Sayaç (member_counter) rozeti gösterip göstermemeye karar vermeye devam ediyor.
