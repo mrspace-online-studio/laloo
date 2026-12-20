@@ -181,17 +181,20 @@ if (/access_token=|error_description=/.test(location.hash)) location.replace("/a
   .dd-splash.is-denim .dd-scene-laloo{opacity:0;transform:scale(.97)}
   .dd-splash.is-denim .dd-scene-denim{opacity:1;transform:none}
   .dd-logo-wrap{position:relative;display:grid;place-items:center}
-  .dd-aura{position:absolute;z-index:0;left:50%;top:50%;width:118%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,#ff3d6e,#ff9f1c,#ffe14d,#3ddc84,#2ec5ff,#7b61ff,#ff3dd2,#ff3d6e);filter:blur(28px);opacity:.6;animation:dd-aura 4.8s linear infinite;pointer-events:none}
+  .dd-aura{position:absolute;z-index:0;left:50%;top:50%;width:150%;aspect-ratio:1.7;border-radius:50%;background:radial-gradient(closest-side,rgba(244,238,226,.5),rgba(244,238,226,.18) 55%,rgba(244,238,226,0));filter:blur(14px);opacity:.8;transform:translate(-50%,-50%);animation:dd-fog 7s ease-in-out infinite alternate;pointer-events:none}
+  .dd-aura::before,.dd-aura::after{content:"";position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(244,238,226,.45),rgba(244,238,226,0));animation:dd-fog2 9s ease-in-out infinite alternate}
+  .dd-aura::before{left:-12%;top:18%;width:55%;height:60%}
+  .dd-aura::after{right:-10%;top:26%;width:50%;height:55%;animation-duration:11s;animation-direction:alternate-reverse}
   .dd-logo-wrap>img{position:relative;z-index:1}
-  .dd-scene-laloo .dd-aura{width:96%}
+  .dd-scene-laloo .dd-aura{background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.5) 55%,rgba(255,255,255,0));opacity:.9}.dd-scene-laloo .dd-aura::before,.dd-scene-laloo .dd-aura::after{background:radial-gradient(closest-side,rgba(255,255,255,.8),rgba(255,255,255,0))}
   .dd-scene-laloo{overflow:hidden}
   .dd-scene-laloo::before{content:"";position:absolute;top:0;bottom:0;left:0;width:300%;background:url("world-land.svg") 0 50%/auto 70% repeat-x;opacity:.7;animation:dd-pan 30s linear infinite}
   .dd-scene-laloo::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,rgba(254,254,248,.55),rgba(254,254,248,0) 70%)}
   .dd-scene-laloo>*{position:relative;z-index:1}
-  @keyframes dd-aura{0%{transform:translate(-50%,-50%) rotate(0) scale(.92);opacity:.5}25%{transform:translate(-50%,-50%) rotate(90deg) scale(1.06);opacity:.8}50%{transform:translate(-50%,-50%) rotate(180deg) scale(.92);opacity:.5}75%{transform:translate(-50%,-50%) rotate(270deg) scale(1.06);opacity:.8}100%{transform:translate(-50%,-50%) rotate(360deg) scale(.92);opacity:.5}}
+  @keyframes dd-fog{0%{transform:translate(-53%,-50%) scale(1)}100%{transform:translate(-47%,-52%) scale(1.08)}}@keyframes dd-fog2{0%{transform:translate(0,0)}100%{transform:translate(14%,-8%)}}
   @keyframes dd-pan{to{transform:translate3d(-33.333%,0,0)}}
   @keyframes dd-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  @media (prefers-reduced-motion:reduce){.dd-scene,.dd-splash{transition:opacity .2s linear}.dd-scene-denim,.dd-splash.is-denim .dd-scene-laloo{transform:none}.dd-scene-laloo img,.dd-scene-laloo p{animation:none}.dd-aura,.dd-scene-laloo::before{animation:none}.dd-strip-track{animation:none}.dd-rot>span{transform:none;transition:opacity .2s linear}}
+  @media (prefers-reduced-motion:reduce){.dd-scene,.dd-splash{transition:opacity .2s linear}.dd-scene-denim,.dd-splash.is-denim .dd-scene-laloo{transform:none}.dd-scene-laloo img,.dd-scene-laloo p{animation:none}.dd-aura,.dd-aura::before,.dd-aura::after,.dd-scene-laloo::before{animation:none}.dd-strip-track{animation:none}.dd-rot>span{transform:none;transition:opacity .2s linear}}
 </style>
 </head>
 <body>
