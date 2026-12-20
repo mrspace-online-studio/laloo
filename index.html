@@ -129,14 +129,76 @@ if (/access_token=|error_description=/.test(location.hash)) location.replace("/a
   .sheet .hint{display:block;font-weight:400;color:#6b7688;font-size:12px;margin-top:2px}
 </style>
 <link rel="stylesheet" href="explore.css?v=8">
+<style id="dd-sponsor-css">
+  /* Damn Denim sponsorship: açılış ekranı, üst şerit, liste kartı. Hepsi bu blokta; kaldırmak için bu blok + body'deki dd- parçaları silinir. */
+  .dd-strip{position:relative;z-index:1090;flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:12px;min-height:40px;padding:5px 16px;background:#1B2B45 linear-gradient(90deg,#16233a 0%,#24395C 50%,#16233a 100%);color:#F4EEE2;text-decoration:none;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.12em;text-transform:uppercase;overflow:hidden}
+  .dd-strip::before,.dd-strip::after{content:"";position:absolute;left:10px;right:10px;height:2px;background:repeating-linear-gradient(90deg,#D64A28 0 9px,transparent 9px 15px);opacity:.9;pointer-events:none}
+  .dd-strip::before{top:4px}.dd-strip::after{bottom:4px}
+  .dd-strip img{display:block;width:auto;height:27px;filter:drop-shadow(0 0 6px rgba(255,170,110,.35))}
+  .dd-strip .dd-strip-go{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border:1px solid rgba(244,238,226,.45);border-radius:999px;font-weight:650;letter-spacing:.06em;text-transform:none}
+  .dd-strip:hover .dd-strip-go,.dd-strip:focus-visible .dd-strip-go{background:#D64A28;border-color:#D64A28;color:#fff}
+  .dd-strip:focus-visible{outline:3px solid #F4EEE2;outline-offset:-5px}
+  @media (max-width:767px){.dd-strip{gap:9px;min-height:38px;padding:4px 12px;font-size:11px;letter-spacing:.1em}.dd-strip img{height:25px}.dd-strip .dd-strip-go{padding:4px 8px}}
+  @media (max-width:359px){.dd-strip .dd-strip-go{display:none}}
+
+  .dd-card{position:relative;display:flex;align-items:stretch;gap:12px;margin:0 0 10px;padding:10px;border-radius:15px;background:#1B2B45 linear-gradient(135deg,#16233a,#24395C);color:#F4EEE2;text-decoration:none;overflow:hidden;contain:content}
+  .dd-card::after{content:"";position:absolute;inset:5px;border:1.5px dashed rgba(214,74,40,.75);border-radius:11px;pointer-events:none}
+  .dd-card-photo{flex:0 0 92px;width:92px;height:92px;object-fit:cover;border-radius:10px;background:#2B4878;display:block}
+  .dd-card-body{position:relative;z-index:1;display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:2px 4px 2px 0}
+  .dd-card-label{font:700 10.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F4EEE2;opacity:.75}
+  .dd-card-logo{display:block;width:auto;height:34px;filter:drop-shadow(0 0 7px rgba(255,170,110,.35))}
+  .dd-card-text{font:italic 400 16px/1.25 "Instrument Serif",Georgia,"Times New Roman",serif;color:#F4EEE2}
+  .dd-card-link{font:650 13px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#F7B49C;text-decoration:underline;text-underline-offset:3px}
+  .dd-card:focus-visible{outline:3px solid var(--blue,#1c4fa0);outline-offset:2px}
+  .dd-card:hover .dd-card-link{color:#fff}
+
+  .dd-splash{position:fixed;inset:0;z-index:5000;background:#fefef8;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .38s ease}
+  .dd-splash.is-out{opacity:0;pointer-events:none}
+  .dd-scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:calc(24px + env(safe-area-inset-top,0px)) 28px calc(24px + env(safe-area-inset-bottom,0px));text-align:center;transition:opacity .5s ease,transform .7s cubic-bezier(.22,.61,.24,1)}
+  .dd-scene-laloo img{display:block;width:min(66vw,320px);height:auto;animation:dd-rise .6s cubic-bezier(.22,.61,.24,1) both}
+  .dd-scene-laloo p{margin:0;max-width:21ch;color:#10223d;font:650 clamp(16px,4.6vw,21px)/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;animation:dd-rise .6s .12s cubic-bezier(.22,.61,.24,1) both}
+  .dd-scene-denim{opacity:0;transform:scale(1.04);color:#F4EEE2;background:#16233a}
+  .dd-scene-denim::before{content:"";position:absolute;inset:0;background:url("assets/sponsor/damn-denim-fabric.webp") center/cover no-repeat;opacity:.9}
+  .dd-scene-denim::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(22,35,58,.05),rgba(10,16,28,.6) 82%)}
+  .dd-scene-denim>*{position:relative;z-index:1}
+  .dd-scene-denim img{display:block;width:min(60vw,270px);height:auto;filter:drop-shadow(0 0 16px rgba(255,170,110,.55)) drop-shadow(0 0 3px rgba(255,190,140,.4))}
+  .dd-scene-denim p{margin:0;max-width:min(100%,340px)}
+  .dd-kicker{display:block;margin-bottom:10px;font:600 clamp(10.5px,3vw,12.5px)/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;opacity:.9}
+  .dd-scene-denim em{display:block;font:italic 400 clamp(22px,6.4vw,32px)/1.18 "Instrument Serif",Georgia,"Times New Roman",serif}
+  .dd-splash.is-denim .dd-scene-laloo{opacity:0;transform:scale(.97)}
+  .dd-splash.is-denim .dd-scene-denim{opacity:1;transform:none}
+  @keyframes dd-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.dd-scene,.dd-splash{transition:opacity .2s linear}.dd-scene-denim,.dd-splash.is-denim .dd-scene-laloo{transform:none}.dd-scene-laloo img,.dd-scene-laloo p{animation:none}}
+</style>
 </head>
 <body>
+<template id="dd-splash-tpl"><div class="dd-splash" id="dd-splash" aria-hidden="true">
+  <div class="dd-scene dd-scene-laloo"><img src="logo-header.png" alt="" width="434" height="120"><p>The worldwide bathroom finder in 180+ cities</p></div>
+  <div class="dd-scene dd-scene-denim"><img src="assets/sponsor/damn-denim-logo.webp" alt="" width="360" height="234"><p><span class="dd-kicker">Presented by Damn Denim,</span><em>the California jeans house going worldwide</em></p></div>
+</div></template>
+<script>
+// Damn Denim açılış ekranı: oturum başına bir kez, ~2,9 sn, dokununca geçer. Harita arkada normal yüklenir.
+(function(){
+  var seen=true;
+  try{seen=sessionStorage.getItem("laloo_dd_splash")==="1";sessionStorage.setItem("laloo_dd_splash","1");}catch(e){}
+  if(seen)return;
+  var tpl=document.getElementById("dd-splash-tpl");if(!tpl||!tpl.content)return;
+  document.body.appendChild(tpl.content.cloneNode(true));
+  var s=document.getElementById("dd-splash"),t1,t2,gone=false;
+  function done(){if(gone)return;gone=true;clearTimeout(t1);clearTimeout(t2);s.classList.add("is-out");document.removeEventListener("keydown",key);setTimeout(function(){s.remove();},420);}
+  function key(e){if(e.key==="Escape"||e.key==="Enter"||e.key===" ")done();}
+  t1=setTimeout(function(){s.classList.add("is-denim");},1300);
+  t2=setTimeout(done,2900);
+  s.addEventListener("click",done);document.addEventListener("keydown",key);
+})();
+</script>
 <a class="skip-link" href="#place-list" data-i="skip_results">Skip to places</a>
 <header class="app-header">
   <h1><img src="logo-header.png" alt="LALOO"><span data-i="tag">Find a bathroom anywhere</span></h1>
   <nav class="header-nav" aria-label="Laloo"><a href="/cities/" data-i="nav_cities">Cities</a><a href="/routes/" data-i="nav_routes">Loo Routes</a><a href="/stories/" data-i="nav_stories">Stories</a><a href="/about/" data-i="nav_about">About</a></nav>
   <a class="account-link" href="/account.html" data-i="my_laloo">My Laloo</a>
 </header>
+<a class="dd-strip" href="https://damndenim.us/" target="_blank" rel="sponsored noopener" aria-label="Sponsored by Damn Denim. Opens damndenim.us in a new tab"><span>Sponsored by</span><img src="assets/sponsor/damn-denim-logo.webp" alt="" width="360" height="234" decoding="async" fetchpriority="low"><span class="dd-strip-go">damndenim.us ↗</span></a>
 <main class="workspace">
   <aside class="explorer is-collapsed" aria-label="Places">
     <button id="panel-handle" class="panel-handle" type="button" aria-expanded="false" aria-controls="place-list" aria-label="Expand places"><span class="handle-grip" aria-hidden="true"></span><span class="handle-label">Drag up</span><span class="handle-chevron" aria-hidden="true">⌃</span></button>
@@ -407,6 +469,8 @@ function savePlace(p){
   renderPlaces();
   if (viewMode === "saved") draw();
 }
+// Damn Denim sponsor kartı: listede 3. yerden sonra, sonra her 20 yerde bir. Fotoğraf yalnız görünürken yüklenir.
+const DD_CARD = `<a class="dd-card" href="https://damndenim.us/" target="_blank" rel="sponsored noopener" aria-label="Sponsored: Damn Denim, the California jeans house. Opens damndenim.us in a new tab"><img class="dd-card-photo" src="assets/sponsor/damn-denim-pocket.webp" alt="" width="280" height="280" loading="lazy" decoding="async"><span class="dd-card-body"><span class="dd-card-label">Sponsored</span><img class="dd-card-logo" src="assets/sponsor/damn-denim-logo.webp" alt="" width="360" height="234" loading="lazy" decoding="async"><span class="dd-card-text">California jeans, going worldwide.</span><span class="dd-card-link">damndenim.us ↗</span></span></a>`;
 function renderPlaces(){
   activePlaces = placesInView();
   document.getElementById("saved-count").textContent = savedPlaces.length;
@@ -430,7 +494,7 @@ function renderPlaces(){
     const meters = map.distance(myLL || map.getCenter(),[p.lat,p.lng]), distance = meters < 1000 ? `${Math.round(meters/10)*10} m` : `${(meters/1000).toFixed(1)} km`;
     const loc = (p.i18n && p.i18n[LANG]) || {}, note = p.kind === "story" ? p.title : /^(Free|Paid)$/.test(p.info || "") ? "" : trInfo(loc.info || p.info), access = accessTag(p);
     return `<article class="place-card${placeKey(p) === selectedKey ? " selected" : ""}" data-key="${esc(placeKey(p))}"><div class="place-card-top"><span class="place-kind-icon ${esc(p.kind)}" aria-hidden="true">${symbolFor(p)}</span><div class="place-card-heading"><button class="place-open" type="button" data-open="${i}"><h4>${esc(trName(p.name))}</h4></button><div class="place-meta">${esc(kindLabel(p))} <span aria-hidden="true">·</span> <span class="place-distance" title="${esc(tx(myLL ? "from_you" : "from_center"))}">${distance}</span></div></div><button class="save-place" type="button" data-save="${i}" aria-pressed="${isSaved(p)}" aria-label="${esc(tx(isSaved(p) ? "unsave_place" : "save_place"))}" title="${esc(tx(isSaved(p) ? "unsave_place" : "save_place"))}">${iconSvg(isSaved(p) ? "bookmark-simple-fill" : "bookmark-simple")}</button></div><div class="place-tags">${p.status === "closed" ? `<span class="closed">${esc(tx("closed"))}</span>` : ""}${access ? `<span class="tag">${esc(access)}</span>` : ""}${p.verified ? `<span class="tag">${esc(tx("verif"))}</span>` : ""}${p.hours ? `<span class="tag">${esc(p.hours)}</span>` : ""}</div>${note ? `<p class="place-note">${esc(note)}</p>` : ""}<div class="place-card-actions"><button class="show-place" type="button" data-open="${i}">${esc(tx("show_place"))}</button>${p.kind === "story" ? `<a class="walk-place" href="/stories/?s=${encodeURIComponent(p.sid)}&ref=map">${esc(tx("readStory"))}</a>` : `<button class="walk-place" type="button" data-walk="${i}">${esc(tx("walk_place"))}</button>`}</div></article>`;
-  }).join("");
+  }).map((html,i) => viewMode !== "saved" && (i === 2 || (i > 2 && (i - 2) % 20 === 0)) ? html + DD_CARD : html).join("");
   let guide = "";
   if (viewMode === "discover" && walkingGuides.length){
     const origin=myLL || map.getCenter(), nearest=[...walkingGuides].sort((a,b)=>map.distance(origin,[a.lat,a.lng])-map.distance(origin,[b.lat,b.lng]))[0];
