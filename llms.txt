@@ -24,7 +24,7 @@ Key facts:
 - [Paris](https://laloo.org/paris/): 1209 public restrooms, 96 hand-picked spots
 - [Moscow](https://laloo.org/moscow/): 1385 public restrooms, 0 hand-picked spots
 - [New York City](https://laloo.org/new-york/): 779 public restrooms, 96 hand-picked spots
-- [Taipei](https://laloo.org/taipei/): 1249 public restrooms, 0 hand-picked spots
+- [Taipei](https://laloo.org/taipei/): 1250 public restrooms, 0 hand-picked spots
 - [Sydney](https://laloo.org/sydney/): 1164 public restrooms, 0 hand-picked spots
 - [Hong Kong](https://laloo.org/hong-kong/): 982 public restrooms, 0 hand-picked spots
 - [Warsaw](https://laloo.org/warsaw/): 442 public restrooms, 102 hand-picked spots
