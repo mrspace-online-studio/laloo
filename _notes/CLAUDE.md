@@ -61,3 +61,4 @@ Her oturumda önce bu dosya okunur, sonra sadece ilgili dosyanın ilgili kısmı
 - 12-20: Şehir, rota ve hikaye sayfalarına geçiş ekranı: pages.py iki şablona assets/sponsor/dd-splash.js eklendi (sayfalar bir sonraki üretimde alır).
 - 12-20: Haritadaki erken üye rozeti artık sayı göstermiyor; 12 dilde "2027'de ilk üyelerden ol" çağrısı. Sayaç (member_counter) rozeti gösterip göstermemeye karar vermeye devam ediyor.
 - 12-20: Düzeltme: sponsor yazıları lang="en" (Türkçede büyük harf İ olmasın), kartta değişen satırlar artık üst üste binmiyor.
+- 12-20: Düzeltme 2: sponsor yazıları kaynakta zaten büyük harf yazıldı, text-transform:uppercase kaldırıldı (Türkçe telefonlarda İ çıkmasın, önbellekten bağımsız).
