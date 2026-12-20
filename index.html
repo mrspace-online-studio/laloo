@@ -194,8 +194,8 @@ if (/access_token=|error_description=/.test(location.hash)) location.replace("/a
   @keyframes dd-fog{0%{transform:translate(-53%,-50%) scale(1)}100%{transform:translate(-47%,-52%) scale(1.08)}}@keyframes dd-fog2{0%{transform:translate(0,0)}100%{transform:translate(14%,-8%)}}
   @keyframes dd-pan{to{transform:translate3d(-33.333%,0,0)}}
   @keyframes dd-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  /* Uzun açılış (yalnız ilk giriş, .is-intro): 1. bölüm Laloo ~3,3 sn (logo zıplar, pinler pıt pıt, yazılar yanlardan), 2. bölüm iki denim kapı kapanır, Damn Denim logosu yaklaşarak oturur, satırlar yanlardan; toplam ~7,6 sn. Dokununca geçer. */
-  .dd-door,.dd-pins{display:none}
+  /* Uzun açılış (yalnız ilk giriş, .is-intro): 1. bölüm Laloo ~3,3 sn (logo zıplar, yazılar yanlardan), 2. bölüm iki denim kapı kapanır, Damn Denim logosu yaklaşarak oturur, satırlar yanlardan; toplam ~7,6 sn. Dokununca geçer. */
+  .dd-door{display:none}
   .dd-scene-laloo p>span,.dd-scene-denim em>span{display:inline-block}
   .dd-scene-laloo p b{color:#D64A28}
   .is-intro .dd-scene-laloo img,.is-intro .dd-scene-laloo p{animation:none}
@@ -203,11 +203,6 @@ if (/access_token=|error_description=/.test(location.hash)) location.replace("/a
   .is-intro .dd-w1{animation:dd-from-l .55s .8s cubic-bezier(.22,1.2,.36,1) both}
   .is-intro .dd-w2{animation:dd-from-r .55s 1.15s cubic-bezier(.22,1.2,.36,1) both}
   .is-intro .dd-w3{animation:dd-pop .5s 1.55s cubic-bezier(.34,1.56,.64,1) both}
-  .is-intro .dd-pins{display:block;position:absolute;inset:0;z-index:0}
-  .dd-pins i{position:absolute;left:var(--x);top:var(--y);width:18px;height:18px;margin:-18px 0 0 -9px;animation:dd-pin .45s var(--d) cubic-bezier(.34,1.8,.64,1) both;transform-origin:50% 100%}
-  .dd-pins i::before{content:"";position:absolute;inset:0;border-radius:50% 50% 50% 0;background:var(--c);transform:rotate(-45deg);box-shadow:0 3px 6px rgba(16,34,61,.25)}
-  .dd-pins i::after{content:"";position:absolute;left:6px;top:5px;width:6px;height:6px;border-radius:50%;background:#fff}
-  .is-intro .dd-scene-laloo>.dd-pins{position:absolute;z-index:0}
   .is-intro .dd-scene-denim{opacity:1;transform:none;background:transparent;transition:none;visibility:hidden}
   .is-intro.is-denim .dd-scene-denim{visibility:visible}
   .is-intro .dd-scene-denim::before{display:none}
@@ -235,7 +230,6 @@ if (/access_token=|error_description=/.test(location.hash)) location.replace("/a
   @keyframes dd-from-r{0%{opacity:0;transform:translateX(70vw)}100%{opacity:1;transform:none}}
   @keyframes dd-from-t{0%{opacity:0;transform:translateY(-24px)}100%{opacity:.9;transform:none}}
   @keyframes dd-pop{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:none}}
-  @keyframes dd-pin{0%{opacity:0;transform:translateY(-14px) scale(.2)}100%{opacity:1;transform:none}}
   @keyframes dd-zoomin{0%{opacity:0;transform:scale(3.2)}55%{opacity:1}100%{opacity:1;transform:none}}
   @keyframes dd-shine{to{left:130%}}
   @media (prefers-reduced-motion:reduce){.dd-scene,.dd-splash{transition:opacity .2s linear}.dd-scene-denim,.dd-splash.is-denim .dd-scene-laloo{transform:none}.dd-scene-laloo img,.dd-scene-laloo p{animation:none}.dd-aura,.dd-aura::before,.dd-aura::after,.dd-scene-laloo::before{animation:none}.dd-strip-track{animation:none}.dd-rot>span{transform:none;transition:opacity .2s linear}}
@@ -243,7 +237,7 @@ if (/access_token=|error_description=/.test(location.hash)) location.replace("/a
 </head>
 <body>
 <template id="dd-splash-tpl"><div class="dd-splash" id="dd-splash" lang="en" aria-hidden="true">
-  <div class="dd-scene dd-scene-laloo"><span class="dd-logo-wrap"><span class="dd-aura"></span><img src="assets/sponsor/laloo-logo.webp" alt="" width="434" height="120"></span><span class="dd-pins" aria-hidden="true"><i style="--x:13%;--y:20%;--d:.55s;--c:#1a9e8f"></i><i style="--x:84%;--y:16%;--d:.75s;--c:#f07a2b"></i><i style="--x:70%;--y:30%;--d:.95s;--c:#e0407b"></i><i style="--x:22%;--y:78%;--d:1.15s;--c:#7b3fb5"></i><i style="--x:80%;--y:74%;--d:1.35s;--c:#1c4fa0"></i><i style="--x:9%;--y:52%;--d:1.55s;--c:#e0407b"></i><i style="--x:91%;--y:50%;--d:1.75s;--c:#1a9e8f"></i><i style="--x:48%;--y:86%;--d:1.95s;--c:#f07a2b"></i></span><p><span class="dd-w1">THE WORLDWIDE</span> <span class="dd-w2">BATHROOM FINDER</span> <span class="dd-w3">IN <b>180+</b> CITIES</span></p></div>
+  <div class="dd-scene dd-scene-laloo"><span class="dd-logo-wrap"><span class="dd-aura"></span><img src="assets/sponsor/laloo-logo.webp" alt="" width="434" height="120"></span><p><span class="dd-w1">THE WORLDWIDE</span> <span class="dd-w2">BATHROOM FINDER</span> <span class="dd-w3">IN <b>180+</b> CITIES</span></p></div>
   <div class="dd-scene dd-scene-denim"><span class="dd-door dd-door-l"></span><span class="dd-door dd-door-r"></span><span class="dd-kicker">LALOO IS PRESENTED BY</span><span class="dd-logo-wrap"><span class="dd-aura"></span><img src="assets/sponsor/damn-denim-logo.webp" alt="" width="360" height="234"></span><p><em><span class="dd-l1">THE <span class="dd-cal">CALIFORNIA</span></span> <span class="dd-l2">JEANS HOUSE,</span> <span class="dd-l3">SHIPPING WORLDWIDE</span></em></p><span class="dd-ship">SHOP AT DAMNDENIM.US</span></div>
 </div></template>
 <script>
