@@ -61,7 +61,7 @@ Key facts:
 - [Izmir](https://laloo.org/izmir/): 40 public restrooms, 83 hand-picked spots
 - [Auckland](https://laloo.org/auckland/): 448 public restrooms, 0 hand-picked spots
 - [Bangkok](https://laloo.org/bangkok/): 447 public restrooms, 0 hand-picked spots
-- [Barcelona](https://laloo.org/barcelona/): 446 public restrooms, 0 hand-picked spots
+- [Barcelona](https://laloo.org/barcelona/): 445 public restrooms, 0 hand-picked spots
 - [Toronto](https://laloo.org/toronto/): 427 public restrooms, 0 hand-picked spots
 - [Prague](https://laloo.org/prague/): 420 public restrooms, 0 hand-picked spots
 - [Milan](https://laloo.org/milan/): 413 public restrooms, 0 hand-picked spots
