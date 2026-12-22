@@ -32,12 +32,12 @@ Key facts:
 - [Berlin](https://laloo.org/berlin/): 890 public restrooms, 0 hand-picked spots
 - [Delhi](https://laloo.org/delhi/): 886 public restrooms, 0 hand-picked spots
 - [Seoul](https://laloo.org/seoul/): 822 public restrooms, 0 hand-picked spots
+- [Vienna](https://laloo.org/vienna/): 802 public restrooms, 0 hand-picked spots
 - [Lyon](https://laloo.org/lyon/): 793 public restrooms, 0 hand-picked spots
 - [Istanbul](https://laloo.org/istanbul/): 292 public restrooms, 99 hand-picked spots
 - [London](https://laloo.org/london/): 786 public restrooms, 0 hand-picked spots
 - [Kyoto](https://laloo.org/kyoto/): 769 public restrooms, 0 hand-picked spots
 - [Shenzhen](https://laloo.org/shenzhen/): 754 public restrooms, 0 hand-picked spots
-- [Vienna](https://laloo.org/vienna/): 754 public restrooms, 0 hand-picked spots
 - [Beijing](https://laloo.org/beijing/): 744 public restrooms, 0 hand-picked spots
 - [Amsterdam](https://laloo.org/amsterdam/): 206 public restrooms, 107 hand-picked spots
 - [Singapore](https://laloo.org/singapore/): 709 public restrooms, 0 hand-picked spots
@@ -57,10 +57,10 @@ Key facts:
 - [Sapporo](https://laloo.org/sapporo/): 478 public restrooms, 0 hand-picked spots
 - [Brisbane](https://laloo.org/brisbane/): 462 public restrooms, 0 hand-picked spots
 - [Guangzhou](https://laloo.org/guangzhou/): 458 public restrooms, 0 hand-picked spots
+- [Izmir](https://laloo.org/izmir/): 43 public restrooms, 83 hand-picked spots
 - [Cape Town](https://laloo.org/cape-town/): 456 public restrooms, 0 hand-picked spots
-- [Izmir](https://laloo.org/izmir/): 40 public restrooms, 83 hand-picked spots
 - [Auckland](https://laloo.org/auckland/): 448 public restrooms, 0 hand-picked spots
-- [Bangkok](https://laloo.org/bangkok/): 447 public restrooms, 0 hand-picked spots
+- [Bangkok](https://laloo.org/bangkok/): 448 public restrooms, 0 hand-picked spots
 - [Barcelona](https://laloo.org/barcelona/): 445 public restrooms, 0 hand-picked spots
 - [Toronto](https://laloo.org/toronto/): 427 public restrooms, 0 hand-picked spots
 - [Prague](https://laloo.org/prague/): 420 public restrooms, 0 hand-picked spots
