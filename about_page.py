@@ -248,7 +248,7 @@ def build(listed, routes, n_pages, names, city_url, now, site, lang="en", month=
   </div>
   <div>
    <div class="mock" style="max-width:360px;margin:0 auto">
-    <b>👗 Heron CA</b><br><span class="t">{_("Local")}</span><span class="t">{_("10am to 7pm")}</span>
+    <b>👗 Heron CA</b><br><span class="t">{_("Local")}</span><span class="t">{_("Mon-Thu 10:30-5, Fri-Sun 10:30-5:30")}</span>
     <p style="margin:8px 0 0">{_("California coastal clothing, vintage and original designs on the Venice boardwalk.")}</p>
     <span class="code">{_("TAP TO COPY")} · LALOO10</span><br><span class="go">🚶 {_("Show route")}</span>
    </div>
