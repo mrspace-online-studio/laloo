@@ -64,3 +64,4 @@ Her oturumda önce bu dosya okunur, sonra sadece ilgili dosyanın ilgili kısmı
 - 12-20: Düzeltme 2: sponsor yazıları kaynakta zaten büyük harf yazıldı, text-transform:uppercase kaldırıldı (Türkçe telefonlarda İ çıkmasın, önbellekten bağımsız).
 - 12-20: Açılış animasyonlu (~7,6 sn, yalnız ilk giriş): Laloo logosu zıplar, renkli pinler pıt pıt düşer, yazılar yanlardan gelir; sonra iki denim kapı kapanır, Damn Denim logosu yaklaşarak oturur, satırlar yanlardan. Dokununca geçer; hareket azaltma açıksa eski sade 2,9 sn. Sayfa geçiş ekranı değişmedi.
 - 12-20: Açılıştaki renkli pinler kaldırıldı (okyanusa düşüyordu, Uzay istedi).
+- 12-25: Heron örnek kartlarında saat düzeltildi (Pzt-Per 10:30-5, Cum-Paz 10:30-5:30): about 5 dilde (about_page.py, sözlük, çıktılar) ve tour/ animasyonu 5 dilde. Yalnız saat yazıları.
