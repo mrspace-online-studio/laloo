@@ -3,7 +3,7 @@ sys.path.insert(0, os.getcwd())
 from tools.grow import render
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-tours = render.load_tours(".")
+tours = [t for t in render.load_tours(".") if t["city"] in ("rome", "istanbul")]
 for t in tours:
     p = Path("." + render.path(t)) / "index.html"; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(render.tour_html(t), encoding="utf-8")
 class H(http.server.SimpleHTTPRequestHandler):

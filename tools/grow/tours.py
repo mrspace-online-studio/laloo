@@ -1,8 +1,8 @@
 """Rota kurucu: 2-3 günlük temalı yürüyüş turları.
 Yerler ve anlatım Wikivoyage'dan (CC BY-SA, sayfada kaynak gösterilir), tuvalet ve su Laloo verisinden (OpenStreetMap),
 yürüyüş yolu ve süresi FOSSGIS yaya yönlendiricisinden gelir. Kaynakta olmayan saat, ücret ya da iddia yazılmaz."""
-import html, itertools, json, math, os, re, time, urllib.parse
-from datetime import date, timedelta
+import difflib, html, itertools, json, math, os, re, time, urllib.parse
+from datetime import date, datetime, timedelta, timezone
 
 from .common import DATA, VOY, chunks, claim_ids, dist, entities, http, load, save, sb_all, slugify, wiki
 
@@ -32,8 +32,10 @@ THEMES = {
 }
 ORDER = ["landmarks", "museums", "old-city", "green", "sacred"]
 SKIP_NAME = re.compile(r"\b(tour|tours|pass|card|bus|tram|airport|station|information|cruise|segway|hop|class|rental|hotel|hostel|festival)\b", re.I)
-SKIP_TEXT = re.compile(r"(permanently|temporarily) closed|closed (for|until|since|due|down)|\bis closed\b|been demolished|under (re)?construction|no longer (open|exists)|not open to the public|closed to (the )?(public|visitors)", re.I)
+SKIP_TEXT = re.compile(r"(permanently|temporarily) closed|closed (for|until|since|due|down)|\bis closed\b|been demolished|under (re)?construction|no longer (open|exists)|not open to the public|closed to (the )?(public|visitors)|\b(fuck\w*|shit(ty|s)?|cunts?)\b", re.I)
 SKIP_TYPE = re.compile(r"university|embassy|company|sport|stadium|event|festival|human|airline|hotel|cemetery|neighbo|quarter|municipal|district|borough|street|organi[sz]ation|theme park", re.I)
+SPORT = re.compile(r"stadium|sport|football|arena|soccer|baseball|racecourse|convention", re.I)
+SOUR = re.compile(r"tourist trap|overpriced|lacklustre|lackluster|mediocre|complain|disappoint|\bscam|\brude\b|not worth|avoid", re.I)   # tavsiye edilmeyen yer rotaya girmez
 OLD_CAFE = re.compile(r"\b(since|founded|established|opened|dating|dates|open(ed)? in)\b[^.]{0,40}\b(1[5-8]\d\d|19[0-5]\d)\b|\boldest\b|\bhistoric(al)? (caf|coffee|bar|pub)", re.I)
 
 
@@ -86,7 +88,7 @@ def plain(s):
 
 def short(text, lo=90, hi=330):
     """Baştan bir iki tam cümle. Yarım cümle bırakmaz."""
-    sents = re.split(r"(?<=[a-z0-9)\"'%])(?<!\bSt)(?<!\bMt)(?<!\bDr)(?<!\bNo)(?<!\bca)[.!?]\s+(?=[A-Z0-9\"'(])", text)
+    sents = re.split(r"(?<=[a-z0-9)\"'%][.!?])(?<!\bSt\.)(?<!\bMt\.)(?<!\bDr\.)(?<!\bNo\.)(?<!\bca\.)\s+(?=[A-Z0-9\"'(])", text)
     out = ""
     for s in sents:
         s = s.strip()
@@ -94,6 +96,7 @@ def short(text, lo=90, hi=330):
         if out and len(out) + len(s) > hi: break
         out = (out + " " + s).strip()
         if len(out) >= lo: break
+    if out.count("(") > out.count(")"): out = out[:out.rfind("(")].rstrip(" ,;") + "."      # yarım parantez
     return out if 40 <= len(out) <= hi + 120 else ""
 
 
@@ -107,9 +110,12 @@ def listings(title):
     d = http(VOY + "?action=query&format=json&list=allpages&aplimit=100&apfilterredir=nonredirects&apprefix=" + urllib.parse.quote(title + "/"))
     subs = [p["title"] for p in d["query"]["allpages"]]
     out = []
-    for part in chunks([title] + subs, 20):
-        pages, _ = wiki(VOY, prop="revisions", rvprop="content", rvslots="main", titles="|".join(part))
-        for t, p in pages.items():
+    week = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for t in [title] + subs:
+        # Bir hafta önceki sürüm: bozuk ya da kötü niyetli düzenleme olduysa gönüllüler o sürede geri almış olur
+        d = http(VOY + "?" + urllib.parse.urlencode({"action": "query", "format": "json", "formatversion": "2", "prop": "revisions", "rvprop": "content", "rvslots": "main",
+                                                     "rvlimit": "1", "rvstart": week, "titles": t}))
+        for p in d["query"]["pages"]:
             if not p.get("revisions"): continue
             for f in templates(p["revisions"][0]["slots"]["main"]["content"]):
                 try: lat, lng = float(f["lat"]), float(f["long"])
@@ -118,7 +124,7 @@ def listings(title):
                 if name: out.append({"name": name, "lat": lat, "lng": lng, "type": f["_type"], "text": plain(f.get("content")), "address": plain(f.get("address")),
                                      "hours": plain(f.get("hours")), "price": plain(f.get("price")), "edit": f.get("lastedit", ""), "q": f.get("wikidata", "").strip(), "wp": plain(f.get("wikipedia")),
                                      "src": t})
-        time.sleep(0.3)
+        time.sleep(0.1)
     return out
 
 
@@ -145,6 +151,14 @@ def rate(places):
         old = out.get(p["q"])
         if not old or len(p["text"]) > len(old["text"]): out[p["q"]] = p              # aynı yer iki sayfada: uzun anlatım kalsın
     return list(out.values())
+
+
+def twins(ps):
+    """Aynı yerin iki yazılışı (Museo Capitolino / Musei Capitolini) tek durak sayılır; daha ünlüsü kalır."""
+    out = []
+    for p in sorted(ps, key=lambda p: -p["fame"]):
+        if not any(dist(p["lat"], p["lng"], x["lat"], x["lng"]) < 300 and difflib.SequenceMatcher(None, p["name"].lower(), x["name"].lower()).ratio() > 0.8 for x in out): out.append(p)
+    return out
 
 
 def kind_label(kinds):
@@ -243,16 +257,17 @@ def build(city, theme, all_places, helpers, sponsors, used):
     if theme == "landmarks": ps = [p for p in ps if p["fame"] >= 12]
     ps = sorted(ps, key=lambda p: -p["fame"])[:40]
     if len(ps) < 2 * MIN_DAY: return None, f"only {len(ps)} good places"
-    days = []
-    for stops in split_days(ps):
+    days, drop = [], []
+    for stops in split_days(ps, 7):                       # yedi aday günden kontrolü geçen ilk üçü
+        if len(days) == 3: break
         w = walk(stops)
-        if not w: continue
+        if not w: drop.append("no path"); continue
         m = sum(l["m"] for l in w["legs"])
-        if m > MAX_DAY or max(l["m"] for l in w["legs"]) > MAX_LEG: continue
+        if m > MAX_DAY or max(l["m"] for l in w["legs"]) > MAX_LEG: drop.append(f"{m / 1000:.1f} km"); continue
         wc, n_wc, gap = breaks(w["pts"], helpers)
-        if not n_wc or gap > MAX_GAP: continue
-        cafes = []
-        for p in used["cafes"]:
+        if not n_wc or gap > MAX_GAP: drop.append("no toilet" if not n_wc else f"{gap} m without a toilet"); continue
+        cafes, had = [], {c["name"] for x in days for c in x["cafes"]}
+        for p in [p for p in used["cafes"] if p["name"] not in had]:
             off, at = along(w["pts"], p["lat"], p["lng"])
             if off <= 200: cafes.append(dict(name=p["name"], lat=p["lat"], lng=p["lng"], text=short(p["text"], 60, 240), src=p["src"], off=round(off / 10) * 10, at=round(at)))
         cafes = [c for c in cafes if c["text"]][:1]
@@ -265,7 +280,7 @@ def build(city, theme, all_places, helpers, sponsors, used):
                      "stops": [{"name": p["name"], "typ": kind_label(p["kinds"]), "lat": round(p["lat"], 6), "lng": round(p["lng"], 6), "text": short(p["text"]),
                                 "address": p["address"][:80], "hours": p["hours"][:120] if recent(p["edit"]) else "", "price": p["price"][:80] if recent(p["edit"]) else "",
                                 "src": p["src"]} for p in stops]})
-    if len(days) < 2: return None, f"only {len(days)} full day"
+    if len(days) < 2: return None, f"only {len(days)} full day from {len(ps)} places ({', '.join(drop)})"
     n = len(days)
     if theme == "sacred":
         kinds = " ".join(s["typ"] for d in days for s in d["stops"])
@@ -313,8 +328,9 @@ def grow(state, cities, slug_of, n):
         try:
             ls = [p for p in listings(title) if c["min_lat"] <= p["lat"] <= c["max_lat"] and c["min_lng"] <= p["lng"] <= c["max_lng"]]
             sights = rate([p for p in ls if p["type"] in ("see", "do") and p["text"] and not SKIP_NAME.search(p["name"]) and not closed(p)])
-            sights = [p for p in sights if p["fame"] >= 3 and not SKIP_TYPE.search(" | ".join(p["kinds"][:1]))]
-            cafes = [p for p in ls if p["type"] in ("eat", "drink") and OLD_CAFE.search(p["text"]) and not closed(p)]
+            sights = twins([p for p in sights if p["fame"] >= 3 and not SKIP_TYPE.search(" | ".join(p["kinds"][:1])) and not SPORT.search(" | ".join(p["kinds"]))
+                            and not SOUR.search(short(p["text"]))])
+            cafes = [p for p in ls if p["type"] in ("eat", "drink") and OLD_CAFE.search(p["text"]) and not closed(p) and not SOUR.search(p["text"])]
             helpers = sb_all(f"places?select=kind,name,info,lat,lng&city=eq.{c['id']}&active=eq.true&kind=in.(public,water)&lat=not.is.null&order=id")
             ads = sb_all(f"businesses?select=name,lat,lng,blurb,website&active=eq.true&city=eq.{c['id']}&lat=not.is.null&order=id")
             prev = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((DATA / "tours").glob(f"{c['id']}--*.json"))]

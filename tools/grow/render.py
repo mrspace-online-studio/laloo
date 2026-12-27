@@ -92,7 +92,7 @@ def tour_html(t):
               "@type": "TouristAttraction", "name": x["name"], "geo": {"@type": "GeoCoordinates", "latitude": x["lat"], "longitude": x["lng"]}}}
               for k, x in enumerate(d["stops"])]} for i, d in enumerate(t["days"])],
           "provider": {"@type": "Organization", "name": "Laloo", "url": SITE}}
-    js = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    js = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     tabs = "".join(f'<a href="?day={i+1}" data-d="{i}">Day {i+1}</a>' for i in range(n))
     src = ", ".join(f'<a href="https://en.wikivoyage.org/wiki/{quote(x.replace(" ", "_"))}" rel="noopener">{e(x)}</a>' for x in t["sources"])
     city = f"/{t['citySlug']}/"

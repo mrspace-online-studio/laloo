@@ -56,6 +56,14 @@ class Tours(unittest.TestCase):
         self.assertTrue(T.closed({"text": "A lovely old palace with a famous garden and a view.", "hours": "Closed for restoration"}))
         self.assertFalse(T.closed({"text": "A lovely old palace with a famous garden and a view.", "hours": "Tue-Sun 09:00-17:00, closed Mon"}))
 
+    def test_no_half_parenthesis(self):
+        self.assertEqual(T.short("The Pantry on Figueroa Street boasts that it has never closed since it first opened in 1924 (want proof? There are no locks)."),
+                         "The Pantry on Figueroa Street boasts that it has never closed since it first opened in 1924.")
+
+    def test_same_place_twice(self):
+        mk = lambda n, f: {"name": n, "fame": f, "lat": 41.893, "lng": 12.483}
+        self.assertEqual([p["name"] for p in T.twins([mk("Museo Capitolino", 5), mk("Musei Capitolini", 60), mk("Vittoriano", 50)])], ["Musei Capitolini", "Vittoriano"])
+
     def test_breaks_and_gap(self):
         pts = [[41.0, 12.0], [41.0, 12.05]]                                       # ~4,2 km düz yol
         mk = lambda lng, **k: dict({"kind": "public", "name": "Public restroom", "info": "Free", "lat": 41.0005, "lng": lng}, **k)

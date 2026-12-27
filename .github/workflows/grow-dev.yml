@@ -17,7 +17,7 @@ jobs:
           SUPABASE_SECRET: ${{ secrets.SUPABASE_SECRET }}
           PYTHONUNBUFFERED: "1"
           GROW_DRY: "1"
-          GROW_WANT: rome/museums,istanbul/landmarks,la/landmarks,lisbon/landmarks,kyoto/sacred,athens/old-city,edinburgh/landmarks,singapore/green
+          GROW_WANT: rome/museums,istanbul/landmarks,lisbon/landmarks,kyoto/sacred,singapore/green,paris/museums,nyc/landmarks
           GROW_TOURS: "8"
       - continue-on-error: true
         run: mkdir -p _preview && git config user.name "laloo-bot" && git config user.email "actions@github.com" && git add tools/grow/data && (git commit -qm "Growth worker dry run output" && git push || true)
