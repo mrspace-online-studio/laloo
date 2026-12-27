@@ -1,4 +1,4 @@
-import copy, io, sys, unittest
+import copy, io, re, sys, unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
@@ -179,6 +179,21 @@ class Gate(unittest.TestCase):
             with redirect_stdout(io.StringIO()): self.assertEqual(C.open_cities(state, [], 5), [])
         finally: C.gate.city = real
         self.assertEqual(len(state["queue"]), 5)
+
+
+class Workflow(unittest.TestCase):
+    def test_no_key_twice(self):
+        """Aynı ayar iki kez yazılırsa GitHub dosyayı hiç çalıştırmaz ve gece güncellemesi durur."""
+        for f in (Path(__file__).resolve().parents[1] / ".github/workflows").glob("*.yml"):
+            seen = {}
+            for n, line in enumerate(f.read_text(encoding="utf-8").splitlines()):
+                m = re.match(r"( *)(- )?([A-Za-z_][\w-]*):(\s|$)", line)
+                if not m: continue
+                depth = len(m[1]) + (2 if m[2] else 0)
+                seen = {k: v for k, v in seen.items() if k <= depth}
+                if m[2]: seen[depth] = set()
+                self.assertNotIn(m[3], seen.setdefault(depth, set()), f"{f.name}:{n + 1}")
+                seen[depth].add(m[3])
 
 
 class Page(unittest.TestCase):
