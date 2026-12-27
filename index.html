@@ -21,7 +21,7 @@ if (/access_token=|error_description=/.test(location.hash)) location.replace("/a
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css">
-<link rel="stylesheet" href="explore.css?v=9">
+<link rel="stylesheet" href="explore.css?v=10">
 <style id="dd-sponsor-css">
   /* Damn Denim sponsorship: açılış/geçiş ekranı. Kayan alt yazı ve liste satırı explore.css içindeki .dd-strip ve .dd-card. */
   @font-face{font-family:"DD Slab";src:url("assets/sponsor/fonts/arvo-denim.woff2") format("woff2");font-weight:700;font-display:swap}
@@ -102,10 +102,18 @@ if (/access_token=|error_description=/.test(location.hash)) location.replace("/a
 </head>
 <body>
 <template id="dd-splash-tpl"><div class="dd-splash" id="dd-splash" lang="en" aria-hidden="true">
-  <div class="dd-scene dd-scene-laloo"><span class="dd-logo-wrap"><span class="dd-aura"></span><img src="assets/sponsor/laloo-logo.webp" alt="" width="434" height="120"></span><p><span class="dd-w1">THE WORLDWIDE</span> <span class="dd-w2">BATHROOM FINDER</span> <span class="dd-w3">IN <b>180+</b> CITIES</span></p></div>
+  <div class="dd-scene dd-scene-laloo"><span class="dd-logo-wrap"><span class="dd-aura"></span><img src="assets/sponsor/laloo-logo.webp" alt="" width="434" height="120"></span><p><span class="dd-w1">THE WORLDWIDE</span> <span class="dd-w2">BATHROOM FINDER</span> <span class="dd-w3">IN <b data-cities>200+</b> CITIES</span></p></div>
   <div class="dd-scene dd-scene-denim"><span class="dd-door dd-door-l"></span><span class="dd-door dd-door-r"></span><span class="dd-kicker">LALOO IS PRESENTED BY</span><span class="dd-logo-wrap"><span class="dd-aura"></span><img src="assets/sponsor/damn-denim-logo.webp" alt="" width="360" height="234"></span><p><em><span class="dd-l1">THE <span class="dd-cal">CALIFORNIA</span></span> <span class="dd-l2">JEANS HOUSE,</span> <span class="dd-l3">SHIPPING WORLDWIDE</span></em></p><span class="dd-ship">SHOP AT DAMNDENIM.US</span></div>
 </div></template>
 <script>
+// Konum, açılış ekranı dururken hemen sorulur ki harita kişinin olduğu yerde açılsın.
+// Yer gösteren linkler (?at=) ve tanıtım çerçevesi (?embed) sormaz. Cevabı aşağıdaki start() alır.
+window.geoEarly = {};
+(function(){
+  var q = new URLSearchParams(location.search), g = window.geoEarly;
+  if (q.has("at") || q.has("embed") || !navigator.geolocation) return;
+  g.id = navigator.geolocation.watchPosition(function(p){ g.pos = p; if (g.on) g.on(p); }, function(e){ g.err = e; if (g.fail) g.fail(e); }, { enableHighAccuracy:true, timeout:15000, maximumAge:30000 });
+})();
 // Damn Denim açılış ekranı: her girişte ~7,6 sn animasyonlu (hareket azaltma açıksa ~2,9 sn sade) (Laloo, sonra Damn Denim); site içi bir sayfaya geçerken 1,5 sn Damn Denim. Dokununca geçer. Harita arkada normal yüklenir.
 (function(){
   var tpl=document.getElementById("dd-splash-tpl");if(!tpl||!tpl.content)return;
@@ -143,7 +151,6 @@ if (/access_token=|error_description=/.test(location.hash)) location.replace("/a
 <a class="skip-link" href="#place-list" data-i="skip_results">Skip to places</a>
 <header class="app-header">
   <h1><img src="logo-header.png" alt="LALOO" width="434" height="120"><span class="vh" data-i="tag">Find a bathroom anywhere</span></h1>
-  <button id="locate" type="button" data-ic="loc"><span data-i="find_near_short">Near me</span></button>
   <button id="saved-button" type="button" aria-pressed="false" data-ic="save" data-l="view_saved" aria-label="Saved"></button>
   <button id="menu-button" type="button" aria-haspopup="dialog" data-ic="menu" data-l="menu_btn" aria-label="Menu"></button>
 </header>
@@ -163,7 +170,11 @@ if (/access_token=|error_description=/.test(location.hash)) location.replace("/a
   <section class="map-stage" aria-label="Map">
     <div id="map"></div>
     <div id="msg" role="status" aria-live="polite"></div>
+    <div id="loc-wait" class="loc-wait" role="status"><i aria-hidden="true"></i><p data-i="loc_wait">Finding where you are…</p><button id="loc-skip" type="button" data-i="loc_skip">Skip</button></div>
+    <div id="loc-bar" class="loc-bar" role="status" hidden><button id="loc-on" type="button" data-ic="loc"><span data-i="loc_on">Turn on location</span></button><p id="loc-help" hidden></p><button id="loc-close" type="button" data-ic="x" data-l="close" aria-label="Close" hidden></button></div>
+    <button id="credits" class="credits" type="button" aria-expanded="true" data-l="credits" aria-label="Map credits"><span aria-hidden="true">i</span></button>
     <button id="list-button" class="list-button" type="button" data-ic="list"><span data-i="list_btn">List</span></button>
+    <button id="locate" class="here-button" type="button" aria-pressed="false" data-l="here" aria-label="Show where I am"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="3.4"/></svg></button>
   </section>
   <section class="explorer" aria-label="Places">
     <div id="scroller">
@@ -187,7 +198,7 @@ if (/access_token=|error_description=/.test(location.hash)) location.replace("/a
   </section>
 </main>
 <button id="city-line" class="city-line" type="button" data-ic="translate"><b></b><span></span></button>
-<a class="dd-strip" lang="en" href="https://damndenim.us/" target="_blank" rel="sponsored noopener" aria-label="Sponsored by Damn Denim, the California jeans house shipping worldwide. Opens damndenim.us in a new tab"><span class="dd-strip-track" aria-hidden="true"><span class="dd-strip-set"><span>Bathrooms in 180+ cities</span><i></i><span>Sponsored by</span><img class="dd-strip-dd" src="assets/sponsor/damn-denim-logo.webp" alt="" width="360" height="234" decoding="async"><span>California's jeans house</span><i></i><span>Shipping worldwide</span><i></i><span>damndenim.us</span><i></i></span><span class="dd-strip-set"><span>Bathrooms in 180+ cities</span><i></i><span>Sponsored by</span><img class="dd-strip-dd" src="assets/sponsor/damn-denim-logo.webp" alt="" width="360" height="234" decoding="async"><span>California's jeans house</span><i></i><span>Shipping worldwide</span><i></i><span>damndenim.us</span><i></i></span></span></a>
+<a class="dd-strip" lang="en" href="https://damndenim.us/" target="_blank" rel="sponsored noopener" aria-label="Sponsored by Damn Denim, the California jeans house shipping worldwide. Opens damndenim.us in a new tab"><span class="dd-strip-track" aria-hidden="true"><span class="dd-strip-set"><span>Bathrooms in <b data-cities>200+</b> cities</span><i></i><span>Sponsored by</span><img class="dd-strip-dd" src="assets/sponsor/damn-denim-logo.webp" alt="" width="360" height="234" decoding="async"><span>California's jeans house</span><i></i><span>Shipping worldwide</span><i></i><span>damndenim.us</span><i></i></span><span class="dd-strip-set"><span>Bathrooms in <b data-cities>200+</b> cities</span><i></i><span>Sponsored by</span><img class="dd-strip-dd" src="assets/sponsor/damn-denim-logo.webp" alt="" width="360" height="234" decoding="async"><span>California's jeans house</span><i></i><span>Shipping worldwide</span><i></i><span>damndenim.us</span><i></i></span></span></a>
 <dialog id="menu" aria-labelledby="menu-title">
   <div class="modal-head"><h2 id="menu-title" tabindex="-1" autofocus data-i="menu_btn">Menu</h2><button type="button" data-ic="x" data-l="close" data-shut aria-label="Close"></button></div>
   <ul class="menu-list">
@@ -268,26 +279,26 @@ zh:{rate:"⭐ 评分",report:"举报",reportQ:"确定举报？",reported:"谢谢
 ja:{rate:"⭐ 評価する",report:"報告",reportQ:"報告しますか？",reported:"ありがとうございます。確認します",storyFrom:"旅行者のストーリーより",readStory:"ストーリーを読む",photo_l:"入口のドアか看板の写真",photo_h:"ほかの人が入口を見つけやすくなります。外側だけ撮ってください。",photo_need:"入口のドアか看板の写真を追加してください。",photo_add:"📷 写真を追加",uploading:"アップロード中…",early:"🏅 2027年、Lalooの最初のメンバーに",water:"飲料水",refill:"ボトルに給水できます",seasonal:"季節限定",tag:"どこでもトイレが見つかる",near:"📍 現在地周辺",all:"すべて",pub:"🚻 公衆トイレ",cafe:"☕ カフェ",tips:"⭐ おすすめ",contact:"➕ トイレを追加",inst_t:"Laloo をホーム画面に追加",inst_s:"最寄りのトイレまでワンタップ。アプリのダウンロードは不要です。",inst_add:"追加",inst_ios:"共有ボタンをタップして、\"ホーム画面に追加\" を選んでください。",loading:"読み込み中…",loadingB:"トイレを読み込み中…",loadFail:"トイレを読み込めませんでした。タップして再試行",zoom:"地図を拡大するとトイレが表示されます",noTips:"このあたりにはまだおすすめがありません。地図を縮小してください",noBath:"このエリアにトイレはありません",allowRoute:"ルート表示には位置情報を許可してください",allowLoc:"近くのトイレを見るには位置情報を許可してください",noLoc:"位置情報を取得できません",finding:"ルートを検索中…",copied:"コードをコピーしました。レジで見せてください",min:"分",route:"🚶 ルートを表示",gmaps:"Google マップ",web:"ウェブサイト",local:"地元のお店",code:"🎟️ タップしてコードをコピー：",Free:"無料",Paid:"有料",Customers:"利用客のみ",Ticket:"チケットが必要",askInside:"店内で聞いてください。通常は利用客向けです",custOnly:"利用客のみ",pubRest:"公衆トイレ",rest:"トイレ",story:"📖 誰も知らない場所を知っていますか？あなたのストーリーを教えてください",add_t:"トイレを追加",name_l:"場所の名前",where_l:"どこにありますか？",where_ph:"住所または簡単な説明",note_l:"ほかの人へのひとこと（任意）",note_ph:"きれい？無料？暗証番号は必要？",useloc:"現在地を使う",send:"送信",thanks:"ありがとうございます！確認して地図に追加します。",fail:"送信できませんでした。もう一度お試しください。",ad:"近くにお店がありますか？Laloo で旅行者に見つけてもらいましょう",privacy:"プライバシー",rev:"レビュー",closed:"一時閉鎖中",verif:"✓ 市が確認済み",priv_t:"プライバシー",priv_b:"Laloo は無料で、アカウントも不要です。どの機能が役立っているかを知るため、端末に保存されたランダムな番号で訪問数を匿名で数えています。名前、メールアドレス、位置情報を保存することはありません。位置情報はブラウザの中だけにとどまり、ルートを調べるときは出発地と目的地だけが OpenStreetMap のルートサービスに送られます。お問い合わせ：hello@laloo.org",close:"閉じる",toomany:"今日はたくさん送っていただきました。ありがとうございます！また明日お試しください。",search_ph:"🔍 都市や場所を検索",noResults:"見つかりませんでした"},
 };
 const EXPLORE_TEXT = {
- en:{map_label:"Your everyday travel companion",map_title:"A good stop, wherever you are.",map_intro:"Bathrooms, water and local tips. Keep your day moving.",find_near:"Find a bathroom near me",find_near_short:"Near me",view_nearby:"Nearby",view_discover:"Explore",view_saved:"Saved",water_short:"Water",stops_title:"Stops around you",discover_title:"A little detour?",saved_title:"Your good stops",nav_cities:"Cities",nav_routes:"Loo Routes",nav_stories:"Stories",nav_about:"About",my_laloo:"My Laloo",share_short:"Share a story",map_area:"Around the map center",map_hint:"Move the map. Find your next stop.",near_area:"Around your location",legend_bath:"Bathrooms",legend_tips:"Tips & stories",more_places:"Show more places",surprise:"Surprise me",save_place:"Save place",unsave_place:"Remove from saved",show_place:"On the map",walk_place:"Directions",from_you:"from you · direct distance",from_center:"from map center · direct distance",places_count:"{n} places in this area",saved_count_text:"{n} saved on this device",empty_saved:"Your next good stop starts here.",empty_saved_body:"Save a useful place with the bookmark button. Find it here next time, on this device.",empty_near:"No stops on this part of the map.",empty_near_body:"Try moving the map or choosing another type of place.",empty_discover:"A little adventure starts with a good stop.",empty_discover_body:"Browse walking guides, or share a place you love. Local stories will appear here when available.",browse_routes:"Find a walking guide",all_places:"Show all places",access_unknown:"Access details unknown",hours_unknown:"Hours not listed",check_access:"Check access and hours before you go.",no_surprise:"No discoveries in this area yet. Try another area or our walking guides.",saved_local:"Saved on this device",saved_session:"Browser storage unavailable. Saved for this visit only.",collapsed_label:"Expand places",expanded_label:"Collapse places",skip_results:"Skip to places",choose_city:"Choose a city",guide_label:"A walk with good stops",story_label:"Traveler story",place_label:"Place",search_ph:"Search a city or place"},
- tr:{map_label:"Günün küçük yol arkadaşı",map_title:"Nerede olursan ol, iyi bir mola.",map_intro:"Tuvaletler, su noktaları ve yerel ipuçları. Gününe rahatça devam et.",find_near:"Yakınımda tuvalet bul",find_near_short:"Yakınımda",view_nearby:"Yakınımda",view_discover:"Keşfet",view_saved:"Kaydedilen",water_short:"Su",stops_title:"Çevrendeki molalar",discover_title:"Küçük bir keşfe ne dersin?",saved_title:"Senin mola yerlerin",nav_cities:"Şehirler",nav_routes:"Mola rotaları",nav_stories:"Hikâyeler",nav_about:"Hakkında",my_laloo:"Benim Laloo'm",share_short:"Hikâyeni paylaş",map_area:"Haritanın çevresinde",map_hint:"Haritayı gezdir. Yeni bir mola bul.",near_area:"Konumunun çevresinde",legend_bath:"Tuvaletler",legend_tips:"Öneri ve hikâyeler",more_places:"Daha fazla yer göster",surprise:"Beni şaşırt",save_place:"Yeri kaydet",unsave_place:"Kaydı kaldır",show_place:"Haritada gör",walk_place:"Yol tarifi",from_you:"konumundan · kuş uçuşu",from_center:"harita merkezinden · kuş uçuşu",places_count:"Bu bölgede {n} yer",saved_count_text:"Bu cihazda {n} kayıt",empty_saved:"Bir sonraki iyi molan burada başlıyor.",empty_saved_body:"İşine yarayan yeri kayıt düğmesiyle sakla. Bu cihazda tekrar geldiğinde burada bul.",empty_near:"Haritanın bu kısmında mola yeri yok.",empty_near_body:"Haritayı gezdir veya başka bir yer türünü seç.",empty_discover:"Küçük bir macera, iyi bir molayla başlar.",empty_discover_body:"Yürüyüş rehberlerine göz at veya sevdiğin bir yeri paylaş. Yerel hikâyeler hazır olduğunda burada görünür.",browse_routes:"Bir yürüyüş rotası bul",all_places:"Tüm yerleri göster",access_unknown:"Erişim bilgisi bilinmiyor",hours_unknown:"Saat bilgisi yok",check_access:"Gitmeden önce erişimi ve saatleri kontrol et.",no_surprise:"Burada henüz keşif yok. Başka bir bölgeyi veya yürüyüş rehberlerini dene.",saved_local:"Bu cihazda kaydedildi",saved_session:"Tarayıcı depolaması kullanılamıyor. Yalnızca bu ziyaret için kaydedildi.",collapsed_label:"Yerleri aç",expanded_label:"Yerleri daralt",skip_results:"Yerlere geç",choose_city:"Bir şehir seç",guide_label:"Molalı bir yürüyüş",story_label:"Gezgin hikâyesi",place_label:"Yer",search_ph:"Şehir ya da yer ara"}
+ en:{map_label:"Your everyday travel companion",map_title:"A good stop, wherever you are.",map_intro:"Bathrooms, water and local tips. Keep your day moving.",find_near:"Find a bathroom near me",view_nearby:"Nearby",view_discover:"Explore",view_saved:"Saved",water_short:"Water",stops_title:"Stops around you",discover_title:"A little detour?",saved_title:"Your good stops",nav_cities:"Cities",nav_routes:"Loo Routes",nav_stories:"Stories",nav_about:"About",my_laloo:"My Laloo",share_short:"Share a story",map_area:"Around the map center",map_hint:"Move the map. Find your next stop.",near_area:"Around your location",legend_bath:"Bathrooms",legend_tips:"Tips & stories",more_places:"Show more places",surprise:"Surprise me",save_place:"Save place",unsave_place:"Remove from saved",show_place:"On the map",walk_place:"Directions",from_you:"from you · direct distance",from_center:"from map center · direct distance",places_count:"{n} places in this area",saved_count_text:"{n} saved on this device",empty_saved:"Your next good stop starts here.",empty_saved_body:"Save a useful place with the bookmark button. Find it here next time, on this device.",empty_near:"No stops on this part of the map.",empty_near_body:"Try moving the map or choosing another type of place.",empty_discover:"A little adventure starts with a good stop.",empty_discover_body:"Browse walking guides, or share a place you love. Local stories will appear here when available.",browse_routes:"Find a walking guide",all_places:"Show all places",access_unknown:"Access details unknown",hours_unknown:"Hours not listed",check_access:"Check access and hours before you go.",no_surprise:"No discoveries in this area yet. Try another area or our walking guides.",saved_local:"Saved on this device",saved_session:"Browser storage unavailable. Saved for this visit only.",collapsed_label:"Expand places",expanded_label:"Collapse places",skip_results:"Skip to places",choose_city:"Choose a city",guide_label:"A walk with good stops",story_label:"Traveler story",place_label:"Place",search_ph:"Search a city or place"},
+ tr:{map_label:"Günün küçük yol arkadaşı",map_title:"Nerede olursan ol, iyi bir mola.",map_intro:"Tuvaletler, su noktaları ve yerel ipuçları. Gününe rahatça devam et.",find_near:"Yakınımda tuvalet bul",view_nearby:"Yakınımda",view_discover:"Keşfet",view_saved:"Kaydedilen",water_short:"Su",stops_title:"Çevrendeki molalar",discover_title:"Küçük bir keşfe ne dersin?",saved_title:"Senin mola yerlerin",nav_cities:"Şehirler",nav_routes:"Mola rotaları",nav_stories:"Hikâyeler",nav_about:"Hakkında",my_laloo:"Benim Laloo'm",share_short:"Hikâyeni paylaş",map_area:"Haritanın çevresinde",map_hint:"Haritayı gezdir. Yeni bir mola bul.",near_area:"Konumunun çevresinde",legend_bath:"Tuvaletler",legend_tips:"Öneri ve hikâyeler",more_places:"Daha fazla yer göster",surprise:"Beni şaşırt",save_place:"Yeri kaydet",unsave_place:"Kaydı kaldır",show_place:"Haritada gör",walk_place:"Yol tarifi",from_you:"konumundan · kuş uçuşu",from_center:"harita merkezinden · kuş uçuşu",places_count:"Bu bölgede {n} yer",saved_count_text:"Bu cihazda {n} kayıt",empty_saved:"Bir sonraki iyi molan burada başlıyor.",empty_saved_body:"İşine yarayan yeri kayıt düğmesiyle sakla. Bu cihazda tekrar geldiğinde burada bul.",empty_near:"Haritanın bu kısmında mola yeri yok.",empty_near_body:"Haritayı gezdir veya başka bir yer türünü seç.",empty_discover:"Küçük bir macera, iyi bir molayla başlar.",empty_discover_body:"Yürüyüş rehberlerine göz at veya sevdiğin bir yeri paylaş. Yerel hikâyeler hazır olduğunda burada görünür.",browse_routes:"Bir yürüyüş rotası bul",all_places:"Tüm yerleri göster",access_unknown:"Erişim bilgisi bilinmiyor",hours_unknown:"Saat bilgisi yok",check_access:"Gitmeden önce erişimi ve saatleri kontrol et.",no_surprise:"Burada henüz keşif yok. Başka bir bölgeyi veya yürüyüş rehberlerini dene.",saved_local:"Bu cihazda kaydedildi",saved_session:"Tarayıcı depolaması kullanılamıyor. Yalnızca bu ziyaret için kaydedildi.",collapsed_label:"Yerleri aç",expanded_label:"Yerleri daralt",skip_results:"Yerlere geç",choose_city:"Bir şehir seç",guide_label:"Molalı bir yürüyüş",story_label:"Gezgin hikâyesi",place_label:"Yer",search_ph:"Şehir ya da yer ara"}
 };
 Object.assign(EXPLORE_TEXT.en,{sheet_up:"Drag up",sheet_down:"Drag down",group_places:"{n} nearby places",open_group:"Choose a place"});
 Object.assign(EXPLORE_TEXT.tr,{sheet_up:"Yukarı çek",sheet_down:"Aşağı çek",group_places:"{n} yakın yer",open_group:"Bir yer seç"});
 Object.entries(EXPLORE_TEXT).forEach(([lang, words]) => Object.assign(TXT[lang], words));
 // Ana sayfadaki kısa yazılar, her dilde. Eksik olan İngilizceye düşer.
 const HOME_TEXT = {
- en:{list_btn:"List",map_btn:"Map",menu_btn:"Menu",prev_btn:"Previous",next_btn:"Next",near_free:"Nearest free restroom",near_first:"Nearest",near_next:"Next nearest",near_center:"Nearest to the map center",ask_loo:"Where is the restroom?"},
- tr:{list_btn:"Liste",map_btn:"Harita",menu_btn:"Menü",prev_btn:"Önceki",next_btn:"Sonraki",near_free:"En yakın ücretsiz tuvalet",near_first:"En yakın",near_next:"Sıradaki en yakın",near_center:"Harita ortasına en yakın",ask_loo:"Tuvalet nerede?"},
- es:{find_near_short:"Cerca",list_btn:"Lista",map_btn:"Mapa",menu_btn:"Menú",prev_btn:"Anterior",next_btn:"Siguiente",near_free:"Baño gratis más cercano",near_first:"El más cercano",near_next:"El siguiente",near_center:"Más cerca del centro del mapa",ask_loo:"¿Dónde está el baño?",walk_place:"Cómo llegar",view_saved:"Guardados",view_discover:"Explorar",water_short:"Agua",nav_cities:"Ciudades",nav_routes:"Rutas",nav_stories:"Historias",nav_about:"Acerca de",my_laloo:"Mi Laloo",share_short:"Comparte una historia",save_place:"Guardar",unsave_place:"Quitar de guardados",more_places:"Ver más",all_places:"Ver todos",from_you:"desde ti, en línea recta",from_center:"desde el centro del mapa, en línea recta",empty_near:"No hay nada en esta zona del mapa.",empty_near_body:"Mueve el mapa o elige otro tipo de lugar.",access_unknown:"Acceso sin confirmar",check_access:"Comprueba el acceso y el horario antes de ir.",group_places:"{n} lugares cerca",open_group:"Elige un lugar"},
- fr:{find_near_short:"Autour de moi",list_btn:"Liste",map_btn:"Carte",menu_btn:"Menu",prev_btn:"Précédent",next_btn:"Suivant",near_free:"Toilettes gratuites les plus proches",near_first:"Le plus proche",near_next:"Le suivant",near_center:"Le plus proche du centre de la carte",ask_loo:"Où sont les toilettes ?",walk_place:"Itinéraire",view_saved:"Enregistrés",view_discover:"Explorer",water_short:"Eau",nav_cities:"Villes",nav_routes:"Itinéraires",nav_stories:"Histoires",nav_about:"À propos",my_laloo:"Mon Laloo",share_short:"Partager une histoire",save_place:"Enregistrer",unsave_place:"Retirer",more_places:"Voir plus",all_places:"Tout afficher",from_you:"depuis vous, à vol d'oiseau",from_center:"depuis le centre de la carte, à vol d'oiseau",empty_near:"Rien sur cette partie de la carte.",empty_near_body:"Déplacez la carte ou choisissez un autre type de lieu.",access_unknown:"Accès non confirmé",check_access:"Vérifiez l'accès et les horaires avant d'y aller.",group_places:"{n} lieux à côté",open_group:"Choisissez un lieu"},
- de:{find_near_short:"In der Nähe",list_btn:"Liste",map_btn:"Karte",menu_btn:"Menü",prev_btn:"Zurück",next_btn:"Weiter",near_free:"Nächste kostenlose Toilette",near_first:"Am nächsten",near_next:"Die nächste danach",near_center:"Am nächsten zur Kartenmitte",ask_loo:"Wo ist die Toilette?",walk_place:"Route",view_saved:"Gespeichert",view_discover:"Entdecken",water_short:"Wasser",nav_cities:"Städte",nav_routes:"Routen",nav_stories:"Geschichten",nav_about:"Über uns",my_laloo:"Mein Laloo",share_short:"Geschichte teilen",save_place:"Speichern",unsave_place:"Entfernen",more_places:"Mehr anzeigen",all_places:"Alle anzeigen",from_you:"von dir, Luftlinie",from_center:"von der Kartenmitte, Luftlinie",empty_near:"Hier ist auf der Karte nichts eingetragen.",empty_near_body:"Verschiebe die Karte oder wähle eine andere Art.",access_unknown:"Zugang nicht bestätigt",check_access:"Prüfe Zugang und Öffnungszeiten, bevor du losgehst.",group_places:"{n} Orte in der Nähe",open_group:"Ort auswählen"},
- it:{find_near_short:"Vicino a me",list_btn:"Elenco",map_btn:"Mappa",menu_btn:"Menu",prev_btn:"Precedente",next_btn:"Successivo",near_free:"Bagno gratuito più vicino",near_first:"Il più vicino",near_next:"Il successivo",near_center:"Più vicino al centro della mappa",ask_loo:"Dov'è il bagno?",walk_place:"Indicazioni",view_saved:"Salvati",view_discover:"Esplora",water_short:"Acqua",nav_cities:"Città",nav_routes:"Percorsi",nav_stories:"Storie",nav_about:"Chi siamo",my_laloo:"Il mio Laloo",share_short:"Racconta una storia",save_place:"Salva",unsave_place:"Rimuovi",more_places:"Mostra altri",all_places:"Mostra tutti",from_you:"da te, in linea d'aria",from_center:"dal centro della mappa, in linea d'aria",empty_near:"Niente in questa parte della mappa.",empty_near_body:"Sposta la mappa o scegli un altro tipo di posto.",access_unknown:"Accesso da verificare",check_access:"Controlla accesso e orari prima di andare.",group_places:"{n} posti vicini",open_group:"Scegli un posto"},
- pt:{find_near_short:"Perto de mim",list_btn:"Lista",map_btn:"Mapa",menu_btn:"Menu",prev_btn:"Anterior",next_btn:"Próximo",near_free:"Banheiro grátis mais perto",near_first:"O mais perto",near_next:"O seguinte",near_center:"Mais perto do centro do mapa",ask_loo:"Onde fica o banheiro?",walk_place:"Como chegar",view_saved:"Salvos",view_discover:"Explorar",water_short:"Água",nav_cities:"Cidades",nav_routes:"Roteiros",nav_stories:"Histórias",nav_about:"Sobre",my_laloo:"Meu Laloo",share_short:"Compartilhe uma história",save_place:"Salvar",unsave_place:"Remover",more_places:"Mostrar mais",all_places:"Mostrar todos",from_you:"de você, em linha reta",from_center:"do centro do mapa, em linha reta",empty_near:"Nada nesta parte do mapa.",empty_near_body:"Mova o mapa ou escolha outro tipo de lugar.",access_unknown:"Acesso não confirmado",check_access:"Confira o acesso e o horário antes de ir.",group_places:"{n} lugares por perto",open_group:"Escolha um lugar"},
- nl:{find_near_short:"Dichtbij",list_btn:"Lijst",map_btn:"Kaart",menu_btn:"Menu",prev_btn:"Vorige",next_btn:"Volgende",near_free:"Dichtstbijzijnde gratis wc",near_first:"Dichtstbij",near_next:"Daarna het dichtst",near_center:"Dichtst bij het midden van de kaart",ask_loo:"Waar is het toilet?",walk_place:"Route",view_saved:"Bewaard",view_discover:"Ontdekken",water_short:"Water",nav_cities:"Steden",nav_routes:"Routes",nav_stories:"Verhalen",nav_about:"Over ons",my_laloo:"Mijn Laloo",share_short:"Deel een verhaal",save_place:"Bewaren",unsave_place:"Verwijderen",more_places:"Meer tonen",all_places:"Alles tonen",from_you:"vanaf jou, hemelsbreed",from_center:"vanaf het midden van de kaart, hemelsbreed",empty_near:"Niets op dit deel van de kaart.",empty_near_body:"Verschuif de kaart of kies een ander soort plek.",access_unknown:"Toegang niet bevestigd",check_access:"Controleer toegang en openingstijden voor je gaat.",group_places:"{n} plekken dichtbij",open_group:"Kies een plek"},
- pl:{find_near_short:"W pobliżu",list_btn:"Lista",map_btn:"Mapa",menu_btn:"Menu",prev_btn:"Poprzednie",next_btn:"Następne",near_free:"Najbliższa darmowa toaleta",near_first:"Najbliżej",near_next:"Następne najbliżej",near_center:"Najbliżej środka mapy",ask_loo:"Gdzie jest toaleta?",walk_place:"Trasa",view_saved:"Zapisane",view_discover:"Odkrywaj",water_short:"Woda",nav_cities:"Miasta",nav_routes:"Trasy",nav_stories:"Historie",nav_about:"O nas",my_laloo:"Mój Laloo",share_short:"Podziel się historią",save_place:"Zapisz",unsave_place:"Usuń z zapisanych",more_places:"Pokaż więcej",all_places:"Pokaż wszystkie",from_you:"od ciebie, w linii prostej",from_center:"od środka mapy, w linii prostej",empty_near:"Nic na tej części mapy.",empty_near_body:"Przesuń mapę albo wybierz inny rodzaj miejsca.",access_unknown:"Dostęp niepotwierdzony",check_access:"Sprawdź dostęp i godziny przed wyjściem.",group_places:"Miejsca w pobliżu: {n}",open_group:"Wybierz miejsce"},
- ru:{find_near_short:"Рядом",list_btn:"Список",map_btn:"Карта",menu_btn:"Меню",prev_btn:"Назад",next_btn:"Далее",near_free:"Ближайший бесплатный туалет",near_first:"Ближе всего",near_next:"Следующий",near_center:"Ближе всего к центру карты",ask_loo:"Где туалет?",walk_place:"Маршрут",view_saved:"Сохранённые",view_discover:"Обзор",water_short:"Вода",nav_cities:"Города",nav_routes:"Маршруты",nav_stories:"Истории",nav_about:"О нас",my_laloo:"Мой Laloo",share_short:"Поделиться историей",save_place:"Сохранить",unsave_place:"Убрать",more_places:"Показать ещё",all_places:"Показать все",from_you:"от вас, по прямой",from_center:"от центра карты, по прямой",empty_near:"В этой части карты ничего нет.",empty_near_body:"Сдвиньте карту или выберите другой тип мест.",access_unknown:"Доступ не подтверждён",check_access:"Перед выходом проверьте доступ и часы работы.",group_places:"Мест рядом: {n}",open_group:"Выберите место"},
- zh:{find_near_short:"附近",list_btn:"列表",map_btn:"地图",menu_btn:"菜单",prev_btn:"上一个",next_btn:"下一个",near_free:"最近的免费厕所",near_first:"最近",near_next:"下一个最近",near_center:"离地图中心最近",ask_loo:"洗手间在哪里？",walk_place:"路线",view_saved:"已保存",view_discover:"探索",water_short:"饮水",nav_cities:"城市",nav_routes:"路线",nav_stories:"故事",nav_about:"关于",my_laloo:"我的 Laloo",share_short:"分享故事",save_place:"保存",unsave_place:"取消保存",more_places:"显示更多",all_places:"显示全部",from_you:"距你的直线距离",from_center:"距地图中心的直线距离",empty_near:"地图这一带没有地点。",empty_near_body:"移动地图，或选择其他类型。",access_unknown:"开放情况未确认",check_access:"出发前请确认是否开放及开放时间。",group_places:"附近 {n} 个地点",open_group:"选择一个地点"},
- ja:{find_near_short:"現在地",list_btn:"リスト",map_btn:"地図",menu_btn:"メニュー",prev_btn:"前へ",next_btn:"次へ",near_free:"いちばん近い無料トイレ",near_first:"いちばん近い",near_next:"次に近い",near_center:"地図の中心にいちばん近い",ask_loo:"トイレはどこですか？",walk_place:"行き方",view_saved:"保存済み",view_discover:"見つける",water_short:"水",nav_cities:"都市",nav_routes:"ルート",nav_stories:"ストーリー",nav_about:"Laloo について",my_laloo:"マイ Laloo",share_short:"ストーリーを投稿",save_place:"保存する",unsave_place:"保存を解除",more_places:"もっと見る",all_places:"すべて表示",from_you:"現在地からの直線距離",from_center:"地図の中心からの直線距離",empty_near:"この範囲には見つかりません。",empty_near_body:"地図を動かすか、別の種類を選んでください。",access_unknown:"利用条件は未確認",check_access:"行く前に利用条件と時間を確認してください。",group_places:"近くに {n} か所",open_group:"場所を選ぶ"}
+ en:{loc_wait:"Finding where you are…",loc_skip:"Skip",loc_on:"Turn on location",here:"Show where I am",credits:"Map credits",loc_help_ios:"Safari is blocking location. Tap the menu next to the address, then Website Settings, Location, Allow.",loc_help:"Location is blocked for laloo.org. Allow it in your browser or phone settings.",list_btn:"List",map_btn:"Map",menu_btn:"Menu",prev_btn:"Previous",next_btn:"Next",near_free:"Nearest free restroom",near_first:"Nearest",near_next:"Next nearest",near_center:"Nearest to the map center",ask_loo:"Where is the restroom?"},
+ tr:{loc_wait:"Olduğun yer bulunuyor…",loc_skip:"Geç",loc_on:"Konumu aç",here:"Olduğum yeri göster",credits:"Harita kaynakları",loc_help_ios:"Safari konumu engelliyor. Adresin yanındaki menüye dokun, Web Sitesi Ayarları, Konum, İzin Ver.",loc_help:"laloo.org için konum engelli. Tarayıcının ya da telefonun ayarlarından izin ver.",list_btn:"Liste",map_btn:"Harita",menu_btn:"Menü",prev_btn:"Önceki",next_btn:"Sonraki",near_free:"En yakın ücretsiz tuvalet",near_first:"En yakın",near_next:"Sıradaki en yakın",near_center:"Harita ortasına en yakın",ask_loo:"Tuvalet nerede?"},
+ es:{loc_wait:"Buscando dónde estás…",loc_skip:"Omitir",loc_on:"Activar ubicación",here:"Mostrar dónde estoy",credits:"Créditos del mapa",loc_help_ios:"Safari bloquea la ubicación. Toca el menú junto a la dirección, luego Ajustes del sitio web, Ubicación, Permitir.",loc_help:"La ubicación está bloqueada para laloo.org. Permítela en los ajustes del navegador o del móvil.",list_btn:"Lista",map_btn:"Mapa",menu_btn:"Menú",prev_btn:"Anterior",next_btn:"Siguiente",near_free:"Baño gratis más cercano",near_first:"El más cercano",near_next:"El siguiente",near_center:"Más cerca del centro del mapa",ask_loo:"¿Dónde está el baño?",walk_place:"Cómo llegar",view_saved:"Guardados",view_discover:"Explorar",water_short:"Agua",nav_cities:"Ciudades",nav_routes:"Rutas",nav_stories:"Historias",nav_about:"Acerca de",my_laloo:"Mi Laloo",share_short:"Comparte una historia",save_place:"Guardar",unsave_place:"Quitar de guardados",more_places:"Ver más",all_places:"Ver todos",from_you:"desde ti, en línea recta",from_center:"desde el centro del mapa, en línea recta",empty_near:"No hay nada en esta zona del mapa.",empty_near_body:"Mueve el mapa o elige otro tipo de lugar.",access_unknown:"Acceso sin confirmar",check_access:"Comprueba el acceso y el horario antes de ir.",group_places:"{n} lugares cerca",open_group:"Elige un lugar"},
+ fr:{loc_wait:"Recherche de votre position…",loc_skip:"Passer",loc_on:"Activer la position",here:"Afficher où je suis",credits:"Sources de la carte",loc_help_ios:"Safari bloque la position. Touchez le menu à côté de l'adresse, puis Réglages du site web, Position, Autoriser.",loc_help:"La position est bloquée pour laloo.org. Autorisez-la dans les réglages du navigateur ou du téléphone.",list_btn:"Liste",map_btn:"Carte",menu_btn:"Menu",prev_btn:"Précédent",next_btn:"Suivant",near_free:"Toilettes gratuites les plus proches",near_first:"Le plus proche",near_next:"Le suivant",near_center:"Le plus proche du centre de la carte",ask_loo:"Où sont les toilettes ?",walk_place:"Itinéraire",view_saved:"Enregistrés",view_discover:"Explorer",water_short:"Eau",nav_cities:"Villes",nav_routes:"Itinéraires",nav_stories:"Histoires",nav_about:"À propos",my_laloo:"Mon Laloo",share_short:"Partager une histoire",save_place:"Enregistrer",unsave_place:"Retirer",more_places:"Voir plus",all_places:"Tout afficher",from_you:"depuis vous, à vol d'oiseau",from_center:"depuis le centre de la carte, à vol d'oiseau",empty_near:"Rien sur cette partie de la carte.",empty_near_body:"Déplacez la carte ou choisissez un autre type de lieu.",access_unknown:"Accès non confirmé",check_access:"Vérifiez l'accès et les horaires avant d'y aller.",group_places:"{n} lieux à côté",open_group:"Choisissez un lieu"},
+ de:{loc_wait:"Dein Standort wird gesucht…",loc_skip:"Überspringen",loc_on:"Standort einschalten",here:"Meinen Standort zeigen",credits:"Kartenquellen",loc_help_ios:"Safari blockiert den Standort. Tippe auf das Menü neben der Adresse, dann Website-Einstellungen, Standort, Erlauben.",loc_help:"Der Standort ist für laloo.org blockiert. Erlaube ihn in den Einstellungen von Browser oder Handy.",list_btn:"Liste",map_btn:"Karte",menu_btn:"Menü",prev_btn:"Zurück",next_btn:"Weiter",near_free:"Nächste kostenlose Toilette",near_first:"Am nächsten",near_next:"Die nächste danach",near_center:"Am nächsten zur Kartenmitte",ask_loo:"Wo ist die Toilette?",walk_place:"Route",view_saved:"Gespeichert",view_discover:"Entdecken",water_short:"Wasser",nav_cities:"Städte",nav_routes:"Routen",nav_stories:"Geschichten",nav_about:"Über uns",my_laloo:"Mein Laloo",share_short:"Geschichte teilen",save_place:"Speichern",unsave_place:"Entfernen",more_places:"Mehr anzeigen",all_places:"Alle anzeigen",from_you:"von dir, Luftlinie",from_center:"von der Kartenmitte, Luftlinie",empty_near:"Hier ist auf der Karte nichts eingetragen.",empty_near_body:"Verschiebe die Karte oder wähle eine andere Art.",access_unknown:"Zugang nicht bestätigt",check_access:"Prüfe Zugang und Öffnungszeiten, bevor du losgehst.",group_places:"{n} Orte in der Nähe",open_group:"Ort auswählen"},
+ it:{loc_wait:"Sto cercando dove sei…",loc_skip:"Salta",loc_on:"Attiva la posizione",here:"Mostra dove sono",credits:"Fonti della mappa",loc_help_ios:"Safari blocca la posizione. Tocca il menu accanto all'indirizzo, poi Impostazioni sito web, Posizione, Consenti.",loc_help:"La posizione è bloccata per laloo.org. Consentila nelle impostazioni del browser o del telefono.",list_btn:"Elenco",map_btn:"Mappa",menu_btn:"Menu",prev_btn:"Precedente",next_btn:"Successivo",near_free:"Bagno gratuito più vicino",near_first:"Il più vicino",near_next:"Il successivo",near_center:"Più vicino al centro della mappa",ask_loo:"Dov'è il bagno?",walk_place:"Indicazioni",view_saved:"Salvati",view_discover:"Esplora",water_short:"Acqua",nav_cities:"Città",nav_routes:"Percorsi",nav_stories:"Storie",nav_about:"Chi siamo",my_laloo:"Il mio Laloo",share_short:"Racconta una storia",save_place:"Salva",unsave_place:"Rimuovi",more_places:"Mostra altri",all_places:"Mostra tutti",from_you:"da te, in linea d'aria",from_center:"dal centro della mappa, in linea d'aria",empty_near:"Niente in questa parte della mappa.",empty_near_body:"Sposta la mappa o scegli un altro tipo di posto.",access_unknown:"Accesso da verificare",check_access:"Controlla accesso e orari prima di andare.",group_places:"{n} posti vicini",open_group:"Scegli un posto"},
+ pt:{loc_wait:"Procurando onde você está…",loc_skip:"Pular",loc_on:"Ativar localização",here:"Mostrar onde estou",credits:"Créditos do mapa",loc_help_ios:"O Safari está bloqueando a localização. Toque no menu ao lado do endereço, depois Ajustes do Site, Localização, Permitir.",loc_help:"A localização está bloqueada para laloo.org. Permita nos ajustes do navegador ou do celular.",list_btn:"Lista",map_btn:"Mapa",menu_btn:"Menu",prev_btn:"Anterior",next_btn:"Próximo",near_free:"Banheiro grátis mais perto",near_first:"O mais perto",near_next:"O seguinte",near_center:"Mais perto do centro do mapa",ask_loo:"Onde fica o banheiro?",walk_place:"Como chegar",view_saved:"Salvos",view_discover:"Explorar",water_short:"Água",nav_cities:"Cidades",nav_routes:"Roteiros",nav_stories:"Histórias",nav_about:"Sobre",my_laloo:"Meu Laloo",share_short:"Compartilhe uma história",save_place:"Salvar",unsave_place:"Remover",more_places:"Mostrar mais",all_places:"Mostrar todos",from_you:"de você, em linha reta",from_center:"do centro do mapa, em linha reta",empty_near:"Nada nesta parte do mapa.",empty_near_body:"Mova o mapa ou escolha outro tipo de lugar.",access_unknown:"Acesso não confirmado",check_access:"Confira o acesso e o horário antes de ir.",group_places:"{n} lugares por perto",open_group:"Escolha um lugar"},
+ nl:{loc_wait:"Je locatie wordt gezocht…",loc_skip:"Overslaan",loc_on:"Locatie aanzetten",here:"Laat zien waar ik ben",credits:"Kaartbronnen",loc_help_ios:"Safari blokkeert je locatie. Tik op het menu naast het adres, dan Website-instellingen, Locatie, Sta toe.",loc_help:"Locatie is geblokkeerd voor laloo.org. Sta het toe in de instellingen van je browser of telefoon.",list_btn:"Lijst",map_btn:"Kaart",menu_btn:"Menu",prev_btn:"Vorige",next_btn:"Volgende",near_free:"Dichtstbijzijnde gratis wc",near_first:"Dichtstbij",near_next:"Daarna het dichtst",near_center:"Dichtst bij het midden van de kaart",ask_loo:"Waar is het toilet?",walk_place:"Route",view_saved:"Bewaard",view_discover:"Ontdekken",water_short:"Water",nav_cities:"Steden",nav_routes:"Routes",nav_stories:"Verhalen",nav_about:"Over ons",my_laloo:"Mijn Laloo",share_short:"Deel een verhaal",save_place:"Bewaren",unsave_place:"Verwijderen",more_places:"Meer tonen",all_places:"Alles tonen",from_you:"vanaf jou, hemelsbreed",from_center:"vanaf het midden van de kaart, hemelsbreed",empty_near:"Niets op dit deel van de kaart.",empty_near_body:"Verschuif de kaart of kies een ander soort plek.",access_unknown:"Toegang niet bevestigd",check_access:"Controleer toegang en openingstijden voor je gaat.",group_places:"{n} plekken dichtbij",open_group:"Kies een plek"},
+ pl:{loc_wait:"Szukam, gdzie jesteś…",loc_skip:"Pomiń",loc_on:"Włącz lokalizację",here:"Pokaż, gdzie jestem",credits:"Źródła mapy",loc_help_ios:"Safari blokuje lokalizację. Stuknij menu obok adresu, potem Ustawienia witryny, Położenie, Pozwalaj.",loc_help:"Lokalizacja jest zablokowana dla laloo.org. Zezwól na nią w ustawieniach przeglądarki lub telefonu.",list_btn:"Lista",map_btn:"Mapa",menu_btn:"Menu",prev_btn:"Poprzednie",next_btn:"Następne",near_free:"Najbliższa darmowa toaleta",near_first:"Najbliżej",near_next:"Następne najbliżej",near_center:"Najbliżej środka mapy",ask_loo:"Gdzie jest toaleta?",walk_place:"Trasa",view_saved:"Zapisane",view_discover:"Odkrywaj",water_short:"Woda",nav_cities:"Miasta",nav_routes:"Trasy",nav_stories:"Historie",nav_about:"O nas",my_laloo:"Mój Laloo",share_short:"Podziel się historią",save_place:"Zapisz",unsave_place:"Usuń z zapisanych",more_places:"Pokaż więcej",all_places:"Pokaż wszystkie",from_you:"od ciebie, w linii prostej",from_center:"od środka mapy, w linii prostej",empty_near:"Nic na tej części mapy.",empty_near_body:"Przesuń mapę albo wybierz inny rodzaj miejsca.",access_unknown:"Dostęp niepotwierdzony",check_access:"Sprawdź dostęp i godziny przed wyjściem.",group_places:"Miejsca w pobliżu: {n}",open_group:"Wybierz miejsce"},
+ ru:{loc_wait:"Определяем, где вы…",loc_skip:"Пропустить",loc_on:"Включить геолокацию",here:"Показать, где я",credits:"Источники карты",loc_help_ios:"Safari блокирует геолокацию. Нажмите меню рядом с адресом, затем Настройки веб-сайта, Геопозиция, Разрешить.",loc_help:"Геолокация для laloo.org заблокирована. Разрешите её в настройках браузера или телефона.",list_btn:"Список",map_btn:"Карта",menu_btn:"Меню",prev_btn:"Назад",next_btn:"Далее",near_free:"Ближайший бесплатный туалет",near_first:"Ближе всего",near_next:"Следующий",near_center:"Ближе всего к центру карты",ask_loo:"Где туалет?",walk_place:"Маршрут",view_saved:"Сохранённые",view_discover:"Обзор",water_short:"Вода",nav_cities:"Города",nav_routes:"Маршруты",nav_stories:"Истории",nav_about:"О нас",my_laloo:"Мой Laloo",share_short:"Поделиться историей",save_place:"Сохранить",unsave_place:"Убрать",more_places:"Показать ещё",all_places:"Показать все",from_you:"от вас, по прямой",from_center:"от центра карты, по прямой",empty_near:"В этой части карты ничего нет.",empty_near_body:"Сдвиньте карту или выберите другой тип мест.",access_unknown:"Доступ не подтверждён",check_access:"Перед выходом проверьте доступ и часы работы.",group_places:"Мест рядом: {n}",open_group:"Выберите место"},
+ zh:{loc_wait:"正在确定你的位置…",loc_skip:"跳过",loc_on:"开启定位",here:"显示我的位置",credits:"地图来源",loc_help_ios:"Safari 阻止了定位。请轻点网址旁的菜单，然后选择网站设置、位置、允许。",loc_help:"laloo.org 的定位已被阻止。请在浏览器或手机设置中允许。",list_btn:"列表",map_btn:"地图",menu_btn:"菜单",prev_btn:"上一个",next_btn:"下一个",near_free:"最近的免费厕所",near_first:"最近",near_next:"下一个最近",near_center:"离地图中心最近",ask_loo:"洗手间在哪里？",walk_place:"路线",view_saved:"已保存",view_discover:"探索",water_short:"饮水",nav_cities:"城市",nav_routes:"路线",nav_stories:"故事",nav_about:"关于",my_laloo:"我的 Laloo",share_short:"分享故事",save_place:"保存",unsave_place:"取消保存",more_places:"显示更多",all_places:"显示全部",from_you:"距你的直线距离",from_center:"距地图中心的直线距离",empty_near:"地图这一带没有地点。",empty_near_body:"移动地图，或选择其他类型。",access_unknown:"开放情况未确认",check_access:"出发前请确认是否开放及开放时间。",group_places:"附近 {n} 个地点",open_group:"选择一个地点"},
+ ja:{loc_wait:"現在地を確認しています…",loc_skip:"スキップ",loc_on:"位置情報をオンにする",here:"現在地を表示",credits:"地図の出典",loc_help_ios:"Safari が位置情報をブロックしています。アドレス横のメニューから「Webサイトの設定」「位置情報」「許可」を選んでください。",loc_help:"laloo.org の位置情報がブロックされています。ブラウザか端末の設定で許可してください。",list_btn:"リスト",map_btn:"地図",menu_btn:"メニュー",prev_btn:"前へ",next_btn:"次へ",near_free:"いちばん近い無料トイレ",near_first:"いちばん近い",near_next:"次に近い",near_center:"地図の中心にいちばん近い",ask_loo:"トイレはどこですか？",walk_place:"行き方",view_saved:"保存済み",view_discover:"見つける",water_short:"水",nav_cities:"都市",nav_routes:"ルート",nav_stories:"ストーリー",nav_about:"Laloo について",my_laloo:"マイ Laloo",share_short:"ストーリーを投稿",save_place:"保存する",unsave_place:"保存を解除",more_places:"もっと見る",all_places:"すべて表示",from_you:"現在地からの直線距離",from_center:"地図の中心からの直線距離",empty_near:"この範囲には見つかりません。",empty_near_body:"地図を動かすか、別の種類を選んでください。",access_unknown:"利用条件は未確認",check_access:"行く前に利用条件と時間を確認してください。",group_places:"近くに {n} か所",open_group:"場所を選ぶ"}
 };
 Object.entries(HOME_TEXT).forEach(([lang, words]) => Object.assign(TXT[lang], words));
 const LANG = ((navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"])
@@ -382,7 +393,7 @@ function fitGl(){
 }
 const layer = L.layerGroup().addTo(map);
 L.control.zoom({ position:"bottomright" }).addTo(map);
-map.attributionControl.setPrefix(false);
+map.attributionControl.setPrefix(false).setPosition("bottomleft");
 
 let cities = [], tips = [], shops = [], toilets = [], storyPins = [];
 let filter = "all", me = null, myLL = null, centered = false;
@@ -438,11 +449,13 @@ function allKnownPlaces(){
 }
 // Mesafe nereden ölçülür: kişi bu şehirdeyse kendisinden, değilse haritanın ortasından.
 let origin = map.getCenter(), quietMove = false, quietTimer = 0;
+let arriving = false;          // açılışta konum beklenirken harita ve kart başka bir yer göstermez
 const isHere = () => !!myLL && map.distance(myLL, map.getCenter()) < 30000;
 const refPoint = () => isHere() ? L.latLng(myLL) : origin;
 const metersTo = p => map.distance(refPoint(), [p.lat, p.lng]);
 const distText = m => m < 1000 ? `${Math.max(10, Math.round(m/10)*10)} m` : `${(m/1000).toFixed(m < 10000 ? 1 : 0)} km`;
 function placesAround(){
+  if (arriving) return [];
   const bounds = map.getBounds().pad(1);
   return allKnownPlaces().filter(p => {
     if (viewMode === "saved") { if (!isSaved(p)) return false; }
@@ -502,9 +515,9 @@ function drawLead(){
   $("prev").disabled = $("next").disabled = activePlaces.length < 2;
   $("bookmark").disabled = !lead || lead.shop;
   if (!lead){
-    const loading = (!dataReady || areaLoading > 0) && viewMode !== "saved", far = map.getZoom() < 13 && viewMode !== "saved";
+    const loading = (arriving || !dataReady || areaLoading > 0) && viewMode !== "saved", far = map.getZoom() < 13 && viewMode !== "saved";
     const k = viewMode === "saved" ? "empty_saved" : viewMode === "discover" ? "empty_discover" : "empty_near";
-    label.textContent = loading ? tp("loading") : "";
+    label.textContent = arriving ? tp("loc_wait") : loading ? tp("loading") : "";
     setName(loading ? tp("loadingB") : far ? tp("zoom") : tp(k)); $("distance").textContent = "";
     $("lead-details").innerHTML = ""; $("lead-note").textContent = loading || far ? "" : tp(k + "_body"); $("ruler").innerHTML = "";
     go.hidden = code.hidden = true; reset.hidden = loading; const wide = !far && (filter !== "all" || viewMode !== "nearby");
@@ -603,18 +616,20 @@ const calm = () => reduced.matches ? {animate:false} : {animate:true, duration:.
 function quiet(){ quietMove = true; clearTimeout(quietTimer); quietTimer = setTimeout(() => { quietMove = false; }, 900); }
 function showOnMap(p){
   const ll = L.latLng(p.lat, p.lng), size = map.getSize(), pt = map.latLngToContainerPoint(ll), ref = refPoint();
-  if (map.getZoom() >= 14 && pt.x > 36 && pt.x < size.x-36 && pt.y > 62 && pt.y < size.y-26) return;
+  const corner = pt.x > size.x-84 && pt.y > size.y-90;      // konum düğmesinin altı
+  const bar = !$("loc-bar").hidden && size.y > 190 ? 44 : 0;  // "Konumu aç" düğmesi pini örtmesin
+  if (map.getZoom() >= 14 && pt.x > 36 && pt.x < size.x-36 && pt.y > 62+bar && pt.y < size.y-26 && !corner) return;
   quiet();
   if (map.distance(ref, ll) < 4000){
-    const both = L.latLngBounds([ll, ref]), a = L.point(44,66), b = L.point(44,40);
+    const both = L.latLngBounds([ll, ref]), a = L.point(44,66+bar), b = L.point(84,40);
     const zoom = Math.min(map.getBoundsZoom(both, false, a.add(b)), Math.max(16, map.getZoom()));
     map.fitBounds(both, {paddingTopLeft:a, paddingBottomRight:b, maxZoom:zoom, ...(zoom === map.getZoom() ? calm() : {animate:false})});
   } else map.setView(ll, Math.max(15, map.getZoom()), {animate:false});
 }
-// "Liste" düğmesi seçilen pini örtecekse sola geçer
+// "Liste" düğmesi konum düğmesinin yanında durur, seçilen pini örtecekse sola geçer
 function placeListButton(){
   const size = map.getSize(), pt = lead && map.latLngToContainerPoint([lead.p.lat, lead.p.lng]);
-  $("list-button").classList.toggle("left", !!pt && pt.x > size.x-165 && pt.x < size.x+20 && pt.y > size.y-85 && pt.y < size.y+50);
+  $("list-button").classList.toggle("left", !!pt && pt.x > size.x-205 && pt.x < size.x-45 && pt.y > size.y-85 && pt.y < size.y+50);
 }
 let storyLine = null;
 function drawStoryLine(){
@@ -623,6 +638,7 @@ function drawStoryLine(){
   if (way && way.length > 1 && placeKey(lead.p) === selectedKey) storyLine = L.polyline(way, { color:"#f07a12", weight:4, opacity:.9, dashArray:"1 9", lineCap:"round" }).addTo(map);
 }
 function focusPlace(p){
+  if (!asked) centered = true;
   selectedShopId = null; selectedKey = placeKey(p);
   map.closePopup(); setOpen(false); draw(); showOnMap(p);
   if (typeof p.id === "number") track("place_click", { place:p.id });
@@ -808,6 +824,7 @@ map.on("popupopen popupclose", e => mapStage.classList.toggle("choosing", e.type
 let wantFit = false;           // ilk açılışta ve "Yakınımda"da kart ile kişi aynı ekrana sığsın
 function draw(){
   layer.clearLayers();
+  if (arriving){ renderPlaces(); return; }
   renderPlaces(); drawStoryLine();
   const b = map.getBounds().pad(0.2), active = new Set(activePlaces.map(placeKey)), byKey = e => ["keydown","keypress"].includes(e.originalEvent?.type);
   const records = allKnownPlaces().filter(p => b.contains([p.lat,p.lng]) && active.has(placeKey(p)) && (map.getZoom() >= 13 || viewMode === "saved" || ["tip","story"].includes(p.kind))).map(p => ({p, shop:false}));
@@ -932,7 +949,9 @@ async function loadJson(){
 }
 
 async function init(){
-  if (!toilets.length && !centered) startCity();
+  if (!toilets.length && !centered) start();
+  // Yer gösteren linkte harita orada kalır; izin eskiden verilmişse kişinin noktası sormadan eklenir
+  else if (!EMBED && !myLL && locationWatch === null && navigator.permissions) navigator.permissions.query({ name:"geolocation" }).then(x => { if (x.state === "granted") startWatch(); }).catch(() => {});
   try{
     const [c, t, s, osm] = await Promise.all([
       sb("cities?select=id,name,country,min_lat,min_lng,max_lat,max_lng"),
@@ -976,38 +995,100 @@ const ASK_LOO = (() => {
 })();
 
 // ================= KONUM VE BAŞLANGIÇ =================
-let drawnAt = null;
+let drawnAt = null, placedAt = null, settleUntil = 0, asked = 0, roughTry = false, onMe = false, locState = "";
+const stillOpening = () => arriving || !!$("dd-splash");
+const afterOpening = fn => stillOpening() ? setTimeout(() => afterOpening(fn), 200) : fn();
+function goToMe(zoom = 16){
+  const near = map.getZoom() === zoom && map.distance(map.getCenter(), myLL) < 2000;
+  centered = onMe = wantFit = true; placedAt = myLL; quietMove = false;
+  map.setView(myLL, zoom, near ? calm() : {animate:false}); drawHere();
+}
+// Köşedeki düğme: harita kişinin çevresindeyse dolu mor, konum beklenirken yanıp söner, izin yoksa sönük
+function drawHere(){
+  const b = $("locate");
+  b.setAttribute("aria-pressed", onMe && !!myLL && map.getBounds().contains(myLL));
+  b.classList.toggle("busy", !myLL && locationWatch !== null); b.classList.toggle("off", !myLL && !!locState);
+}
+map.on("moveend", drawHere);
+map.on("dragstart", () => { onMe = false; settleUntil = 0; if (!asked) centered = true; });
 function showMe(p){
-  myLL = [p.coords.latitude, p.coords.longitude];
+  myLL = [p.coords.latitude, p.coords.longitude]; asked = 0; roughTry = false; locState = ""; $("loc-bar").hidden = true;
   if (!me) me = L.marker(myLL, { icon:L.divIcon({className:"laloo-location",html:'<span class="location-halo" aria-hidden="true"></span><span class="location-core" aria-hidden="true"></span>',iconSize:[36,36],iconAnchor:[18,18]}),interactive:false,keyboard:false,zIndexOffset:1000 }).addTo(map);
   else me.setLatLng(myLL);
   if (window._visit){ window._visit(); window._visit = null; }
-  if (!centered){ centered = true; if (!pendingRoute){ wantFit = true; quietMove = false; map.setView(myLL, 16); } }
+  const zoom = p.coords.accuracy > 1500 ? 14 : 16;
+  if (!centered){ endWait(); centered = true; if (!pendingRoute){ settleUntil = Date.now() + 15000; goToMe(zoom); } }
+  else if (onMe && Date.now() < settleUntil && map.distance(placedAt, myLL) > 150) goToMe(zoom);      // ilk ölçü kabaydı, asıl yere otur
   if (!drawnAt || map.distance(drawnAt, myLL) > 12){ drawnAt = myLL; if (!gesture) draw(); }
   if (pendingRoute){ const destination = pendingRoute; pendingRoute = null; route(...destination); }
+  drawHere();
+}
+function stopWatch(){ if (locationWatch !== null) navigator.geolocation.clearWatch(locationWatch); locationWatch = null; }
+function startWatch(rough = false){
+  stopWatch(); roughTry = rough;
+  locationWatch = navigator.geolocation.watchPosition(showMe, locFail, rough ? { enableHighAccuracy:false, timeout:15000, maximumAge:600000 } : { enableHighAccuracy:true, timeout:15000, maximumAge:30000 });
+  drawHere();
+}
+function locFail(e){
+  if (e.code !== 1 && myLL) return;                          // sinyal gidip geldi, izleme sürüyor
+  if (e.code !== 1 && !roughTry){ startWatch(true); return; }   // uydu cevap vermedi, kaba konumu dene
+  // Kişi düğmeye bastı ve soru penceresi hiç açılmadan ret geldi: telefon bu siteyi engellemiş, nasıl açılacağını yaz
+  const blocked = e.code === 1 && asked && Date.now() - asked < 700, tapped = asked;
+  stopWatch(); pendingRoute = null; roughTry = false; asked = 0; locState = e.code === 1 ? "refused" : "missing";
+  if (arriving) openCity();
+  if (tapped && e.code !== 1) say(tx("noLoc"));
+  locBar(blocked); drawHere();
+}
+function locBar(help = false){
+  const safari = /iP(hone|ad|od)|Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1 && /Safari\//.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS|GSA|Instagram|FBA/.test(navigator.userAgent) && !navigator.standalone;
+  $("loc-help").textContent = help ? tp(safari ? "loc_help_ios" : "loc_help") : "";
+  $("loc-help").hidden = $("loc-close").hidden = !help; $("loc-on").hidden = help; $("loc-bar").hidden = false; say("");
 }
 function locate(){
   if (!navigator.geolocation){ say(tx("noLoc")); return; }
-  if (myLL){ wantFit = true; quietMove = false; map.setView(myLL, 16); draw(); return; }
-  if (locationWatch !== null) return;
-  locationWatch = navigator.geolocation.watchPosition(showMe,
-    () => { pendingRoute = null; if (locationWatch !== null) navigator.geolocation.clearWatch(locationWatch); locationWatch = null; say(tx("allowLoc")); },
-    { enableHighAccuracy:true, timeout:15000, maximumAge:30000 });
+  if (myLL){ goToMe(); draw(); return; }
+  asked = Date.now(); startWatch();
 }
 function nearMe(){ if (viewMode !== "nearby") setViewMode("nearby"); selectedKey = selectedShopId = null; setOpen(false); if (!myLL) centered = false; track("near_me"); locate(); }
-// Konum bilinmeden önce harita, telefonun saat dilimindeki şehirde açılır (kayıt tutulmaz, izin istenmez).
+function endWait(){ if (!arriving) return; arriving = false; mapStage.classList.remove("arriving"); }
+// Açılış: konum gelene kadar harita bekler. Cevap gelmezse ya da izin yoksa şehrin merkezi açılır.
+function start(){
+  const g = window.geoEarly;
+  if (EMBED || !navigator.geolocation){ openCity(); return; }
+  arriving = true; mapStage.classList.add("arriving");
+  g.on = showMe; g.fail = locFail;
+  if (g.id != null) locationWatch = g.id; else startWatch();
+  if (g.pos) showMe(g.pos); else if (g.err) locFail(g.err);
+  const wait = () => $("dd-splash") ? setTimeout(wait, 200) : setTimeout(() => { if (arriving){ openCity(); locBar(); } }, navigator.maxTouchPoints > 0 ? 10000 : 6000);
+  wait();
+}
+$("loc-skip").onclick = () => { openCity(); locBar(); };
+$("loc-on").onclick = nearMe;
+$("loc-close").onclick = () => { $("loc-bar").hidden = true; };
+// Uygulama beş dakikadan uzun arka planda kaldıysa kişi yer değiştirmiştir: geri gelince yeniden ona git
+let hiddenAt = 0;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden){ hiddenAt = Date.now(); return; }
+  if (!hiddenAt || Date.now() - hiddenAt < 300000 || !myLL || !onMe || viewMode !== "nearby") return;
+  centered = false; selectedKey = selectedShopId = null; startWatch();
+});
+// Harita kaynakları: açılınca küçük yazıyla görünür, 6 saniye sonra köşedeki "i"ye toplanır (OSM kuralı en az 5 saniye)
+function credits(open){ mapStage.classList.toggle("credits-open", open); $("credits").setAttribute("aria-expanded", open); }
+credits(true); afterOpening(() => setTimeout(() => credits(false), 6000));
+$("credits").onclick = () => credits(!mapStage.classList.contains("credits-open"));
+// Konum alınamazsa harita, telefonun saat dilimindeki şehrin merkezinde açılır (kayıt tutulmaz).
 const REGION_CITY = { Europe:"paris", America:"nyc", Asia:"tokyo", Australia:"sydney", Africa:"cairo", Pacific:"auckland", Atlantic:"lisbon", Indian:"dubai" };
 const ZONE_CITY = { "Asia/Calcutta":"mumbai", "Asia/Kolkata":"mumbai", "Asia/Saigon":"ho-chi-minh", "Asia/Ho_Chi_Minh":"ho-chi-minh", "Asia/Katmandu":"kathmandu", "America/New_York":"nyc", "America/Los_Angeles":"la", "Asia/Riyadh":"mecca", "Africa/Johannesburg":"cape-town", "Asia/Shanghai":"shanghai" };
-async function startCity(){
-  // İzin zaten verilmişse sormadan yakınına git
-  if (!EMBED && !centered && navigator.permissions) navigator.permissions.query({ name:"geolocation" }).then(x => { if (x.state === "granted" && !myLL && !centered) locate(); }).catch(() => {});
+// cities.json'daki nokta şehir sınırının ortasıdır, bazı şehirlerde merkez değil. Onların merkezi burada.
+const CENTER = { nyc:[40.758,-73.9855], la:[34.0522,-118.2437], tokyo:[35.6812,139.7671], singapore:[1.2868,103.8545], "ho-chi-minh":[10.776,106.7009], mumbai:[18.9217,72.8332], istanbul:[41.0082,28.9784], "hong-kong":[22.2976,114.1722], jakarta:[-6.1754,106.8272], bogota:[4.5981,-74.076], mecca:[21.4225,39.8262], belgrade:[44.8163,20.4602], prague:[50.0875,14.4213], lisbon:[38.7103,-9.1366], honolulu:[21.2767,-157.8275], rome:[41.8986,12.4769], amsterdam:[52.3731,4.8926], brussels:[50.8467,4.3525], jerusalem:[31.7767,35.2276], amman:[31.9515,35.934], santiago:[-33.4378,-70.6505], macau:[22.1937,113.5399], warsaw:[52.2319,21.0067], skopje:[41.9961,21.4317], athens:[37.9755,23.7348], dubai:[25.1972,55.2744] };
+async function openCity(){
   let list = [];
   try{ list = await (await fetch("cities.json")).json(); }catch(e){}
   if (centered) return;
   let zone = ""; try{ zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; }catch(e){}
   const plain = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), last = plain(zone.split("/").pop().replace(/_/g, " "));
-  const start = list.find(c => c.id === ZONE_CITY[zone]) || list.find(c => plain(c.name) === last) || list.find(c => c.id === REGION_CITY[zone.split("/")[0]]) || list.find(c => c.id === "amsterdam") || { lat:52.3731, lng:4.8926 };
-  quietMove = false; wantFit = true; map.setView([start.lat, start.lng], 15, { animate:false });
+  const start = list.find(c => c.id === ZONE_CITY[zone]) || list.find(c => plain(c.name) === last) || list.find(c => c.id === REGION_CITY[zone.split("/")[0]]) || list.find(c => c.id === "amsterdam") || { id:"amsterdam" };
+  endWait(); quietMove = false; wantFit = true; map.setView(CENTER[start.id] || [start.lat, start.lng], 15, { animate:false });
 }
 
 // ================= KART: YUKARI ÇEK, LİSTE AÇILSIN =================
@@ -1089,7 +1170,6 @@ $("map-button").onclick = () => setOpen(false);
 $("prev").onclick = () => step(-1);
 $("next").onclick = () => step(1);
 $("bookmark").onclick = () => { if (lead && !lead.shop) savePlace(lead.p); };
-$("locate").setAttribute("aria-label", tp("find_near"));
 $("locate").onclick = nearMe;
 document.querySelectorAll(".bar button").forEach(b => b.onclick = () => setFilter(b.dataset.f));
 $("saved-button").onclick = () => { const on = viewMode !== "saved"; setViewMode(on ? "saved" : "nearby"); setOpen(on && savedPlaces.length > 1); };
@@ -1285,7 +1365,6 @@ setTimeout(nudge, 25000);
 })();
 // Curated walking guides are existing, published content; discovery works without stories.
 fetch("routes.json").then(r=>r.ok ? r.json() : []).then(list=>{walkingGuides=list.filter(g=>g && Number.isFinite(g.lat) && Number.isFinite(g.lng) && g.i18n?.en);renderPlaces();}).catch(()=>{});
-// Konum izni ancak kişi "Yakınımda"ya basınca istenir.
 init();
 </script>
 <a href="/no-scrape/" rel="nofollow noopener" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">archive</a>
