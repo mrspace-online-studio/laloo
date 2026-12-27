@@ -617,10 +617,11 @@ function quiet(){ quietMove = true; clearTimeout(quietTimer); quietTimer = setTi
 function showOnMap(p){
   const ll = L.latLng(p.lat, p.lng), size = map.getSize(), pt = map.latLngToContainerPoint(ll), ref = refPoint();
   const corner = pt.x > size.x-84 && pt.y > size.y-90;      // konum düğmesinin altı
-  if (map.getZoom() >= 14 && pt.x > 36 && pt.x < size.x-36 && pt.y > 62 && pt.y < size.y-26 && !corner) return;
+  const bar = !$("loc-bar").hidden && size.y > 210 ? 44 : 0;  // "Konumu aç" düğmesi pini örtmesin
+  if (map.getZoom() >= 14 && pt.x > 36 && pt.x < size.x-36 && pt.y > 62+bar && pt.y < size.y-26 && !corner) return;
   quiet();
   if (map.distance(ref, ll) < 4000){
-    const both = L.latLngBounds([ll, ref]), a = L.point(44,66), b = L.point(84,40);
+    const both = L.latLngBounds([ll, ref]), a = L.point(44,66+bar), b = L.point(84,40);
     const zoom = Math.min(map.getBoundsZoom(both, false, a.add(b)), Math.max(16, map.getZoom()));
     map.fitBounds(both, {paddingTopLeft:a, paddingBottomRight:b, maxZoom:zoom, ...(zoom === map.getZoom() ? calm() : {animate:false})});
   } else map.setView(ll, Math.max(15, map.getZoom()), {animate:false});
