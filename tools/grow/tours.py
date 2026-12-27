@@ -369,7 +369,7 @@ def grow(state, cities, slug_of, n):
             prev = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((DATA / "tours").glob(f"{c['id']}--*.json"))]
             names = {s["name"] for t in prev if t["theme"] != theme for d in t["days"] for s in d["stops"]}
             tour, why = build(dict(c, slug=slug_of(c)), theme, sights, helpers, ads, {"cafes": cafes, "names": names})
-            bad = gate.tour(tour, c) if tour else []
+            bad = (gate.tour(tour, c) or gate.twin(tour, [t for t in prev if t["theme"] != theme])) if tour else []
             if bad: tour, why = None, "gate: " + "; ".join(bad[:3])
         except Exception as e:
             print(f"  ! {c['id']}/{theme}: {type(e).__name__} {e}"); continue        # ağ hatası: sonraki koşuda yeniden
