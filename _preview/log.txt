@@ -18,16 +18,16 @@ ch {'lead': 'De Bijenkorf', 'd': '100 m', 'label': 'Nearest free restroom', 'det
 shot c1-ev
 pull up {'lead': 'De Bijenkorf', 'd': '100 m', 'label': 'Nearest free restroom', 'det': 'Free Store hours', 'open': True, 'rows': 40, 'line': 'AmsterdamWaar is het toilet?', 'map': 322, 'over': 0}
 shot c2-cek
-scroll 474
+scroll 490
 shot c3-kaydir
 back to top 0 {'lead': 'De Bijenkorf', 'd': '100 m', 'label': 'Nearest free restroom', 'det': 'Free Store hours', 'open': False, 'rows': 40, 'line': 'AmsterdamWaar is het toilet?', 'map': 322, 'over': 0}
 pull down {'lead': 'De Bijenkorf', 'd': '100 m', 'label': 'Nearest free restroom', 'det': 'Free Store hours', 'open': False, 'rows': 40, 'line': 'AmsterdamWaar is het toilet?', 'map': 322, 'over': 0}
-venice {'lead': 'Venice Beach restrooms at Windward Ave', 'd': '30 m', 'label': 'Nearest free restroom', 'det': 'Free Daytime, roughly sunrise to sunset', 'open': False, 'rows': 20, 'line': 'Los AngelesWhere is the restroom?', 'map': 200, 'over': 0}
+venice {'lead': 'Venice Beach restrooms at Rose Ave', 'd': '160 m', 'label': 'Nearest free restroom', 'det': 'Free Daytime, roughly sunrise to sunset', 'open': False, 'rows': 10, 'line': 'Los AngelesWhere is the restroom?', 'map': 200, 'over': 0}
 shot z1-ev
 shot z2-yakin
 shop pins 0
 shot z5-grup
-tr {'lead': 'Umumi tuvalet', 'd': '320 m', 'label': 'Harita ortasına en yakın', 'det': 'Ücretli', 'open': False, 'rows': 38, 'line': 'IstanbulTuvalet nerede?', 'map': 200, 'over': 0}
+tr {'lead': 'Umumi tuvalet', 'd': '590 m', 'label': 'Harita ortasına en yakın', 'det': 'Ücretli', 'open': False, 'rows': 34, 'line': 'IstanbulTuvalet nerede?', 'map': 200, 'over': 0}
 shot t1-istanbul
 320 {'lead': 'De Bijenkorf', 'd': '100 m', 'label': 'Nächste kostenlose Toilette', 'det': 'Kostenlos Store hours', 'open': False, 'rows': 40, 'line': 'AmsterdamWaar is het toilet?', 'map': 161, 'over': 0}
 shot s1-320
@@ -35,29 +35,8 @@ desk {'lead': 'De Bijenkorf', 'd': '100 m', 'label': 'Nearest free restroom', 'd
 shot d1-masa
 embed {'lead': 'Sultanahmet public WC (Divan Yolu)', 'd': '100 m', 'label': 'Nearest to the map center', 'det': 'Paid Daytime', 'open': False, 'rows': 40, 'line': 'IstanbulTuvalet nerede?', 'map': 424, 'over': 0}
 shot e1-embed
-page city 0
-page cities 0
-page routes 0
-page rome 0
-page tournew 0
-page tourold 0
-page rota1 0
-page walk 0
-page blog 0
-console error Failed to load resource: net::ERR_CONNECTION_REFUSED
-page about 0
-page stories 0
-page join 0
-page business 0
-page account 0
-page rate 0
-page hosts 0
-page terms 0
-page noscrape 0
-console error Failed to load resource: the server responded with a status of 404 (File not found)
-page tour 0
-page team 0
-page e404 0
+frames 1248
+ffmpeg 0 
 shot a-m-giris
 shot a-m-kutu
 panel m 0
