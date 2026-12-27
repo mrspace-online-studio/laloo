@@ -1,0 +1,2449 @@
+{
+"names": {
+"Amsterdam Centraal": [
+[
+0,
+"node",
+"Amsterdam Centraal",
+{
+"public_transport": "station",
+"railway": "station"
+}
+],
+[
+40,
+"node",
+"Centraal Station",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+],
+[
+40,
+"node",
+"Centraal Station",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+],
+[
+40,
+"node",
+"Centraal Station",
+{
+"public_transport": "station",
+"railway": "station"
+}
+],
+[
+41,
+"node",
+"Amsterdam Centraal",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+],
+[
+42,
+"node",
+"Amsterdam Centraal",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+],
+[
+43,
+"node",
+"Amsterdam Centraal",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+],
+[
+44,
+"node",
+"Amsterdam Centraal",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+]
+],
+"Barceloneta Beach": [
+[
+25,
+"node",
+"Platja de la Barceloneta",
+{
+"tourism": "information"
+}
+],
+[
+109,
+"node",
+"Platja de la Barceloneta",
+{
+"public_transport": "stop_position"
+}
+],
+[
+111,
+"node",
+"Platja de la Barceloneta",
+{
+"highway": "bus_stop",
+"public_transport": "platform"
+}
+],
+[
+111,
+"node",
+"Platja de la Barceloneta",
+{
+"tourism": "information"
+}
+],
+[
+197,
+"node",
+"Platja de la Barceloneta",
+{
+"highway": "bus_stop",
+"public_transport": "platform"
+}
+],
+[
+197,
+"node",
+"Platja de la Barceloneta",
+{
+"public_transport": "stop_position"
+}
+],
+[
+230,
+"node",
+"Platja de la Barceloneta",
+{
+"tourism": "information"
+}
+],
+[
+374,
+"node",
+"Platja de la Barceloneta",
+{
+"tourism": "information"
+}
+]
+],
+"City Botanic Gardens": [
+[
+114,
+"way",
+"Brisbane City Botanic Gardens",
+{
+"leisure": "park",
+"tourism": "attraction"
+}
+],
+[
+148,
+"node",
+"City Botanic Gardens Vistor Information Kiosk",
+{
+"tourism": "information"
+}
+],
+[
+306,
+"way",
+"City Botanic Gardens Riverwalk",
+{
+"access": "no",
+"highway": "footway"
+}
+],
+[
+306,
+"way",
+"City Botanic Gardens Riverwalk",
+{
+"highway": "cycleway"
+}
+],
+[
+306,
+"way",
+"City Botanic Gardens Riverwalk",
+{
+"highway": "footway"
+}
+],
+[
+309,
+"way",
+"City Botanic Gardens Riverwalk",
+{
+"access": "no",
+"highway": "cycleway"
+}
+]
+],
+"Parliament House": [
+[
+13,
+"way",
+"Parliament House",
+{
+"building": "parliament"
+}
+],
+[
+47,
+"node",
+"Parliament House gift shop",
+{
+"shop": "gift"
+}
+]
+],
+"Queen Street Mall": [
+[
+2,
+"way",
+"Queen Street",
+{
+"highway": "pedestrian"
+}
+],
+[
+6,
+"way",
+"Queen Street Bus Station",
+{
+"access": "no",
+"highway": "busway"
+}
+],
+[
+6,
+"way",
+"Queen Street Bus Station",
+{
+"access": "no",
+"highway": "busway"
+}
+],
+[
+15,
+"way",
+"Queen Street station platform 2",
+{
+"building": "transportation",
+"public_transport": "platform"
+}
+],
+[
+26,
+"node",
+"Queen Street Platform 2",
+{
+"railway": "subway_entrance"
+}
+],
+[
+29,
+"node",
+"Queen Street station, 2c",
+{
+"highway": "bus_stop",
+"public_transport": "platform"
+}
+],
+[
+50,
+"node",
+"Queen Street station, 2b",
+{
+"public_transport": "stop_position"
+}
+],
+[
+50,
+"way",
+"Queen Street Bus Station",
+{
+"access": "no",
+"highway": "busway"
+}
+]
+],
+"Santa Monica Pier": [
+[
+47,
+"way",
+"Santa Monica Pier",
+{
+"tourism": "attraction"
+}
+],
+[
+110,
+"way",
+"Santa Monica Pier Trail Underpass",
+{
+"highway": "cycleway"
+}
+],
+[
+114,
+"way",
+"Santa Monica Pier",
+{
+"highway": "service"
+}
+],
+[
+170,
+"way",
+"Santa Monica Pier",
+{
+"highway": "service"
+}
+],
+[
+175,
+"node",
+"Santa Monica Pier Carousel",
+{}
+],
+[
+177,
+"way",
+"Santa Monica Pier access",
+{
+"highway": "footway"
+}
+],
+[
+221,
+"way",
+"Santa Monica Pier",
+{
+"highway": "service"
+}
+],
+[
+260,
+"node",
+"Santa Monica Pier Fog Signal",
+{}
+]
+],
+"Place Bellecour": [
+[
+74,
+"way",
+"Place Bellecour",
+{
+"place": "square",
+"tourism": "square"
+}
+],
+[
+76,
+"way",
+"Place Bellecour",
+{
+"highway": "cycleway"
+}
+],
+[
+79,
+"way",
+"Place Bellecour",
+{
+"highway": "primary"
+}
+],
+[
+80,
+"way",
+"Place Bellecour",
+{
+"highway": "primary"
+}
+],
+[
+83,
+"way",
+"Place Bellecour",
+{
+"highway": "primary"
+}
+],
+[
+85,
+"way",
+"Place Bellecour",
+{
+"highway": "primary"
+}
+],
+[
+107,
+"way",
+"Place Bellecour",
+{
+"highway": "secondary"
+}
+],
+[
+111,
+"way",
+"Place Bellecour",
+{
+"highway": "service"
+}
+]
+],
+"Place des Jacobins": [
+[
+25,
+"way",
+"Place des Jacobins",
+{
+"highway": "residential"
+}
+],
+[
+30,
+"way",
+"Place des Jacobins",
+{
+"highway": "cycleway"
+}
+],
+[
+31,
+"way",
+"Place des Jacobins",
+{
+"highway": "residential"
+}
+],
+[
+35,
+"node",
+"Place des Jacobins",
+{
+"amenity": "taxi"
+}
+],
+[
+43,
+"way",
+"Place des Jacobins",
+{
+"highway": "residential"
+}
+],
+[
+46,
+"way",
+"Place des Jacobins",
+{
+"highway": "residential"
+}
+],
+[
+48,
+"way",
+"Place des Jacobins",
+{
+"highway": "residential"
+}
+]
+],
+"Place des Terreaux": [
+[
+5,
+"way",
+"Place des Terreaux",
+{
+"highway": "pedestrian"
+}
+],
+[
+25,
+"way",
+"Place des Terreaux",
+{
+"highway": "residential"
+}
+],
+[
+53,
+"way",
+"Place des Terreaux",
+{
+"highway": "pedestrian"
+}
+],
+[
+55,
+"way",
+"Place des Terreaux",
+{
+"access": "destination",
+"highway": "service"
+}
+],
+[
+55,
+"way",
+"Place des Terreaux",
+{
+"highway": "pedestrian"
+}
+],
+[
+60,
+"way",
+"Place des Terreaux",
+{
+"highway": "pedestrian"
+}
+]
+],
+"Intramuros": [
+[
+0,
+"node",
+"Intramuros",
+{
+"place": "quarter"
+}
+],
+[
+82,
+"way",
+"Intramuros Parking 2",
+{
+"access": "private",
+"amenity": "parking"
+}
+],
+[
+225,
+"node",
+"Intramuros Administration",
+{}
+],
+[
+283,
+"way",
+"Intramuros Fire Station",
+{
+"amenity": "fire_station",
+"building": "public"
+}
+],
+[
+432,
+"node",
+"Intramuros Visitors' Center",
+{
+"tourism": "information"
+}
+],
+[
+602,
+"node",
+"Intramuros Police Community Precinct",
+{
+"amenity": "police"
+}
+]
+],
+"Southern Cross Station": [
+[
+0,
+"node",
+"Southern Cross Station",
+{
+"highway": "bus_stop",
+"public_transport": "platform"
+}
+],
+[
+4,
+"node",
+"Southern Cross Station",
+{
+"public_transport": "stop_position"
+}
+],
+[
+27,
+"node",
+"Southern Cross Station",
+{
+"public_transport": "stop_position"
+}
+],
+[
+31,
+"node",
+"Southern Cross Station",
+{
+"highway": "bus_stop",
+"public_transport": "platform"
+}
+],
+[
+42,
+"way",
+"Southern Cross",
+{
+"building": "train_station",
+"public_transport": "station",
+"railway": "station"
+}
+],
+[
+45,
+"node",
+"Southern Cross",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+],
+[
+93,
+"node",
+"Southern Cross Station/Spencer Street",
+{
+"highway": "bus_stop",
+"public_transport": "platform"
+}
+],
+[
+95,
+"node",
+"Southern Cross Station/Spencer Street",
+{
+"public_transport": "stop_position"
+}
+]
+],
+"Docklands": [
+[
+0,
+"node",
+"Docklands",
+{
+"place": "suburb"
+}
+],
+[
+330,
+"way",
+"Docklands Drive",
+{
+"highway": "unclassified"
+}
+],
+[
+334,
+"way",
+"Docklands Drive",
+{
+"highway": "tertiary"
+}
+],
+[
+334,
+"way",
+"Docklands Drive",
+{
+"highway": "tertiary"
+}
+],
+[
+336,
+"way",
+"Docklands Drive",
+{
+"highway": "unclassified"
+}
+],
+[
+337,
+"way",
+"Docklands Drive",
+{
+"highway": "tertiary"
+}
+],
+[
+340,
+"way",
+"Docklands Drive",
+{
+"railway": "tram"
+}
+],
+[
+340,
+"way",
+"Docklands Drive",
+{
+"railway": "tram"
+}
+]
+],
+"Flinders Street Station": [
+[
+0,
+"node",
+"Flinders Street",
+{
+"public_transport": "station",
+"railway": "station"
+}
+],
+[
+55,
+"node",
+"Flinders Street 10",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+],
+[
+60,
+"node",
+"Flinders Street 1",
+{
+"public_transport": "stop_position",
+"railway": "stop;switch"
+}
+],
+[
+63,
+"node",
+"Flinders Street rail replacement stop",
+{
+"highway": "bus_stop",
+"public_transport": "platform"
+}
+],
+[
+64,
+"way",
+"Flinders Street",
+{
+"highway": "secondary"
+}
+],
+[
+67,
+"node",
+"Flinders Street 5",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+],
+[
+67,
+"node",
+"Flinders Street 6",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+],
+[
+68,
+"node",
+"Flinders Street 4",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+]
+],
+"Degraves Street": [
+[
+7,
+"way",
+"Degraves Street",
+{
+"highway": "residential"
+}
+],
+[
+20,
+"way",
+"Degraves Street",
+{
+"highway": "residential"
+}
+],
+[
+77,
+"way",
+"Degraves Street",
+{
+"highway": "residential"
+}
+],
+[
+77,
+"way",
+"Degraves Street",
+{
+"highway": "residential"
+}
+],
+[
+2688,
+"way",
+"Degraves Street",
+{
+"highway": "pedestrian",
+"tourism": "attraction"
+}
+],
+[
+2716,
+"node",
+"Degraves Espresso Bar",
+{
+"amenity": "cafe"
+}
+],
+[
+2727,
+"node",
+"Degraves Street",
+{
+"amenity": "cafe"
+}
+],
+[
+2737,
+"way",
+"Degraves Street",
+{
+"highway": "pedestrian",
+"tourism": "attraction"
+}
+]
+],
+"Via Dante": [
+[
+9,
+"way",
+"Via Dante",
+{
+"highway": "pedestrian"
+}
+],
+[
+22,
+"way",
+"Via Dante",
+{
+"highway": "pedestrian"
+}
+],
+[
+66,
+"way",
+"Via Dante",
+{
+"highway": "pedestrian"
+}
+],
+[
+66,
+"way",
+"Via Dante",
+{
+"highway": "pedestrian"
+}
+],
+[
+159,
+"way",
+"Via Dante",
+{
+"highway": "pedestrian"
+}
+],
+[
+216,
+"way",
+"Via Dante",
+{
+"highway": "service"
+}
+]
+],
+"Chinatown Montreal": [
+[
+220,
+"way",
+"South Chinatown Gate",
+{
+"building": "roof"
+}
+],
+[
+275,
+"node",
+"Quartier chinois",
+{
+"tourism": "information"
+}
+],
+[
+405,
+"way",
+"West Chinatown Gate",
+{
+"building": "roof"
+}
+],
+[
+481,
+"way",
+"North Chinatown Gate",
+{
+"building": "roof"
+}
+],
+[
+486,
+"way",
+"East Chinatown Gate",
+{
+"building": "roof"
+}
+]
+],
+"Okhotny Ryad": [
+[
+0,
+"node",
+"Охотный ряд",
+{
+"public_transport": "station",
+"railway": "station"
+}
+],
+[
+12,
+"node",
+"Охотный Ряд",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+],
+[
+12,
+"node",
+"Охотный Ряд",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+],
+[
+12,
+"way",
+"улица Охотный Ряд",
+{
+"highway": "primary"
+}
+],
+[
+28,
+"way",
+"улица Охотный Ряд",
+{
+"highway": "primary"
+}
+],
+[
+114,
+"way",
+"улица Охотный Ряд",
+{
+"highway": "primary"
+}
+],
+[
+149,
+"node",
+"Метро «Охотный Ряд»",
+{
+"highway": "bus_stop",
+"public_transport": "platform"
+}
+],
+[
+156,
+"node",
+"Метро «Охотный Ряд»",
+{
+"public_transport": "stop_position"
+}
+]
+],
+"Osakajo-koen Station": [
+[
+0,
+"node",
+"大阪城公園",
+{
+"public_transport": "station",
+"railway": "station"
+}
+],
+[
+2,
+"node",
+"大阪城公園",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+],
+[
+2,
+"node",
+"大阪城公園",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+],
+[
+54,
+"way",
+"大阪城公園",
+{
+"leisure": "park"
+}
+],
+[
+55,
+"way",
+"大阪城公園駅前駐車場",
+{
+"amenity": "parking"
+}
+],
+[
+86,
+"node",
+"JR大阪城公園駅",
+{
+"amenity": "bicycle_rental"
+}
+],
+[
+98,
+"way",
+"大阪城公園駅歩道橋",
+{
+"highway": "footway"
+}
+],
+[
+102,
+"way",
+"大阪城公園駅歩道橋",
+{
+"highway": "steps"
+}
+]
+],
+"Osaka Station": [
+[
+64,
+"node",
+"大阪",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+],
+[
+64,
+"node",
+"大阪",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+],
+[
+65,
+"node",
+"大阪",
+{
+"public_transport": "station",
+"railway": "station"
+}
+],
+[
+65,
+"node",
+"大阪",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+],
+[
+66,
+"node",
+"大阪",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+],
+[
+68,
+"node",
+"大阪",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+],
+[
+69,
+"node",
+"大阪",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+],
+[
+72,
+"node",
+"大阪",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+]
+],
+"Place du Tertre": [
+[
+18,
+"way",
+"Place du Tertre",
+{
+"highway": "pedestrian"
+}
+],
+[
+18,
+"way",
+"Place du Tertre",
+{
+"access": "destination",
+"highway": "pedestrian"
+}
+],
+[
+18,
+"way",
+"Place du Tertre",
+{
+"highway": "pedestrian"
+}
+],
+[
+49,
+"node",
+"Place du Tertre - Norvins",
+{
+"highway": "bus_stop",
+"public_transport": "platform"
+}
+],
+[
+115,
+"node",
+"Place du Tertre - Norvins",
+{
+"highway": "bus_stop",
+"public_transport": "platform"
+}
+]
+],
+"Taipei Main Station": [
+[
+3,
+"node",
+"微風台北車站",
+{
+"shop": "mall"
+}
+],
+[
+48,
+"node",
+"台北車站南門B1置物櫃",
+{
+"amenity": "locker"
+}
+],
+[
+52,
+"node",
+"台北車站北門B1置物櫃",
+{
+"amenity": "locker"
+}
+],
+[
+63,
+"way",
+"臺北車站",
+{
+"building": "train_station"
+}
+],
+[
+81,
+"node",
+"臺北車站(鄭州)",
+{
+"highway": "bus_stop",
+"public_transport": "platform"
+}
+],
+[
+83,
+"node",
+"臺北車站(鄭州)",
+{
+"highway": "bus_stop",
+"public_transport": "platform"
+}
+],
+[
+84,
+"node",
+"臺北車站K區地下街停車場",
+{
+"amenity": "parking_entrance"
+}
+],
+[
+84,
+"way",
+"臺北車站K區地下街停車場車道",
+{
+"highway": "service"
+}
+]
+],
+"Ximending": [
+[
+94,
+"node",
+"西門町",
+{
+"place": "village"
+}
+],
+[
+118,
+"way",
+"西門町商圈",
+{
+"landuse": "commercial"
+}
+],
+[
+161,
+"way",
+"西門町機動派出所",
+{
+"amenity": "police",
+"building": "yes"
+}
+],
+[
+218,
+"node",
+"西門町芒菓冰",
+{
+"amenity": "ice_cream"
+}
+],
+[
+231,
+"node",
+"西門町楊排骨酥麵",
+{
+"amenity": "restaurant"
+}
+],
+[
+288,
+"way",
+"台北西門町意舍酒店",
+{
+"building": "hotel"
+}
+],
+[
+297,
+"node",
+"西門町意舍飯店",
+{
+"tourism": "hotel"
+}
+],
+[
+567,
+"way",
+"西門町派出所",
+{
+"amenity": "police",
+"building": "yes"
+}
+]
+],
+"Nakamise-dori": [
+[
+16,
+"way",
+"仲見世通り",
+{
+"highway": "pedestrian"
+}
+],
+[
+18,
+"way",
+"仲見世商店街",
+{
+"historic": "yes",
+"landuse": "retail",
+"tourism": "attraction"
+}
+],
+[
+50,
+"way",
+"新仲見世",
+{
+"highway": "pedestrian"
+}
+],
+[
+63,
+"way",
+"仲見世2号",
+{
+"amenity": "toilets",
+"building": "yes"
+}
+],
+[
+122,
+"way",
+"仲見世通り",
+{
+"highway": "footway"
+}
+],
+[
+134,
+"way",
+"仲見世通り",
+{
+"highway": "footway"
+}
+]
+],
+"Heldenplatz": [
+[
+21,
+"way",
+"Heldenplatz",
+{
+"highway": "service"
+}
+],
+[
+147,
+"way",
+"Heldenplatz",
+{
+"highway": "residential"
+}
+],
+[
+159,
+"way",
+"Heldenplatz",
+{
+"access": "private",
+"amenity": "parking"
+}
+],
+[
+164,
+"way",
+"Heldenplatz",
+{
+"highway": "residential"
+}
+],
+[
+174,
+"way",
+"Heldenplatz",
+{
+"highway": "residential"
+}
+],
+[
+175,
+"node",
+"Heldenplatz",
+{
+"place": "square",
+"tourism": "attraction"
+}
+],
+[
+175,
+"way",
+"Heldenplatz",
+{
+"highway": "residential"
+}
+],
+[
+203,
+"way",
+"Heldenplatz",
+{
+"highway": "residential"
+}
+]
+],
+"Zurich Main Station": [
+[
+0,
+"node",
+"Zürich Hauptbahnhof",
+{
+"public_transport": "station",
+"railway": "station"
+}
+],
+[
+17,
+"node",
+"Zürich Hauptbahnhof",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+],
+[
+17,
+"node",
+"Zürich Hauptbahnhof",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+],
+[
+19,
+"node",
+"Zürich Hauptbahnhof",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+],
+[
+20,
+"node",
+"Zürich Hauptbahnhof",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+],
+[
+27,
+"node",
+"Zürich Hauptbahnhof",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+],
+[
+29,
+"node",
+"Zürich Hauptbahnhof",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+],
+[
+31,
+"node",
+"Zürich Hauptbahnhof",
+{
+"public_transport": "stop_position",
+"railway": "stop"
+}
+]
+],
+"Bahnhofstrasse": [
+[
+6,
+"way",
+"Bahnhofstrasse",
+{
+"highway": "pedestrian"
+}
+],
+[
+7,
+"way",
+"Bahnhofstrasse",
+{
+"highway": "residential"
+}
+],
+[
+11,
+"way",
+"Bahnhofstrasse",
+{
+"highway": "residential"
+}
+],
+[
+11,
+"way",
+"Bahnhofstrasse",
+{
+"highway": "pedestrian"
+}
+],
+[
+51,
+"way",
+"Bahnhofstrasse",
+{
+"highway": "residential"
+}
+],
+[
+76,
+"way",
+"Bahnhofstrasse",
+{
+"highway": "residential"
+}
+],
+[
+122,
+"way",
+"Bahnhofstrasse",
+{
+"highway": "residential"
+}
+],
+[
+138,
+"way",
+"Bahnhofstrasse",
+{
+"highway": "residential"
+}
+]
+],
+"Rathaus Zürich": [
+[
+911,
+"node",
+"Rathaus Hard",
+{
+"amenity": "townhall"
+}
+],
+[
+1293,
+"way",
+"Rathausbrücke",
+{
+"highway": "pedestrian"
+}
+],
+[
+1298,
+"way",
+"Rathausbrücke",
+{
+"highway": "construction"
+}
+],
+[
+1314,
+"node",
+"Rathausbrücke",
+{
+"amenity": "marketplace"
+}
+],
+[
+1318,
+"way",
+"Rathausbrücke",
+{
+"highway": "construction"
+}
+],
+[
+1339,
+"node",
+"Rathaus-Café",
+{
+"amenity": "cafe"
+}
+],
+[
+1341,
+"way",
+"Rathaus",
+{
+"public_transport": "platform",
+"railway": "platform"
+}
+],
+[
+1343,
+"way",
+"Rathausbrücke",
+{
+"highway": "pedestrian"
+}
+]
+],
+"Darling Harbour": [
+[
+0,
+"node",
+"Darling Harbour",
+{
+"natural": "bay",
+"tourism": "attraction"
+}
+],
+[
+128,
+"node",
+"Darling Harbour, King St Wharf 5",
+{
+"amenity": "ferry_terminal",
+"public_transport": "station"
+}
+],
+[
+138,
+"node",
+"Darling Harbour, King St Wharf 4",
+{
+"amenity": "ferry_terminal",
+"public_transport": "station"
+}
+],
+[
+148,
+"node",
+"Darling Harbour Wharf 3",
+{
+"amenity": "ferry_terminal",
+"disused": "yes",
+"public_transport": "station"
+}
+],
+[
+152,
+"node",
+"Darling Harbour, King St Wharf 6",
+{
+"amenity": "ferry_terminal",
+"public_transport": "station"
+}
+],
+[
+171,
+"node",
+"Darling Harbour, King St Wharf 7",
+{
+"amenity": "ferry_terminal",
+"public_transport": "station"
+}
+],
+[
+173,
+"node",
+"Darling Harbour, King St Wharf 2",
+{
+"amenity": "ferry_terminal",
+"public_transport": "station"
+}
+],
+[
+189,
+"node",
+"Darling Harbour, King St Wharf 8",
+{
+"amenity": "ferry_terminal",
+"public_transport": "station"
+}
+]
+]
+},
+"spots": {
+"docklands": [
+{
+"bicycle": "yes",
+"description": "This ferry connects Geelong and the Docklands (Melbourne) without any intermediate stops.",
+"duration": "01:30",
+"fee": "yes",
+"foot": "yes",
+"motor_vehicle": "no",
+"motorcycle": "no",
+"name": "Geelong-Docklands Ferry",
+"network": "Transport Victoria - Ferries",
+"network:wikidata": "Q137825825",
+"operator": "Port Phillip Ferries",
+"phone": "+61 3 9514 8959",
+"route": "ferry",
+"toll": "no",
+"website": "https://www.portphillipferries.com.au/"
+},
+{
+"bicycle": "yes",
+"charge": "18.50 AUD",
+"description": "This ferry connects Portarlington and the Docklands (Melbourne) without any intermediate stops.",
+"duration": "1:10",
+"fee": "yes",
+"foot": "yes",
+"horse": "no",
+"motor_vehicle": "no",
+"motorcycle": "no",
+"name": "Portarlington–Docklands Ferry",
+"operator": "Port Phillip Ferries",
+"phone": "+61 3 9514 8959",
+"route": "ferry",
+"toll": "yes",
+"website": "https://www.portphillipferries.com.au/"
+},
+{
+"colour": "#00A499",
+"foot": "yes",
+"motor_vehicle": "no",
+"name": "Geelong-Docklands Ferry",
+"network": "Transport Victoria - Ferries",
+"network:wikidata": "Q137825825",
+"operator": "Port Phillip Ferries",
+"public_transport:version": "2",
+"route": "ferry",
+"type": "route",
+"website": "https://www.portphillipferries.com.au/"
+},
+{
+"natural": "water",
+"water": "river"
+},
+{
+"natural": "water",
+"water": "river"
+},
+{
+"natural": "water",
+"water": "river"
+}
+],
+"harajuku": [
+{
+"highway": "pedestrian",
+"lit": "yes",
+"noname": "yes",
+"smoothness": "excellent",
+"surface": "asphalt"
+},
+{
+"foot": "yes",
+"highway": "service",
+"service": "alley",
+"surface": "asphalt"
+},
+{
+"landuse": "forest",
+"leaf_cycle": "mixed",
+"leaf_type": "mixed"
+},
+{
+"landuse": "forest",
+"leaf_type": "mixed"
+},
+{
+"landuse": "forest",
+"leaf_cycle": "mixed",
+"leaf_type": "mixed"
+},
+{
+"foot": "no",
+"highway": "service",
+"service": "driveway",
+"surface": "paved"
+},
+{
+"covered": "no",
+"highway": "pedestrian",
+"lit": "yes",
+"name": "南参道",
+"oneway": "no",
+"surface": "fine_gravel"
+},
+{
+"building": "yes",
+"ceremonial_gate": "torii",
+"image": "https://photos.app.goo.gl/WK5MrvVMThqgYRCT9",
+"layer": "1",
+"man_made": "ceremonial_gate",
+"material": "wood"
+},
+{
+"colour": "#00BB85",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1067",
+"layer": "-3",
+"maxspeed": "80",
+"name": "東京メトロ千代田線",
+"operator": "東京地下鉄",
+"operator:en": "Tokyo Metro",
+"operator:ja": "東京地下鉄",
+"operator:ja_rm": "Tōkyō Chikatetsu",
+"railway": "subway",
+"railway:atc": "yes",
+"railway:ato": "sto",
+"subway": "yes",
+"tunnel": "yes",
+"voltage": "1500"
+},
+{
+"highway": "pedestrian",
+"lit": "yes",
+"smoothness": "excellent",
+"surface": "asphalt"
+},
+{
+"highway": "pedestrian",
+"lit": "yes",
+"smoothness": "excellent",
+"surface": "asphalt"
+},
+{
+"barrier": "retaining_wall"
+},
+{
+"barrier": "retaining_wall"
+},
+{
+"barrier": "retaining_wall"
+},
+{
+"barrier": "retaining_wall"
+},
+{
+"area": "yes",
+"highway": "pedestrian",
+"surface": "asphalt"
+},
+{
+"building": "yes"
+},
+{
+"crossing": "uncontrolled",
+"crossing:markings": "yes",
+"footway": "crossing",
+"highway": "footway"
+}
+],
+"osaka": [
+{
+"railway": "rail",
+"service": "yard"
+},
+{
+"description": "大阪市幹線道路 主要地方道",
+"highway": "primary",
+"lanes": "2",
+"maxspeed": "40",
+"name": "玉造筋",
+"oneway": "yes",
+"oneway:bicycle": "yes",
+"surface": "asphalt",
+"wikidata": "Q11572807",
+"wikipedia": "ja:玉造筋"
+},
+{
+"landuse": "grass"
+},
+{
+"landuse": "grass"
+},
+{
+"landuse": "railway",
+"name": "吹田総合車両所森ノ宮支所",
+"operator": "西日本旅客鉄道株式会社"
+},
+{
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1067",
+"maxspeed": "100",
+"name": "大阪環状線",
+"operator": "西日本旅客鉄道",
+"operator:en": "West Japan Railway Company",
+"operator:ja": "西日本旅客鉄道",
+"passenger_lines": "2",
+"railway": "rail",
+"railway:traffic_mode": "passenger",
+"usage": "main",
+"voltage": "1500"
+},
+{
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1067",
+"maxspeed": "100",
+"name": "大阪環状線",
+"operator": "西日本旅客鉄道",
+"operator:en": "West Japan Railway Company",
+"operator:ja": "西日本旅客鉄道",
+"passenger_lines": "2",
+"railway": "rail",
+"railway:traffic_mode": "passenger",
+"usage": "main",
+"voltage": "1500"
+},
+{
+"bicycle": "yes",
+"footway": "sidewalk",
+"highway": "footway",
+"surface": "paving_stones"
+},
+{
+"description": "大阪市幹線道路 主要地方道",
+"highway": "primary",
+"lanes": "2",
+"maxheight": "4.3",
+"maxspeed": "40",
+"name": "玉造筋",
+"oneway": "yes",
+"oneway:bicycle": "yes",
+"surface": "asphalt",
+"wikidata": "Q11572807",
+"wikipedia": "ja:玉造筋"
+},
+{
+"footway": "sidewalk",
+"highway": "footway",
+"surface": "asphalt"
+},
+{
+"admin_level": "8",
+"boundary": "administrative"
+}
+]
+},
+"toilets": {
+"amsterdam/rota-1": [
+11,
+17,
+[
+3
+]
+],
+"amsterdam/rota-2": [
+7,
+10,
+[
+2
+]
+],
+"barcelona/beach-and-ciutadella": [
+9,
+16,
+[
+1
+]
+],
+"barcelona/passeig-de-gracia": [
+6,
+9,
+[
+33
+]
+],
+"barcelona/rota-1": [
+10,
+17,
+[
+15
+]
+],
+"barcelona/rota-2": [
+6,
+9,
+[
+33
+]
+],
+"barcelona/rota-3": [
+9,
+16,
+[
+1
+]
+],
+"barcelona/rota-4": [
+6,
+12,
+[
+18
+]
+],
+"berlin/museum-island-and-alexanderplatz": [
+12,
+13,
+[
+16
+]
+],
+"berlin/rota-1": [
+4,
+9,
+[
+36
+]
+],
+"berlin/rota-2": [
+12,
+13,
+[
+16
+]
+],
+"brisbane/rota-1": [
+17,
+22,
+[
+5
+]
+],
+"brisbane/rota-2": [
+11,
+21,
+[
+7
+]
+],
+"budapest/rota-1": [
+5,
+8,
+[
+18
+]
+],
+"budapest/rota-2": [
+11,
+12,
+[
+26
+]
+],
+"hong-kong/rota-2": [
+7,
+9,
+[
+12
+]
+],
+"lisbon/rota-1": [
+15,
+17,
+[
+5
+]
+],
+"london/rota-1": [
+9,
+13,
+[
+24
+]
+],
+"london/rota-2": [
+6,
+12,
+[
+27
+]
+],
+"london/rota-3": [
+19,
+20,
+[
+11
+]
+],
+"london/tower-and-southwark": [
+19,
+20,
+[
+11
+]
+],
+"los-angeles/hollywood-boulevard": [
+0,
+0,
+[]
+],
+"los-angeles/rota-1": [
+4,
+6,
+[
+2
+]
+],
+"los-angeles/rota-2": [
+0,
+0,
+[]
+],
+"los-angeles/rota-3": [
+10,
+15,
+[
+11
+]
+],
+"los-angeles/santa-monica-center": [
+10,
+15,
+[
+11
+]
+],
+"lyon/rota-2": [
+4,
+8,
+[
+23
+]
+],
+"madrid/art-triangle": [
+3,
+9,
+[
+1
+]
+],
+"madrid/rota-1": [
+3,
+9,
+[
+1
+]
+],
+"madrid/rota-2": [
+2,
+2,
+[
+14
+]
+],
+"manila/rota-1": [
+9,
+22,
+[
+37
+]
+],
+"manila/rota-2": [
+8,
+13,
+[
+16
+]
+],
+"melbourne/docklands-and-flagstaff": [
+10,
+16,
+[
+5
+]
+],
+"melbourne/federation-square-and-degraves": [
+24,
+40,
+[
+7
+]
+],
+"melbourne/rota-1": [
+24,
+40,
+[
+7
+]
+],
+"melbourne/rota-2": [
+10,
+16,
+[
+5
+]
+],
+"milan/castle-and-park": [
+9,
+9,
+[
+11
+]
+],
+"milan/rota-1": [
+8,
+14,
+[
+13
+]
+],
+"milan/rota-2": [
+9,
+9,
+[
+11
+]
+],
+"montreal/rota-1": [
+4,
+12,
+[
+19
+]
+],
+"moscow/rota-1": [
+13,
+23,
+[
+19
+]
+],
+"osaka/rota-1": [
+13,
+24,
+[
+7
+]
+],
+"osaka/rota-2": [
+22,
+26,
+[
+11
+]
+],
+"paris/historic-center-and-river": [
+27,
+43,
+[
+9
+]
+],
+"paris/louvre-and-palais-royal": [
+22,
+33,
+[
+7
+]
+],
+"paris/rota-1": [
+27,
+43,
+[
+9
+]
+],
+"paris/rota-2": [
+22,
+33,
+[
+7
+]
+],
+"paris/rota-3": [
+5,
+18,
+[
+39
+]
+],
+"prague/rota-1": [
+18,
+32,
+[
+19
+]
+],
+"prague/rota-2": [
+20,
+23,
+[
+4
+]
+],
+"roma/rota-1": [
+13,
+22,
+[
+9
+]
+],
+"roma/rota-2": [
+3,
+5,
+[
+15
+]
+],
+"rome/ancient-rome": [
+13,
+22,
+[
+9
+]
+],
+"rome/river-and-squares": [
+4,
+5,
+[
+4
+]
+],
+"singapore/rota-1": [
+20,
+29,
+[
+3
+]
+],
+"sydney/darling-harbour": [
+13,
+32,
+[
+5
+]
+],
+"sydney/rota-3": [
+13,
+34,
+[
+22
+]
+],
+"taipei/228-park-and-taipei-station": [
+17,
+29,
+[
+8
+]
+],
+"taipei/ximending-and-monuments": [
+8,
+22,
+[
+7
+]
+],
+"tokyo/asakusa-and-ueno": [
+16,
+30,
+[
+15
+]
+],
+"tokyo/harajuku-and-yoyogi": [
+9,
+20,
+[
+6
+]
+],
+"vatican/vatican-area": [
+14,
+14,
+[
+5
+]
+],
+"vienna/rota-2": [
+13,
+18,
+[
+7
+]
+],
+"zurich/limmat-and-rathaus": [
+13,
+32,
+[
+27
+]
+]
+},
+"articles": {}
+}
