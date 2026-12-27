@@ -163,10 +163,29 @@ def display_name(title):
     return re.sub(r"\s*\(([^)]+)\)", r", \1", title)
 
 
+# Gezilecek yer sayılan Wikidata türleri (müze, saray, kale, katedral, tapınak, meydan, anıt, park, köprü...)
+SIGHTS = ("Q570116 Q33506 Q207694 Q17431399 Q2772772 Q588140 Q16735822 Q23413 Q16560 Q57831 Q751876 Q1785071 Q16970 Q2977 Q56242215 Q120560 Q163687 Q32815 "
+          "Q44539 Q5393308 Q845945 Q697295 Q34627 Q44613 Q160742 Q839954 Q4989906 Q575759 Q179700 Q12280 Q12518 Q1440300 Q22698 Q167346 Q174782 Q483453 "
+          "Q54831 Q24354 Q153562 Q43501 Q2281788 Q82117 Q57821 Q570600 Q381885 Q162875 Q109607 Q9259 Q40080 Q2319498 Q11303 Q35509 Q34038 Q8502").split()
+
+
+def sights(r):
+    """Şehrin 5 km çevresindeki en ünlü 15 gezi yerinin puanı (kaç dilde Vikipedi maddesi var, toplamı)."""
+    q = ('SELECT (SUM(?s) AS ?n) WHERE { { SELECT ?i (MAX(?k) AS ?s) WHERE { SERVICE wikibase:around { ?i wdt:P625 ?p . bd:serviceParam wikibase:center "Point(%s %s)"^^geo:wktLiteral ; '
+         'wikibase:radius "5" . } ?i wikibase:sitelinks ?k . FILTER(?k >= 8) ?i wdt:P31 ?t . VALUES ?t { %s } } GROUP BY ?i ORDER BY DESC(?s) LIMIT 15 } }'
+         % (r["lng"], r["lat"], " ".join("wd:" + x for x in SIGHTS)))
+    try:
+        d = http("https://query.wikidata.org/sparql?" + urllib.parse.urlencode({"query": q, "format": "json"}), timeout=70, tries=2)
+        return int(float((d["results"]["bindings"] or [{}])[0].get("n", {}).get("value", 0)))
+    except Exception as e:
+        print("  sights", r["t"], e); return None
+
+
 def rank(r, in_country):
-    """Okunma x kaç dilde rehberi var x (UNESCO, iyi rehber), ülkedeki şehir sayımıza göre kısılmış.
+    """Ünlü gezi yerleri x gezginlerin okuması (kaç dilde rehberi olduğu dahil), ülkedeki şehir sayımıza göre kısılmış.
     Ziyaretçilerin sitede arayıp bulamadığı şehir öne geçer."""
-    return (r["v"] + 5) * (1 + r["l"] / 5) * r.get("b", 1) / (1 + in_country / 6) * (1 + 4 * (r.get("asked") or 0))
+    read = math.sqrt(r["v"] + 20) * (1 + r["l"] / 10) * r.get("b", 1)
+    return (r.get("s") or 0) * read / (1 + in_country / 6) * (1 + 2 * min(2, r.get("asked") or 0))
 
 
 def refill(state, cities):
@@ -186,6 +205,18 @@ def refill(state, cities):
     todo = [r for t, r in rows.items() if t not in done and not (t in rejected and rejected[t][0] > limit)]
     inside = lambda r: any(c["min_lat"] <= r["lat"] <= c["max_lat"] and c["min_lng"] <= r["lng"] <= c["max_lng"] for c in boxes)
     todo = [r for r in todo if not inside(r)]                     # zaten haritada olan
+    # Gezi yeri puanı aylık havuzda saklanır; her koşuda en umutlu 150 adayın eksik puanı tamamlanır
+    todo.sort(key=lambda r: -(r["v"] + 5) * (1 + r["l"] / 5) * r.get("b", 1) * (1 + 9 * bool(r.get("asked"))))
+    known = {r["t"]: r for r in load("pool.json", {}).get("cities", [])}
+    fresh = [r for r in todo[:150] if r.get("s") is None]
+    for r in fresh:
+        r["s"] = sights(r)
+        if r["t"] in known: known[r["t"]]["s"] = r["s"]
+        time.sleep(0.5)
+    if fresh:
+        p = load("pool.json", {}); p["cities"] = list(known.values()); save("pool.json", p, compact=True)
+        print(f"  sight scores: {len(fresh)}")
+    todo = [r for r in todo if r.get("s")]
     tries = 0
     while len(queue) < QUEUE and todo and tries < 40:
         todo.sort(key=lambda r: -rank(r, count.get(r["cc"], 0)))
@@ -207,7 +238,7 @@ def refill(state, cities):
         queue.append(item); boxes.append(item); taken_ids.add(slug); taken_slugs.add(slug)
         count[r["cc"]] = count.get(r["cc"], 0) + 1
         print(f"  + {name} ({r['cc']}): {n[0]} toilets, {n[1]} in center" + (f", searched by {r['asked']} visitors" if r.get("asked") else ""))
-    if len(todo) < 40: state["widen"] = True     # havuz azaldı: sonraki koşu ikinci halkayı ekler
+    if len(todo) < 40 and len(fresh) < 40: state["widen"] = True     # havuz azaldı: sonraki koşu ikinci halkayı ekler
     return queue
 
 

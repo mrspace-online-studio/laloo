@@ -114,14 +114,22 @@ def listings(title):
                 except (KeyError, ValueError): continue
                 name = plain(f.get("name"))
                 if name: out.append({"name": name, "lat": lat, "lng": lng, "type": f["_type"], "text": plain(f.get("content")), "address": plain(f.get("address")),
-                                     "hours": plain(f.get("hours")), "price": plain(f.get("price")), "edit": f.get("lastedit", ""), "q": f.get("wikidata", "").strip(),
+                                     "hours": plain(f.get("hours")), "price": plain(f.get("price")), "edit": f.get("lastedit", ""), "q": f.get("wikidata", "").strip(), "wp": plain(f.get("wikipedia")),
                                      "src": t})
         time.sleep(0.3)
     return out
 
 
 def rate(places):
-    """Ün puanı: kaç dilde Vikipedi maddesi var. Türler Wikidata'dan."""
+    """Ün puanı: kaç dilde Vikipedi maddesi var. Türler Wikidata'dan. Kimliği yazılmamış yer Vikipedi adından bulunur."""
+    for part in chunks([p for p in places if not re.fullmatch(r"Q\d+", p["q"])], 50):
+        ask = {(p["wp"] or p["name"]): p for p in part}
+        pages, red = wiki("https://en.wikipedia.org/w/api.php", prop="pageprops|coordinates", ppprop="wikibase_item", redirects="1", colimit="500", titles="|".join(t for t in ask if "|" not in t))
+        for t, p in ask.items():
+            for _ in range(3): t = red.get(t, t)
+            g = pages.get(t) or {}
+            co = (g.get("coordinates") or [None])[0]
+            if co and dist(co["lat"], co["lon"], p["lat"], p["lng"]) < 1500: p["q"] = (g.get("pageprops") or {}).get("wikibase_item", "")   # aynı adlı başka yer değil
     ents = entities([p["q"] for p in places if re.fullmatch(r"Q\d+", p["q"])], "claims|sitelinks")
     kinds = entities({k for e in ents.values() for k in claim_ids(e, "P31") if isinstance(k, str)}, "labels")
     lab = lambda k: ((kinds.get(k) or {}).get("labels") or {}).get("en", {}).get("value", "")
@@ -311,7 +319,7 @@ def grow(state, cities, slug_of, n):
         except Exception as e:
             print(f"  ! {c['id']}/{theme}: {type(e).__name__} {e}"); continue        # ağ hatası: sonraki koşuda yeniden
         done[f"{c['id']}/{theme}"] = date.today().isoformat() if tour else why
-        if not tour: print(f"  - {c['id']}/{theme}: {why} (from {len(sights)} places)"); continue
+        if not tour: print(f"  - {c['id']}/{theme}: {why} (from {len(ls)} listings, {len(sights)} known places)"); continue
         save(f"tours/{c['id']}--{tour['slug']}.json", tour, compact=True)
         made.append(tour)
         print(f"  + {tour['h1']}: " + "; ".join(f"day {i+1} {d['km']} km, {len(d['stops'])} stops, {d['wc_total']} toilets on the way" for i, d in enumerate(made[-1]["days"])))

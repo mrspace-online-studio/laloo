@@ -2,8 +2,6 @@ import subprocess, sys, os, threading, http.server, functools
 sys.path.insert(0, os.getcwd())
 from tools.grow import render
 from pathlib import Path
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "playwright"], check=True)
-subprocess.run([sys.executable, "-m", "playwright", "install", "--with-deps", "chromium"], check=True, stdout=subprocess.DEVNULL)
 from playwright.sync_api import sync_playwright
 tours = render.load_tours(".")
 for t in tours:
