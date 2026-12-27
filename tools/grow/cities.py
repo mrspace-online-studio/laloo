@@ -165,7 +165,7 @@ def toilets(box, lat, lng):
 
 
 def display_name(title):
-    return re.sub(r"\s*\(([^)]+)\)", r", \1", title)
+    return re.sub(r"\s*\(([^)]+)\)", r", \1", re.sub(r"\s*\((city|town)\)", "", title))
 
 
 # Gezilecek yer sayılan Wikidata türleri (müze, saray, kale, katedral, tapınak, meydan, anıt, park, köprü...)

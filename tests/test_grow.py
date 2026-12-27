@@ -32,6 +32,7 @@ class Cities(unittest.TestCase):
 
     def test_names(self):
         self.assertEqual(C.display_name("Portland (Maine)"), "Portland, Maine")
+        self.assertEqual(C.display_name("Luxembourg (city)"), "Luxembourg")
         self.assertEqual(slugify("Düsseldorf"), "dusseldorf"); self.assertEqual(slugify("Kraków Łódź ı"), "krakow-lodz-i")
 
 

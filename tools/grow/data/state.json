@@ -166,9 +166,9 @@
    "checked": "2026-12-27"
   },
   {
-   "id": "luxembourg-city",
+   "id": "luxembourg",
    "t": "Luxembourg (city)",
-   "name": "Luxembourg, city",
+   "name": "Luxembourg",
    "country": "LU",
    "min_lat": 49.502,
    "min_lng": 5.96,
@@ -992,9 +992,7 @@
  "tours": {
   "rome/museums": "2026-12-27 only 1 full day from 20 places ()",
   "istanbul/landmarks": "2026-12-27",
-  "lisbon/landmarks": "2026-12-27 only 1 full day from 14 places ()",
   "kyoto/sacred": "2026-12-27",
-  "singapore/green": "2026-12-27 only 1 full day from 17 places ()",
   "paris/museums": "2026-12-27",
   "rome/landmarks": "2026-12-27",
   "tokyo/landmarks": "2026-12-27",
