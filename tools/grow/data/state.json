@@ -1,36 +1,6 @@
 {
  "queue": [
   {
-   "id": "canberra",
-   "t": "Canberra",
-   "name": "Canberra",
-   "country": "AU",
-   "min_lat": -35.393,
-   "min_lng": 148.997,
-   "max_lat": -35.173,
-   "max_lng": 149.266,
-   "toilets": 213,
-   "center": 43,
-   "asked": 0,
-   "views": 542,
-   "checked": "2026-12-27"
-  },
-  {
-   "id": "bukhara",
-   "t": "Bukhara",
-   "name": "Bukhara",
-   "country": "UZ",
-   "min_lat": 39.657,
-   "min_lng": 64.281,
-   "max_lat": 39.877,
-   "max_lng": 64.567,
-   "toilets": 69,
-   "center": 25,
-   "asked": 0,
-   "views": 261,
-   "checked": "2026-12-27"
-  },
-  {
    "id": "pristina",
    "t": "Pristina",
    "name": "Pristina",
@@ -179,6 +149,36 @@
    "asked": 0,
    "views": 549,
    "checked": "2026-12-27"
+  },
+  {
+   "id": "turku",
+   "t": "Turku",
+   "name": "Turku",
+   "country": "FI",
+   "min_lat": 60.34,
+   "min_lng": 22.044,
+   "max_lat": 60.56,
+   "max_lng": 22.49,
+   "toilets": 72,
+   "center": 19,
+   "asked": 0,
+   "views": 527,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "rabat",
+   "t": "Rabat",
+   "name": "Rabat",
+   "country": "MA",
+   "min_lat": 33.887,
+   "min_lng": -6.977,
+   "max_lat": 34.107,
+   "max_lng": -6.712,
+   "toilets": 43,
+   "center": 16,
+   "asked": 0,
+   "views": 354,
+   "checked": "2026-12-27"
   }
  ],
  "rejected": {
@@ -193,6 +193,18 @@
   "Lahore": [
    "2026-12-27",
    "not enough toilets yet (6 in city, 1 in center)"
+  ],
+  "Montevideo": [
+   "2026-12-27",
+   "not enough toilets yet (28 in city, 0 in center)"
+  ],
+  "Dhaka": [
+   "2026-12-27",
+   "not enough toilets yet (193 in city, 0 in center)"
+  ],
+  "Manama": [
+   "2026-12-27",
+   "not enough toilets yet (16 in city, 0 in center)"
   ]
  },
  "titles": {
@@ -1003,6 +1015,14 @@
   "nicosia": [
    "Nicosia",
    166
+  ],
+  "glasgow": [
+   "Glasgow",
+   675
+  ],
+  "gothenburg": [
+   "Gothenburg",
+   376
   ]
  },
  "tours": {
@@ -1025,7 +1045,10 @@
   "amsterdam/landmarks": "2026-12-27",
   "ho-chi-minh/landmarks": "2026-12-27 only 6 places passed the map check",
   "shanghai/landmarks": "2026-12-27 only 1 full day from 32 places (no path on foot)",
-  "hanoi/landmarks": "2026-12-27"
+  "hanoi/landmarks": "2026-12-27",
+  "prague/landmarks": "2026-12-27",
+  "mexico-city/landmarks": "2026-12-27 gate: day 3: Palacio de Minería to Palacio Postal is not at walking pace",
+  "chicago/landmarks": "2026-12-27"
  },
  "opened": [
   {
@@ -1134,6 +1157,18 @@
    "id": "gothenburg",
    "name": "Gothenburg",
    "country": "SE",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "canberra",
+   "name": "Canberra",
+   "country": "AU",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "bukhara",
+   "name": "Bukhara",
+   "country": "UZ",
    "date": "2026-12-27"
   }
  ]
