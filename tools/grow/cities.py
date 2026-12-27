@@ -1,0 +1,219 @@
+"""Yeni şehir bulucu.
+Sıra: 1) ziyaretçilerin sitede arayıp bulamadığı şehirler, 2) gezginlerin Wikivoyage'da en çok okuduğu şehirler;
+az şehrimiz olan ülkeler öne geçer. Bir şehir ancak yeterince gerçek umumi tuvaleti varsa açılır.
+Aday havuzu bitmez: önce ~1.000 iyi yazılmış turistik şehir, sonra 8.500 şehirlik ikinci halka."""
+import math, os, re, time, urllib.parse
+from datetime import date, datetime, timedelta, timezone
+
+from .common import (DRY, ROOT, VOY, WD, chunks, claim_ids, dist, entities, http, load, overpass, save, sb, sb_all, slugify, wiki)
+
+HALF = 0.11                 # kutu yarısı (derece enlem, ~12 km); eski 186 şehirle aynı ölçü
+MIN_TOILETS = 15            # kutuda en az umumi tuvalet
+MIN_CENTER = 4              # merkeze 2 km içinde en az
+RETRY_DAYS = 120            # yetersiz çıkan şehir bu kadar gün sonra yeniden denenir (OSM büyür)
+QUEUE = 12                  # önceden kontrol edilip hazır bekleyen şehir
+MAX_CITIES = int(os.environ.get("MAX_CITIES", "900"))   # ücretsiz veritabanı sınırı (500 MB) için emniyet
+GOOD = ("Star cities", "Guide cities", "Usable cities", "Huge city articles")
+RESERVED = {"cities", "admin", "about", "assets", "blog", "hosts", "join", "no-scrape", "rate", "routes", "sss", "stories",
+            "team", "tour", "tools", "tests", "en", "es", "de", "fr", "tr"}
+
+
+def month_back(n):
+    d = date.today().replace(day=1)
+    for _ in range(n): d = (d - timedelta(days=1)).replace(day=1)
+    return d
+
+
+def top_views():
+    """Son 3 tam ayın en çok okunan Wikivoyage sayfaları; ortanca değer tek aylık sıçramaları eler."""
+    seen = {}
+    for n in (1, 2, 3):
+        m = month_back(n)
+        try:
+            d = http(f"https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikivoyage/all-access/{m.year}/{m.month:02d}/all-days")
+        except Exception as e:
+            print("  top views", m, e); continue
+        for a in d["items"][0]["articles"]: seen.setdefault(a["article"].replace("_", " "), []).append(a["views"])
+    return {t: sorted(v + [0] * (3 - len(v)))[1] for t, v in seen.items() if ":" not in t and "/" not in t}
+
+
+def members(cat):
+    out, cont = [], {}
+    while True:
+        d = http(VOY, urllib.parse.urlencode({"action": "query", "format": "json", "list": "categorymembers", "cmtitle": "Category:" + cat,
+                                              "cmnamespace": "0", "cmlimit": "500", **cont}).encode())
+        out += [m["title"] for m in d["query"]["categorymembers"]]
+        if "continue" not in d: return out
+        cont = d["continue"]
+
+
+def views60(titles):
+    """Listede olmayan sayfalar için son 60 günlük okunma, aylığa bölünmüş."""
+    out = {}
+    for part in chunks(titles, 50):
+        try: pages, _ = wiki(VOY, prop="pageviews", pvipdays="60", titles="|".join(part))
+        except Exception as e: print("  pageviews", e); continue
+        for t, p in pages.items(): out[t] = sum(v or 0 for v in (p.get("pageviews") or {}).values()) // 2
+        time.sleep(0.2)
+    return out
+
+
+def describe(titles, views):
+    """Başlıklar -> şehir adayları (tür, konum, ülke)."""
+    pages, redirects = {}, {}
+    for part in chunks(titles, 50):
+        p, r = wiki(VOY, prop="categories|coordinates|pageprops", ppprop="wikibase_item|disambiguation", redirects="1", cllimit="500", colimit="500",
+                    clcategories="|".join("Category:" + c for c in GOOD + ("Has warning box",)), titles="|".join(part))
+        pages.update(p); redirects.update(r)
+        time.sleep(0.2)
+    rows = []
+    for t, p in pages.items():
+        cats = {c["title"].split(":", 1)[1] for c in p.get("categories", [])}
+        q = (p.get("pageprops") or {}).get("wikibase_item")
+        if "/" in t or not q or not cats & set(GOOD) or "Has warning box" in cats: continue
+        co = (p.get("coordinates") or [None])[0]
+        rows.append({"t": t, "q": q, "lat": co and co["lat"], "lng": co and co["lon"], "v": views.get(t, 0)})
+    ents = entities([r["q"] for r in rows], "claims|sitelinks")
+    land = entities([c for e in ents.values() for c in claim_ids(e, "P17")[:1]], "claims")
+    out = []
+    for r in rows:
+        e = ents.get(r["q"], {})
+        c = claim_ids(e, "P17")[:1]
+        cc = claim_ids(land.get(c[0], {}), "P297")[:1] if c else []
+        if r["lat"] is None:
+            p = claim_ids(e, "P625")[:1]
+            if not p: continue
+            r["lat"], r["lng"] = p[0]["latitude"], p[0]["longitude"]
+        if not cc: continue
+        r["cc"] = cc[0]
+        r["l"] = sum(1 for k in e.get("sitelinks", {}) if k.endswith("wikivoyage"))    # kaç dilde gezi rehberi var
+        r["lat"], r["lng"] = round(r["lat"], 4), round(r["lng"], 4)
+        out.append(r)
+    return out, redirects
+
+
+def pool(state):
+    """Aylık yenilenen aday havuzu. İyi yazılmış şehirler azalınca ikinci halka (Usable cities) eklenir."""
+    p = load("pool.json", {})
+    fresh = p.get("built") and date.fromisoformat(p["built"]) > date.today() - timedelta(days=30)
+    if fresh and not state.get("widen"): return p["cities"]
+    wide = bool(state.pop("widen", False) or p.get("wide"))
+    views = top_views()
+    if not views and p: return p["cities"]
+    names = set(views)
+    extra = members("Star cities") + members("Guide cities") + (members("Usable cities") if wide else [])
+    more = [t for t in extra if t not in names]
+    views.update(views60(more))
+    rows, _ = describe(sorted(names | set(extra)), views)
+    rows.sort(key=lambda r: -r["v"])
+    save("pool.json", {"built": date.today().isoformat(), "wide": wide, "cities": rows}, compact=True)
+    print(f"Pool: {len(rows)} cities (wide={wide})")
+    return rows
+
+
+def searched(cities):
+    """Ziyaretçilerin arayıp kapsam dışı kaldığı yerler: {Wikivoyage başlığı: (aday, kaç farklı ziyaretçi)}."""
+    since = (datetime.now(timezone.utc) - timedelta(days=180)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    try: ev = sb_all(f"events?select=target,device&type=eq.search&target=not.is.null&created_at=gt.{since}&order=id")
+    except Exception as e: print("  searches unavailable", e); return {}
+    who = {}
+    for x in ev:
+        t = re.sub(r"\s+", " ", x["target"]).strip()
+        if 3 <= len(t) <= 60 and "|" not in t: who.setdefault(t[:1].upper() + t[1:], set()).add(x["device"])
+    if not who: return {}
+    rows, red = describe(list(who), {})
+    out = {}
+    for t, dev in who.items():
+        for _ in range(3): t = red.get(t, t)
+        r = next((r for r in rows if r["t"] == t), None)
+        if r and not any(c["min_lat"] <= r["lat"] <= c["max_lat"] and c["min_lng"] <= r["lng"] <= c["max_lng"] for c in cities):
+            old = out.get(t)
+            out[t] = (r, dev | (old[1] if old else set()))
+    return {t: (r, len(d)) for t, (r, d) in out.items()}
+
+
+def fit_box(lat, lng, cities):
+    """Mevcut şehir kutularına taşmayan kutu. Merkezi başka şehrin dibindeyse None."""
+    w = HALF / max(0.2, math.cos(math.radians(lat)))
+    b = [lat - HALF, lng - w, lat + HALF, lng + w]
+    for c in cities:
+        if not (b[0] < c["max_lat"] and c["min_lat"] < b[2] and b[1] < c["max_lng"] and c["min_lng"] < b[3]): continue
+        cuts = [(c["max_lat"], 0, lat - c["max_lat"], HALF), (c["min_lat"], 2, c["min_lat"] - lat, HALF),
+                (c["max_lng"], 1, lng - c["max_lng"], w), (c["min_lng"], 3, c["min_lng"] - lng, w)]
+        val, side, room, full = max(cuts, key=lambda x: x[2] / x[3])      # merkeze en çok yer bırakan kenardan kes
+        if room < full * 0.4: return None, c["id"]
+        b[side] = val
+    return [round(x, 3) for x in b], None
+
+
+def toilets(box, lat, lng):
+    q = (f"[out:json][timeout:90];nwr[\"amenity\"=\"toilets\"][\"access\"!~\"^(private|no)$\"]({box[0]},{box[1]},{box[2]},{box[3]});out center;")
+    els = overpass(q)
+    if els is None: return None
+    pts = {(round(e.get("lat") or e["center"]["lat"], 5), round(e.get("lon") or e["center"]["lon"], 5)) for e in els if "lat" in e or "center" in e}
+    return len(pts), sum(1 for a, o in pts if dist(lat, lng, a, o) <= 2000)
+
+
+def display_name(title):
+    return re.sub(r"\s*\(([^)]+)\)", r", \1", title)
+
+
+def rank(r, in_country):
+    """Okunma x kaç dilde rehberi var, ülkedeki şehir sayımıza göre kısılmış. Sitede aranmış şehir öne geçer."""
+    asked = r.get("asked") or 0
+    return (r["v"] + 5) * (1 + r["l"] / 5) / (1 + in_country / 3) * (1 + 3 * asked)
+
+
+def refill(state, cities):
+    """Hazır kuyruğunu doldurur."""
+    queue = state.setdefault("queue", [])
+    rejected = state.setdefault("rejected", {})
+    limit = (date.today() - timedelta(days=RETRY_DAYS)).isoformat()
+    taken_ids = {c["id"] for c in cities} | {x["id"] for x in queue}
+    taken_slugs = {slugify(c["name"]) for c in cities} | {slugify(x["name"]) for x in queue}
+    boxes = list(cities) + queue
+    count = {}
+    for c in boxes: count[c["country"]] = count.get(c["country"], 0) + 1
+    asked = searched(cities)
+    rows = {r["t"]: dict(r) for r in pool(state)}
+    for t, (r, n) in asked.items(): rows.setdefault(t, dict(r)); rows[t]["asked"] = n
+    done = {x["t"] for x in queue}
+    todo = [r for t, r in rows.items() if t not in done and not (t in rejected and rejected[t][0] > limit)]
+    tries = 0
+    while len(queue) < QUEUE and todo and tries < 40:
+        todo.sort(key=lambda r: -rank(r, count.get(r["cc"], 0)))
+        r = todo.pop(0)
+        name = display_name(r["t"]); slug = slugify(name)
+        def no(why): rejected[r["t"]] = [date.today().isoformat(), why]; print(f"  - {r['t']}: {why}")
+        if slug in taken_ids or slug in taken_slugs or slug in RESERVED or not slug: no("name taken"); continue
+        box, near = fit_box(r["lat"], r["lng"], boxes)
+        if not box: no(f"already covered by {near}"); continue
+        tries += 1
+        n = toilets(box, r["lat"], r["lng"])
+        time.sleep(3)
+        if n is None: print("  overpass is down, stopping"); break
+        if n[0] < MIN_TOILETS or n[1] < MIN_CENTER: no(f"not enough toilets yet ({n[0]} in city, {n[1]} in center)"); continue
+        item = {"id": slug, "t": r["t"], "name": name, "country": r["cc"], "min_lat": box[0], "min_lng": box[1], "max_lat": box[2],
+                "max_lng": box[3], "toilets": n[0], "center": n[1], "asked": r.get("asked", 0), "views": r["v"],
+                "checked": date.today().isoformat()}
+        queue.append(item); boxes.append(item); taken_ids.add(slug); taken_slugs.add(slug)
+        count[r["cc"]] = count.get(r["cc"], 0) + 1
+        print(f"  + {name} ({r['cc']}): {n[0]} toilets, {n[1]} in center" + (f", searched by {r['asked']} visitors" if r.get("asked") else ""))
+    if len(todo) < 40: state["widen"] = True     # havuz azaldı: sonraki koşu ikinci halkayı ekler
+    return queue
+
+
+def open_cities(state, cities, n):
+    """Kuyruğun başındaki n şehri açar. build.py aynı koşuda tuvaletlerini çeker ve sayfalarını yazar."""
+    room = MAX_CITIES - len(cities)
+    if room <= 0: raise RuntimeError(f"city limit reached ({MAX_CITIES}); check the database size, then raise MAX_CITIES")
+    opened = []
+    for x in state.get("queue", [])[:min(n, room)]:
+        row = {k: x[k] for k in ("id", "name", "country", "min_lat", "min_lng", "max_lat", "max_lng")}
+        if not DRY: sb("cities?on_conflict=id", "POST", [dict(row, active=True)], "resolution=ignore-duplicates,return=minimal")
+        opened.append(x)
+        print(f"  opened {x['name']} ({x['country']})")
+    if not DRY:
+        state["queue"] = state["queue"][len(opened):]
+        state.setdefault("opened", []).extend({"id": x["id"], "name": x["name"], "country": x["country"], "date": date.today().isoformat()} for x in opened)
+    return opened
