@@ -1,0 +1,18 @@
+barcelona/rota-3 -> /routes/barcelona/beach-and-ciutadella/ | width 390 errors [] | title Barcelona walking route: Beach and Ciutadella · Laloo | canvas 1 cards 7
+barcelona/rota-2 -> /routes/barcelona/passeig-de-gracia/ | width 390 errors [] | title Barcelona walking route: Passeig de Gracia · Laloo | canvas 1 cards 5
+berlin/rota-2 -> /routes/berlin/museum-island-and-alexanderplatz/ | width 390 errors [] | title Berlin walking route: Museum Island and Alexanderplatz · Laloo | canvas 1 cards 3
+london/rota-3 -> /routes/london/tower-and-southwark/ | width 390 errors [] | title London walking route: Tower and Southwark · Laloo | canvas 1 cards 6
+los-angeles/rota-2 -> /routes/los-angeles/hollywood-boulevard/ | width 390 errors [] | title Los Angeles walking route: Hollywood Boulevard · Laloo | canvas 1 cards 3
+los-angeles/rota-3 -> /routes/los-angeles/santa-monica-center/ | width 390 errors [] | title Los Angeles walking route: Santa Monica Center · Laloo | canvas 1 cards 6
+madrid/rota-1 -> /routes/madrid/art-triangle/ | width 390 errors [] | title Madrid walking route: Art Triangle · Laloo | canvas 1 cards 6
+melbourne/rota-2 -> /routes/melbourne/docklands-and-flagstaff/ | width 390 errors [] | title Melbourne walking route: Docklands and Flagstaff · Laloo | canvas 1 cards 5
+melbourne/rota-1 -> /routes/melbourne/federation-square-and-degraves/ | width 390 errors [] | title Melbourne walking route: Federation Square and Degraves · Laloo | canvas 1 cards 4
+milan/rota-2 -> /routes/milan/castle-and-park/ | width 390 errors [] | title Milan walking route: Castle and Park · Laloo | canvas 1 cards 6
+paris/rota-1 -> /routes/paris/historic-center-and-river/ | width 390 errors [] | title Paris walking route: Historic Center and River · Laloo | canvas 1 cards 4
+paris/rota-2 -> /routes/paris/louvre-and-palais-royal/ | width 390 errors [] | title Paris walking route: Louvre and Palais Royal · Laloo | canvas 1 cards 6
+roma/rota-1 -> /routes/rome/ancient-rome/ | width 390 errors [] | title Rome walking route: Ancient Rome · Laloo | canvas 1 cards 6
+roma -> /routes/rome/ | width 390 errors [] | title Rome walking routes · Laloo | canvas 0 cards 0
+moscow/rota-1 -> /routes/moscow/rota-1/?v=79 | width 390 errors [] | title Moscow walking route: Red Square and Kremlin · Laloo | canvas 1 cards 3
+prague/rota-1 -> /routes/prague/rota-1/?v=79 | width 390 errors [] | title Prague walking route: Old Town and squares · Laloo | canvas 1 cards 3
+brisbane/rota-2 -> /routes/brisbane/rota-2/?v=79 | width 390 errors [] | title Brisbane walking route: Botanic Gardens and center · Laloo | canvas 1 cards 6
+rome -> /routes/rome/?v=79 | width 390 errors [] | title Rome walking routes · Laloo | canvas 0 cards 0
