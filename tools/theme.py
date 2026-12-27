@@ -12,7 +12,7 @@ from pathlib import Path
 
 LINK = '<link rel="stylesheet" href="/assets/laloo-theme.css?v=1">'
 SKIP = {"index.html", "admin.html", "explore.css"}            # already drawn in the new look
-SKIP_DIRS = ("no-scrape/", "assets/sponsor/", "assets/fonts/", "_preview/")
+SKIP_DIRS = ("no-scrape/", "assets/sponsor/", "assets/fonts/")
 
 COLORS = {
     # ink, purple, orange
