@@ -617,7 +617,7 @@ function quiet(){ quietMove = true; clearTimeout(quietTimer); quietTimer = setTi
 function showOnMap(p){
   const ll = L.latLng(p.lat, p.lng), size = map.getSize(), pt = map.latLngToContainerPoint(ll), ref = refPoint();
   const corner = pt.x > size.x-84 && pt.y > size.y-90;      // konum düğmesinin altı
-  const bar = !$("loc-bar").hidden && size.y > 210 ? 44 : 0;  // "Konumu aç" düğmesi pini örtmesin
+  const bar = !$("loc-bar").hidden && size.y > 190 ? 44 : 0;  // "Konumu aç" düğmesi pini örtmesin
   if (map.getZoom() >= 14 && pt.x > 36 && pt.x < size.x-36 && pt.y > 62+bar && pt.y < size.y-26 && !corner) return;
   quiet();
   if (map.distance(ref, ll) < 4000){
