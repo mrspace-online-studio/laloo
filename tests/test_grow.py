@@ -132,7 +132,13 @@ class Gate(unittest.TestCase):
     def test_false_numbers(self):
         self.assertIn("the line is", self.broken(lambda t: t["days"][0].update(km=1.2)))
         self.assertIn("between two stops", self.broken(lambda t: t["days"][0].update(legs=[{"m": 5200, "min": 65}] + t["days"][0]["legs"][1:])))
-        self.assertIn("walking time", self.broken(lambda t: t["days"][0].update(legs=[{"m": 995, "min": 1}] * 3)))
+        self.assertIn("not at walking pace", self.broken(lambda t: t["days"][0].update(legs=[{"m": 995, "min": 1}] * 3)))
+
+    def test_ferry_is_not_a_walk(self):
+        def ferry(t):                                                    # Hong Kong: limanı vapurla geçen "yürüyüş"
+            d = t["days"][0]; d["legs"] = d["legs"][:2] + [{"m": 2529, "min": 22}]
+        self.assertIn("not at walking pace", self.broken(ferry))
+        self.assertIn("crosses water", self.broken(lambda t: t["days"][0]["pts"].__delitem__(slice(12, 17))))
 
     def test_stop_in_another_place(self):
         self.assertIn("outside the city", self.broken(lambda t: t["days"][0]["stops"][2].update(lat=48.858, lng=2.294)))
@@ -171,6 +177,10 @@ class Gate(unittest.TestCase):
         self.assertIn("not enough toilets", check(x=dict(x, toilets=3)))
         self.assertIn("already on the site", check(have=[dict(ROME, id="turin")]))
         self.assertIn("overlaps", check(have=[dict(ROME, min_lat=45.0, max_lat=45.2, min_lng=7.6, max_lng=7.9)]))
+
+    def test_opened_city_leaves_the_queue(self):
+        state = {"queue": [{"id": "rome"}, {"id": "turin"}]}
+        C.clean(state, [ROME]); self.assertEqual([x["id"] for x in state["queue"]], ["turin"])
 
     def test_silent_map_opens_nothing(self):
         real, C.gate.city = C.gate.city, lambda x, c: (_ for _ in ()).throw(gate.Down("no answer"))

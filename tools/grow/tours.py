@@ -109,23 +109,24 @@ def closed(p):
 
 def listings(title):
     """Şehrin ve semt sayfalarının koordinatlı yerleri."""
-    d = http(VOY + "?action=query&format=json&list=allpages&aplimit=100&apfilterredir=nonredirects&apprefix=" + urllib.parse.quote(title + "/"))
+    d = http(VOY + "?action=query&format=json&list=allpages&aplimit=500&apprefix=" + urllib.parse.quote(title + "/"))
     subs = [p["title"] for p in d["query"]["allpages"]]
-    out = []
+    out, seen = [], set()                       # New York'un semtleri yönlendirme sayfasıdır (Manhattan/Midtown): asıl sayfa bir kez okunur
     week = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
     for t in [title] + subs:
         # Bir hafta önceki sürüm: bozuk ya da kötü niyetli düzenleme olduysa gönüllüler o sürede geri almış olur
         d = http(VOY + "?" + urllib.parse.urlencode({"action": "query", "format": "json", "formatversion": "2", "prop": "revisions", "rvprop": "content", "rvslots": "main",
-                                                     "rvlimit": "1", "rvstart": week, "titles": t}))
+                                                     "rvlimit": "1", "rvstart": week, "redirects": "1", "titles": t}))
         for p in d["query"]["pages"]:
-            if not p.get("revisions"): continue
+            if not p.get("revisions") or p["title"] in seen: continue
+            seen.add(p["title"])
             for f in templates(p["revisions"][0]["slots"]["main"]["content"]):
                 try: lat, lng = float(f["lat"]), float(f["long"])
                 except (KeyError, ValueError): continue
                 name = plain(f.get("name"))
                 if name: out.append({"name": name, "lat": lat, "lng": lng, "type": f["_type"], "text": plain(f.get("content")), "address": plain(f.get("address")),
                                      "hours": plain(f.get("hours")), "price": plain(f.get("price")), "edit": f.get("lastedit", ""), "q": f.get("wikidata", "").strip(), "wp": plain(f.get("wikipedia")),
-                                     "src": t})
+                                     "src": p["title"]})
         time.sleep(0.1)
     return out
 
@@ -207,10 +208,11 @@ def split_days(ps, days=3):
 def walk(stops):
     """Yaya yolu: çizgi ve ara mesafeler."""
     co = ";".join(f"{p['lng']:.6f},{p['lat']:.6f}" for p in stops)
-    d = http(FOOT + co + "?overview=full&geometries=geojson&steps=false")
+    d = http(FOOT + co + "?overview=full&geometries=geojson&steps=true")
     time.sleep(1.2)                                                       # sunucu kuralı: saniyede en çok 1 istek
     if d.get("code") != "Ok": return None
     r = d["routes"][0]
+    if any(s.get("mode") != "walking" for l in r["legs"] for s in l["steps"]): return None      # vapur ya da feribot yürüyüş değildir
     line = [[round(y, 5), round(x, 5)] for x, y in r["geometry"]["coordinates"]]
     slim = [line[0]]
     for p in line[1:]:
@@ -270,7 +272,7 @@ def build(city, theme, all_places, helpers, sponsors, used):
     for stops in split_days(ps, 7):                       # yedi aday günden kontrolü geçen ilk üçü
         if len(days) == 3: break
         w = walk(stops)
-        if not w: drop.append("no path"); continue
+        if not w: drop.append("no path on foot"); continue
         m = sum(l["m"] for l in w["legs"])
         if m > MAX_DAY or max(l["m"] for l in w["legs"]) > MAX_LEG: drop.append(f"{m / 1000:.1f} km"); continue
         wc, n_wc, gap = breaks(w["pts"], helpers)
