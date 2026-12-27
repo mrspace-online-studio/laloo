@@ -14,47 +14,129 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffffff">
 <style>
-  :root{--navy:#10223d;--blue:#1c4fa0;--line:#e3e0d6;--bg:#fefef8;--muted:#6b7688;--red:#c62828;--green:#1b7a3a}
-  *{box-sizing:border-box}
+  @font-face{font-family:Instrument;src:url(assets/fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+  @font-face{font-family:Instrument;src:url(assets/fonts/instrument-sans-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-017F}
+  :root{color-scheme:light;--ink:#2b1520;--main:#7a1257;--orange:#f07a12;--muted:#6a5560;--line:#e9e1e4;--pale:#f9f5f6;--red:#b71931;--navy:var(--ink);--gutter:30px}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   [hidden]{display:none!important}
-  body{margin:0;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--navy)}
-  header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
-  header img{height:34px}
-  header small{color:var(--muted)}
-  nav{display:flex;gap:4px;padding:8px 12px;overflow-x:auto;border-bottom:1px solid var(--line);background:#fff}
-  nav button{border:0;background:none;font:inherit;font-weight:600;padding:8px 12px;border-radius:8px;color:var(--muted);cursor:pointer;white-space:nowrap}
-  nav button.on{background:#e8f0fb;color:var(--blue)}
-  main{max-width:980px;margin:0 auto;padding:16px}
-  h2{font-size:18px;margin:18px 0 10px}
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
-  .card b{display:block;font-size:26px}
-  .card span{color:var(--muted);font-size:13px}
-  .tbl{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
-  table{border-collapse:collapse;width:100%;font-size:14px}
-  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-  th{font-size:12px;color:var(--muted);font-weight:600;background:#faf9f4}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:#fff;color:var(--ink);font:500 16px/1.4 Instrument,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+  button,input,select,textarea{font:inherit;color:inherit}
+  a{color:var(--main)}
+  svg{flex:none;display:block}
+  :focus-visible{outline:2px solid var(--main);outline-offset:1px}
+  h1{margin:0;font-size:26px;letter-spacing:-.025em;line-height:1.15}
+  h2{margin:26px 0 12px;font-size:20px;letter-spacing:-.02em}
+  #app{display:grid;grid-template-columns:222px minmax(0,1fr);max-width:1240px;margin:0 auto}
+  #rail{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:0 16px;background:var(--pale);border-right:1px solid var(--line)}
+  .brand{display:flex;align-items:center;justify-content:space-between;padding:31px 12px 34px}
+  .brand img{width:118px;height:auto}
+  nav{flex:1;overflow-y:auto;scrollbar-width:thin}
+  nav button,.icon{display:flex;align-items:center;min-width:44px;min-height:44px;border:0;background:none;cursor:pointer}
+  nav button{width:100%;height:48px;gap:14px;padding:0 13px;border-radius:12px;font-weight:600;text-align:left}
+  nav button svg{color:var(--muted)}
+  nav button.on{background:#f3e6ee;color:var(--main);font-weight:700}
+  nav button.on svg{color:inherit}
+  nav button i{margin-left:auto;font-style:normal;font-weight:700;font-size:14px}
+  .support{padding:8px 12px 20px;font-size:14px}
+  .support a,.support button{display:flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--main);font-weight:650;text-decoration:none;cursor:pointer}
+  .support small{display:block;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+  .icon{justify-content:center;color:var(--main)}
+  .mobile-head,#closeMenu{display:none}
+  .topbar{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:14px;min-height:76px;padding:14px var(--gutter);background:#fff;border-bottom:1px solid var(--line)}
+  .topbar select{width:auto;min-width:240px;height:46px;padding:0 12px;border:1px solid #d9ccd2;border-radius:12px;background:#fff;font-weight:700}
+  .topbar .hint{margin-left:auto}
+  #main{padding:22px var(--gutter) 40px}
+  #main>h2:first-child,#main>.row:first-child h2{margin-top:0;font-size:26px;letter-spacing:-.025em}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 28px;padding:16px 0;border-block:1px solid var(--line)}
+  .card{padding:6px 0}
+  .card b{font-weight:700}
+  .cards .card b{display:block;font-size:26px;letter-spacing:-.02em}
+  .cards .card span{color:var(--muted);font-size:15px}
+  .tbl{overflow-x:auto}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  td.row{display:table-cell}td.row>*{margin:0 6px 6px 0}
+  th{padding-block:8px;color:var(--muted);font-size:14px;font-weight:600}
   tr:last-child td{border-bottom:0}
-  .off{opacity:.5}
-  .pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:8px;background:#e8f0fb;color:var(--blue)}
-  .pill.ok{background:#e3f6e8;color:var(--green)}
-  .pill.bad{background:#fde8e8;color:var(--red)}
-  button.b,a.b{font:inherit;font-size:13px;font-weight:600;border:1px solid #c5d0de;background:#fff;color:var(--navy);border-radius:8px;padding:6px 10px;cursor:pointer;text-decoration:none;display:inline-block}
-  button.p{background:var(--blue);border-color:var(--blue);color:#fff}
-  button.r{color:var(--red);border-color:#f0c4c4}
-  .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-  form.f{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  .off{opacity:.55}
+  .pill{display:inline-block;padding:2px 9px;border-radius:8px;background:#f4eff1;color:var(--muted);font-size:14px;font-weight:650}
+  .pill.ok{background:#f6e3ee;color:var(--main)}
+  .pill.bad{background:#fbe9ec;color:var(--red)}
+  button.b,a.b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid #d9ccd2;border-radius:12px;background:#fff;color:var(--ink);font-size:15px;font-weight:650;text-decoration:none;cursor:pointer}
+  button.p,a.p{border-color:var(--main);background:var(--main);color:#fff}
+  button.r{border-color:transparent;color:var(--red)}
+  button.b:active,a.b:active{opacity:.72}
+  button.b:disabled{opacity:.5}
+  .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  form.f{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 20px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--pale)}
   form.f .w{grid-column:1/-1}
-  label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}
-  input,select,textarea{font:inherit;font-size:14px;color:var(--navy);border:1px solid #c5d0de;border-radius:8px;padding:8px;background:#fff;width:100%}
-  textarea{min-height:70px;resize:vertical}
-  .hint{font-size:12px;color:var(--muted);font-weight:400}
-  #login{max-width:340px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
-  #login img{height:44px;align-self:center}
-  #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;display:none;z-index:20;max-width:90vw}
-  .note{font-size:12px;color:var(--muted);background:#f4f6fa;border-radius:10px;padding:10px;line-height:1.4}
-  #offline{max-width:340px;margin:60px auto;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
-  @media (max-width:640px){ form.f{grid-template-columns:1fr} }
+  label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:14px;font-weight:600}
+  input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid #d9ccd2;border-radius:12px;background:#fff;color:var(--ink);font-size:16px;font-weight:500}
+  input[type=checkbox]{min-height:0;height:20px;width:20px!important;accent-color:var(--main)}
+  textarea{min-height:90px;resize:vertical}
+  .hint{color:var(--muted);font-size:15px;font-weight:500}
+  .note{padding:12px 14px;border-radius:12px;background:var(--pale);color:var(--muted);font-size:15px}
+  #login,#offline{display:flex;flex-direction:column;gap:14px;max-width:360px;margin:0 auto;padding:12vh 20px 30px}
+  #login img,#offline img{width:150px;height:auto;align-self:center}
+  #login button.b{min-height:50px;font-size:17px}
+  #offline{align-items:center;text-align:center}
+  #toast{position:fixed;z-index:20;left:50%;bottom:20px;display:none;max-width:90vw;padding:14px 18px;border-radius:12px;background:var(--ink);color:#fff;transform:translateX(-50%)}
+  /* Gelen kutusu: bekleyenler turuncu çizgide, en eskisi başta */
+  .queue{margin:0;padding:0 0 10px 38px;list-style:none}
+  .queue li{position:relative;display:grid;grid-template-columns:minmax(170px,1fr) 1.2fr auto;align-items:center;gap:4px 14px;min-height:70px;border-bottom:1px solid var(--line)}
+  .queue li:last-child{border-color:transparent}
+  .queue li::before,.queue li::after{content:"";position:absolute}
+  .queue li:not(:last-child)::before{left:-29px;top:50%;width:2px;height:calc(100% + 1px);background:#f7bd87}
+  .queue li::after{left:-34px;top:calc(50% - 6px);width:12px;height:12px;border:2px solid var(--orange);border-radius:50%;background:#fff}
+  .queue li:first-child::after{background:var(--orange)}
+  .queue strong{font-weight:650;overflow-wrap:anywhere}
+  .queue span{color:var(--muted)}
+  .queue .do{display:flex;gap:4px}
+  .queue .do button{min-width:44px;min-height:44px;padding:0 9px;border:0;background:none;color:var(--main);font-size:15px;font-weight:650;cursor:pointer}
+  .queue .do .no{color:var(--muted)}
+  .two{display:grid;grid-template-columns:1fr 1fr;margin-top:14px;border-block:1px solid var(--line)}
+  .two section{padding:22px 0}.two section:first-child{padding-right:9%}.two section+section{padding-left:9%;border-left:1px solid var(--line)}
+  .two h2{display:flex;justify-content:space-between;margin:0 0 10px}.two h2 span{color:var(--main)}
+  .two p{margin:0 0 6px;color:var(--muted)}
+  .two button{min-height:44px;padding:0;border:0;background:none;color:var(--main);font-weight:650;cursor:pointer}
+  .track{height:4px;margin:15px 0 12px;border-radius:3px;background:#ece4e7}
+  .track div{position:relative;height:100%;border-radius:3px;background:var(--orange)}
+  .track div::after{content:"";position:absolute;right:-5px;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--orange)}
+  dl.sum{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:22px 0}
+  dl.sum dt{color:var(--muted);font-size:15px}dl.sum dd{margin:2px 0 0;font-size:26px;font-weight:700;letter-spacing:-.02em}
+  @media(max-height:765px){.brand{padding:13px 12px}nav button{height:44px}.support{padding-bottom:8px}}
+  @media(max-width:839px){
+    :root{--gutter:20px}
+    #app{display:block}
+    .mobile-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;height:54px;padding:0 var(--gutter) 0 calc(var(--gutter) - 12px);background:var(--pale)}
+    .mobile-head img{width:94px;height:auto}
+    #rail{position:fixed;inset:0 auto 0 0;z-index:12;width:min(315px,88vw);height:auto;transform:translateX(-102%);visibility:hidden;transition:transform .22s ease,visibility 0s .22s}
+    #app.menu #rail{transform:none;visibility:visible;transition:transform .22s ease}
+    #app.menu::before{content:"";position:fixed;inset:0;z-index:11;background:#2b152045}
+    .brand{padding:8px 0 8px 12px}.brand img{width:102px}
+    #closeMenu{display:flex}
+    .topbar{top:54px;min-height:61px;padding-block:8px}
+  }
+  @media(max-width:599px){
+    :root{--gutter:16px}
+    h1,#main>h2:first-child,#main>.row:first-child h2{font-size:23px}
+    .topbar select{width:100%}.topbar .hint{display:none}
+    form.f{grid-template-columns:1fr;padding:14px}
+    .queue{padding-left:22px}
+    .queue li{grid-template-columns:1fr auto;padding:12px 0}
+    .queue li:not(:last-child)::before{left:-17px}.queue li::after{left:-22px}
+    .queue li span{grid-column:1}.queue .do{grid-column:2;grid-row:1/3}
+    .two{display:block}.two section,.two section:first-child,.two section+section{padding:18px 0 10px;border-left:0}.two section+section{border-top:1px solid var(--line)}
+    dl.sum{display:block;padding:10px 0}dl.sum div{display:flex;align-items:center;justify-content:space-between;min-height:40px}dl.sum dd{font-size:20px}
+    .cards{grid-template-columns:1fr 1fr}
+    /* Düğmeli tablolar telefonda alt alta kart gibi durur, yana kaydırmak gerekmez */
+    .tbl:has(td .b) table,.tbl:has(td .b) tbody,.tbl:has(td .b) tr,.tbl:has(td .b) td{display:block;padding:0;border:0}
+    .tbl:has(td .b) tr{padding:14px 0;border-bottom:1px solid var(--line)}
+    .tbl:has(td .b) tr:has(th){display:none}
+    .tbl:has(td .b) td+td{margin-top:8px}
+  }
+  @media(prefers-reduced-motion:reduce){#rail{transition:none!important}}
 </style>
 </head>
 <body>
@@ -66,34 +148,39 @@
   <label>Şifre<input id="pw" type="password" autocomplete="current-password"></label>
   <button class="b p" id="go">Giriş yap</button>
   <small id="lerr" style="color:var(--red)"></small>
-  <p class="note" id="a2hs">📱 Uygulama gibi kullanmak için: Safari'de Paylaş &gt; Ana Ekrana Ekle. Ana ekrandaki ikondan açınca bir kez giriş yapman gerekir, sonra oturum açık kalır.</p>
+  <p class="note" id="a2hs">Uygulama gibi kullanmak için: Safari'de Paylaş &gt; Ana Ekrana Ekle. Ana ekrandaki ikondan açınca bir kez giriş yapman gerekir, sonra oturum açık kalır.</p>
 </div>
 
 <div id="offline" hidden>
-  <img src="logo-header.png" alt="LALOO" style="height:44px">
+  <img src="logo-header.png" alt="LALOO" >
   <b>İnternet yok gibi görünüyor</b>
   <span class="hint">Oturumun duruyor, bağlantı gelince devam eder.</span>
   <button class="b p" id="retry">Tekrar dene</button>
 </div>
 
 <div id="app" hidden>
-  <header>
-    <img src="logo-header.png" alt="LALOO">
-    <div class="row"><small id="who"></small><button class="b" id="out">Çıkış</button></div>
-  </header>
-  <nav>
-    <button data-t="stats" class="on">📊 Rakamlar</button>
-    <button data-t="tips">⭐ Yıldızlı yerler</button>
-    <button data-t="biz">📍 İşletmeler</button>
-    <button data-t="muni">🏛️ Belediyeler</button>
-    <button data-t="sugg">📥 Öneriler</button>
-    <button data-t="reddit">🟠 Reddit</button>
-    <button data-t="stories">📖 Hikayeler</button>
-    <button data-t="revs">🌟 Puanlar</button>
-    <button data-t="mem">🏅 Üyeler</button>
-    <button data-t="set">⚙️ Ayarlar</button>
-  </nav>
-  <main id="main"></main>
+  <aside id="rail">
+    <div class="brand"><img src="logo-header.png" alt="LALOO" width="434" height="120"><button class="icon" id="closeMenu" type="button" aria-label="Menüyü kapat" data-ic="x"></button></div>
+    <nav aria-label="Bölümler">
+      <button type="button" data-t="inbox" data-ic="inbox"><span>Gelen kutusu</span></button>
+      <button type="button" data-t="stats" data-ic="chart"><span>Rakamlar</span></button>
+      <button type="button" data-t="tips" data-ic="star"><span>Yıldızlı yerler</span></button>
+      <button type="button" data-t="biz" data-ic="shop"><span>İşletmeler</span></button>
+      <button type="button" data-t="muni" data-ic="city"><span>Belediyeler</span></button>
+      <button type="button" data-t="sugg" data-ic="bulb"><span>Öneriler</span></button>
+      <button type="button" data-t="reddit" data-ic="chat"><span>Reddit</span></button>
+      <button type="button" data-t="stories" data-ic="book"><span>Hikayeler</span></button>
+      <button type="button" data-t="revs" data-ic="rate"><span>Puanlar</span></button>
+      <button type="button" data-t="mem" data-ic="users"><span>Üyeler</span></button>
+      <button type="button" data-t="set" data-ic="settings"><span>Ayarlar</span></button>
+    </nav>
+    <div class="support"><a href="/" target="_blank" rel="noopener">Siteyi aç</a><button type="button" id="out">Çıkış yap</button><small id="who"></small></div>
+  </aside>
+  <div>
+    <div class="mobile-head"><button class="icon" id="openMenu" type="button" aria-label="Menü" data-ic="menu"></button><img src="logo-header.png" alt="LALOO" width="434" height="120"></div>
+    <div class="topbar"><select id="cityNow" aria-label="Şehir seç"></select><span class="hint" id="cityHint"></span></div>
+    <main id="main"></main>
+  </div>
 </div>
 <div id="toast"></div>
 
@@ -101,10 +188,35 @@
 <script>
 const SB_URL = "https://tizfdnsjhhepxnqqrzuk.supabase.co";
 const SB_KEY = "sb_publishable_DcfxBTRo0n2m1go5_yYjkw_qNzD6ie6";
-const CATS = { vintage:"👗 Vintage", clothing:"👕 Giyim", tailor:"🧵 Terzi", market:"🧺 Market", fruit:"🍎 Manav", cafe:"☕ Kafe", food:"🍽️ Restoran", beauty:"💈 Güzellik", art:"🎨 Sanat" };
+const CATS = { vintage:"Vintage", clothing:"Giyim", tailor:"Terzi", market:"Market", fruit:"Manav", cafe:"Kafe", food:"Restoran", beauty:"Güzellik", art:"Sanat" };
 const FEES = ["Free", "Paid", "Customers", "Ticket"];
 
 const $ = s => document.querySelector(s);
+const ICONS = {
+  menu: "M3 6h18M3 12h18M3 18h18",
+  x: "M6 6l12 12M6 18 18 6",
+  inbox: "M3 13l3-9h12l3 9v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1ZM3 13h5l1 3h6l1-3h5",
+  chart: "M4 3v17h17M9 15v-5m5 5V5m5 10V8",
+  star: "m12 2 3.1 6.4 7 1-5.1 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-5 7-1Z",
+  shop: "M4 10v11h16V10M3 8l2-5h14l2 5q0 6-6 2-3 4-6 0-6 4-6-2ZM9 21v-6h6v6",
+  city: "M2 8l10-5 10 5ZM3 21h18M5 11v7m4.7-7v7m4.6-7v7m4.7-7v7",
+  bulb: "M9 17c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8ZM10 21h4",
+  chat: "M5 18a8 8 0 0 1-2-6 9 9 0 1 1 9 9q-2 0-4-1l-5 1ZM8 12h.1m4 0h.1m4 0h.1",
+  book: "M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1ZM12 6v14",
+  rate: "M7 10l4-4 1-4q4 0 3 6h5q2 0 2 2l-2 9q0 2-3 2H7ZM2 10h5v11H2Z",
+  users: "M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2.5 21v-1q0-5 7.5-5t7.5 5v1M17 4q5 3 0 8m2 4q3 1 3 5",
+  settings: "m9.5 4 .6-2h3.8l.6 2 2.1 1.3 2.3-.5 2 3.5-1.5 1.8v3.8l1.5 1.8-2 3.5-2.3-.5-2.1 1.3-.6 2h-3.8l-.6-2-2.1-1.3-2.3.5-2-3.5 1.5-1.8v-3.8L3.1 8.3l2-3.5 2.3.5ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0",
+  globe: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-8 10 0 20 8-10 0-20",
+  down: "m6 9 6 6 6-6",
+  shield: "m12 2 8 3v6q0 7-8 11-8-4-8-11V5ZM12 9v4m0 3h.01",
+  right: "m9 6 6 6-6 6",
+  check: "m4 12 5 5 11-11",
+  link: "m10 7 2-2a5 5 0 1 1 7 7l-2 2M7 10l-2 2a5 5 0 1 0 7 7l2-2m-5-4 5-5",
+  trash: "M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 4v7m4-7v7",
+  arrow: "M4 12h16m-6-6 6 6-6 6",
+};
+const icon = (name, size = 21) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[name]}"/></svg>`;
+document.querySelectorAll("[data-ic]").forEach(el => el.insertAdjacentHTML("afterbegin", icon(el.dataset.ic)));
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 function toast(t){ const el = $("#toast"); el.textContent = t; el.style.display = "block"; clearTimeout(el._t); el._t = setTimeout(() => el.style.display = "none", 2600); }
 const today = () => new Date().toISOString().slice(0, 10);
@@ -174,7 +286,7 @@ async function showApp(){
   $("#login").hidden = true; $("#offline").hidden = true; $("#app").hidden = false;
   $("#who").textContent = S.email || "";
   await loadCities();
-  tab("stats");
+  tab("inbox");
 }
 $("#go").onclick = async () => {
   $("#lerr").textContent = "";
@@ -186,16 +298,87 @@ $("#out").onclick = logout;
 
 // ================= SEKMELER =================
 let cities = [];
-async function loadCities(){ cities = await db("cities?select=*&order=name"); }
+async function loadCities(){
+  cities = await db("cities?select=*&order=name");
+  const names = (() => { try{ return new Intl.DisplayNames(["tr"], { type:"region" }); }catch(e){ return null; } })(), by = {};
+  cities.forEach(c => (by[c.country || ""] = by[c.country || ""] || []).push(c));
+  const label = k => { try{ return k ? names.of(k) : "Diğer"; }catch(e){ return k || "Diğer"; } };
+  $("#cityNow").innerHTML = `<option value="">Bütün şehirler (${cities.filter(c => c.active).length})</option>` + Object.keys(by).map(k => [label(k), by[k]]).sort((a, b) => a[0].localeCompare(b[0], "tr"))
+    .map(([n, list]) => `<optgroup label="${esc(n)}">${list.map(c => `<option value="${c.id}">${esc(c.name)}${c.active ? "" : " (kapalı)"}</option>`).join("")}</optgroup>`).join("");
+  $("#cityNow").value = cityNow;
+}
+// Üstteki şehir seçimi: gelen kutusu, yerler, işletmeler, belediyeler, öneriler, Reddit ve puanlar buna uyar
+let cityNow = "";
+const inCity = x => !cityNow || x.city === cityNow;
+$("#cityNow").onchange = ev => { cityNow = tipCity = redditCity = ev.target.value; tab(tabNow); };
+const cityName = id => (cities.find(c => c.id === id) || {}).name || id || "şehir yok";
 const cityOpts = (sel, all) => (all ? `<option value="">Tüm şehirler</option>` : "") +
   cities.map(c => `<option value="${c.id}" ${c.id === sel ? "selected" : ""}>${esc(c.name)}${c.active ? "" : " (kapalı)"}</option>`).join("");
 
-document.querySelectorAll("nav button").forEach(b => b.onclick = () => tab(b.dataset.t));
+let tabNow = "inbox";
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => { $("#app").classList.remove("menu"); scrollTo(0, 0); tab(b.dataset.t); });
+$("#openMenu").onclick = () => { $("#app").classList.add("menu"); $("#closeMenu").focus(); };
+$("#closeMenu").onclick = () => { $("#app").classList.remove("menu"); $("#openMenu").focus(); };
+$("#app").addEventListener("click", e => { if (e.target === $("#app")) $("#app").classList.remove("menu"); });
+addEventListener("keydown", e => { if (e.key === "Escape") $("#app").classList.remove("menu"); });
+const mark = t => { tabNow = t; document.querySelectorAll("nav button").forEach(b => { const on = b.dataset.t === t; b.classList.toggle("on", on); on ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"); }); };
 async function tab(t){
-  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  mark(t);
+  const all = ["stats", "stories", "mem", "set"].includes(t);
+  $("#cityNow").disabled = all; $("#cityHint").textContent = all ? "Bu bölüm bütün şehirleri gösterir" : "";
   $("#main").innerHTML = "<p>Yükleniyor…</p>";
-  try{ await ({ stats, tips, biz, muni, sugg, reddit, stories, revs, mem, set })[t](); }
+  try{ await ({ inbox, stats, tips, biz, muni, sugg, reddit, stories, revs, mem, set })[t](); }
   catch(e){ $("#main").innerHTML = `<p style="color:var(--red)">${esc(e.message)}</p>`; }
+}
+
+// ---------- GELEN KUTUSU ----------
+// Karar bekleyen her şey tek listede, en eskisi başta. Kısa işler burada biter, uzun olanlar kendi bölümünde açılır.
+async function inbox(){
+  const ok = p => p.catch(() => []);
+  const [su, bi, st, re, me, rd, mu, ret, bizs] = await Promise.all([
+    ok(db("suggestions?select=id,name,city,created_at&status=eq.pending&source=neq.reddit&limit=500")),
+    ok(db("business_signups?select=id,business_name,city,created_at&status=eq.pending&limit=500")),
+    ok(db("stories?select=id,title,cities,created_at&status=eq.pending&limit=500")),
+    ok(db("reviews?select=id,place_name,stars,comment,city,created_at&status=eq.pending&limit=500")),
+    ok(db("rpc/admin_members", "POST", {})),
+    ok(db("suggestions?select=id,city&status=eq.pending&source=eq.reddit&limit=500")),
+    ok(db("muni_profiles?select=id,city,status")), ok(db("stats_returning?select=*")), ok(db("stats_business?select=clicks")),
+  ]);
+  const wait = me.filter(m => m.status === "pending");
+  const n = { sugg:su.length, biz:bi.length, stories:st.length, revs:re.length, mem:wait.length, reddit:rd.length };
+  document.querySelectorAll("nav button").forEach(b => { b.querySelector("i")?.remove(); if (n[b.dataset.t]) b.insertAdjacentHTML("beforeend", `<i>${n[b.dataset.t]}</i>`); });
+  const list = [
+    ...su.filter(inCity).map(x => ({ t:"sugg", id:x.id, name:x.name, kind:"Tuvalet önerisi", city:x.city, at:x.created_at })),
+    ...bi.filter(inCity).map(x => ({ t:"biz", id:x.id, name:x.business_name, kind:"İşletme başvurusu", city:x.city, at:x.created_at })),
+    ...(cityNow ? [] : st).map(x => ({ t:"stories", id:x.id, name:x.title, kind:"Hikaye", city:null, at:x.created_at })),
+    ...re.filter(inCity).map(x => ({ t:"revs", id:x.id, name:x.place_name, kind:`${x.stars} yıldız${x.comment ? ", yorumlu" : ""}`, city:x.city, at:x.created_at, quick:!x.comment })),
+    ...(cityNow ? [] : wait).map(x => ({ t:"mem", id:x.id, name:x.nickname, kind:"Üye adayı", city:null, at:x.created_at, quick:true })),
+  ].sort((a, b) => String(a.at).localeCompare(String(b.at)));
+  const age = at => { const d = Math.floor((Date.now() - new Date(at)) / 864e5); return d < 1 ? "bugün" : d === 1 ? "dün" : `${d} gün önce`; };
+  const first = me.filter(m => m.status === "approved" && m.seq <= 100).length, r = ret[0] || {}, mine = mu.filter(inCity), reds = rd.filter(inCity).length;
+  $("#main").innerHTML = `
+    <h2>Karar bekleyenler (${list.length})</h2>
+    ${list.length ? `<ol class="queue">${list.slice(0, 40).map(x => `<li><strong>${esc(x.name)}</strong><span>${esc(x.kind)}${x.city ? " · " + esc(cityName(x.city)) : ""} · ${age(x.at)}</span>
+      <div class="do">${x.quick ? `<button type="button" data-yes="${x.t}:${x.id}">Onayla</button><button type="button" class="no" data-no="${x.t}:${x.id}">Reddet</button>` : `<button type="button" data-go="${x.t}">İncele</button>`}</div></li>`).join("")}</ol>${list.length > 40 ? `<p class="hint">${list.length - 40} iş daha var, bunlar bitince sırayla gelir.</p>` : ""}` : `<p class="hint">Bekleyen iş yok.</p>`}
+    ${reds ? `<p class="hint">Reddit'te cevap bekleyen ${reds} soru var. <button class="b" type="button" data-go="reddit">Reddit'i aç</button></p>` : ""}
+    <div class="two">
+      <section><h2>İlk 100 <span>${first}/100</span></h2><div class="track"><div style="width:${Math.min(100, first)}%"></div></div>
+        <p>${wait.length} üye adayı bekliyor</p><button type="button" data-go="mem">Üyeleri aç</button></section>
+      <section><h2>Belediyeler <span>${mine.length}</span></h2><p>${mine.filter(m => m.status === "claimed").length} profil sahiplenildi</p><button type="button" data-go="muni">Belediyeleri aç</button></section>
+    </div>
+    <dl class="sum"><div><dt>Ziyaretçi, son 30 gün</dt><dd>${(r.devices ?? 0).toLocaleString("tr")}</dd></div><div><dt>Geri dönen</dt><dd>%${r.returning_pct ?? 0}</dd></div>
+      <div><dt>İşletme tıklaması</dt><dd>${bizs.reduce((a, b) => a + (b.clicks || 0), 0).toLocaleString("tr")}</dd></div></dl>`;
+  const act = async (key, yes) => {
+    const [t, id] = key.split(":");
+    try{
+      if (t === "mem") await db("rpc/admin_member_set", "POST", { p_id:id, p_status:yes ? "approved" : "rejected" });
+      else await db(`reviews?id=eq.${id}`, "PATCH", { status:yes ? "approved" : "rejected" });
+      toast(yes ? "Onaylandı" : "Reddedildi"); inbox();
+    }catch(e){ toast(e.message); }
+  };
+  document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { if (b.dataset.go === "biz") showApps = true; scrollTo(0, 0); tab(b.dataset.go); });
+  document.querySelectorAll("[data-yes]").forEach(b => b.onclick = () => { b.disabled = true; act(b.dataset.yes, true); });
+  document.querySelectorAll("[data-no]").forEach(b => b.onclick = () => { if (!b.dataset.sure){ b.dataset.sure = 1; b.textContent = "Emin misin?"; return; } act(b.dataset.no, false); });
 }
 
 // ---------- RAKAMLAR ----------
@@ -239,11 +422,11 @@ async function tips(edit){
   const list = await db(`places?select=id,name,area,fee,hours,info,address,lat,lng,active,city&kind=eq.tip${tipCity ? "&city=eq." + tipCity : ""}&order=city,name`);
   const show = edit !== undefined, e = edit || {};
   $("#main").innerHTML = `
-    <div class="row" style="margin:14px 0 8px"><h2 style="margin:0;flex:1">⭐ Yıldızlı yerler</h2>${show ? "" : `<button class="b p" id="newt">+ Yeni yıldızlı yer</button>`}</div>
+    <div class="row" style="margin:14px 0 8px"><h2 style="margin:0;flex:1">Yıldızlı yerler</h2>${show ? "" : `<button class="b p" id="newt">+ Yeni yıldızlı yer</button>`}</div>
     ${show ? `<form class="f" id="tf">
       <b class="w">${e.id ? "Yeri düzenle" : "Yeni yıldızlı yer"}</b>
       <label>Ad<input name="name" required value="${esc(e.name)}"></label>
-      <label>Şehir<select name="city">${cityOpts(e.city || tipCity || "la")}</select></label>
+      <label>Şehir<select name="city">${cityOpts(e.city || tipCity || "amsterdam")}</select></label>
       <label>Semt<input name="area" value="${esc(e.area)}" placeholder="ör. Sultanahmet"></label>
       <label>Ücret<select name="fee">${FEES.map(f => `<option ${f === e.fee ? "selected" : ""}>${f}</option>`).join("")}</select></label>
       <label class="w">Saatler<input name="hours" value="${esc(e.hours)}" placeholder="ör. 10am to 8pm, closed Mon"></label>
@@ -253,12 +436,12 @@ async function tips(edit){
       <label>Enlem<input name="lat" value="${e.lat ?? ""}"></label>
       <label>Boylam<input name="lng" value="${e.lng ?? ""}"></label>
       <div class="row w">
-        <button type="button" class="b" id="geo">📍 Koordinat bul</button>
+        <button type="button" class="b" id="geo">Koordinat bul</button>
         <button class="b p">${e.id ? "Kaydet" : "Ekle"}</button>
         <button type="button" class="b" id="cancel">Vazgeç</button>
       </div>
     </form>` : ""}
-    <div class="row"><select id="cf" style="max-width:240px">${cityOpts(tipCity, true)}</select><span class="hint">${list.length} yer</span></div>
+    <p class="hint">${list.length} yer</p>
     <div class="tbl" style="margin-top:10px"><table><tr><th>Ad</th><th>Şehir</th><th>Ücret</th><th>Durum</th><th></th></tr>
       ${list.map(t => `<tr class="${t.active ? "" : "off"}"><td><b>${esc(t.name)}</b><br><span class="hint">${esc(t.area)}</span></td><td>${esc(t.city)}</td><td>${esc(t.fee)}</td>
         <td>${t.active ? `<span class="pill ok">Yayında</span>` : t.lat == null ? `<span class="pill">Koordinat bekliyor</span>` : `<span class="pill bad">Gizli</span>`}</td>
@@ -266,7 +449,6 @@ async function tips(edit){
           ${t.lat != null ? `<button class="b" data-tg="${t.id}">${t.active ? "Gizle" : "Yayına al"}</button>` : ""}
           <button class="b r" data-del="${t.id}">Sil</button></td></tr>`).join("") || `<tr><td colspan="5">Bu şehirde henüz yıldızlı yer yok</td></tr>`}
     </table></div>`;
-  $("#cf").onchange = ev => { tipCity = ev.target.value; tips(); };
   if ($("#newt")) $("#newt").onclick = () => tips({});
   const f = $("#tf");
   if (f){
@@ -313,10 +495,11 @@ async function biz(edit){
     db("businesses?select=*&order=created_at.desc"),
     db("business_signups?select=*&status=eq.pending&order=created_at.desc"),
   ]);
+  const rows = list.filter(inCity);
   const show = edit !== undefined, e = Object.assign({ plan:"free", plan_price_usd:0 }, edit || {});
   $("#main").innerHTML = `
-    <div class="row" style="margin:14px 0 8px"><h2 style="margin:0;flex:1">📍 İşletmeler (${list.length})</h2>
-      ${show ? "" : `<button class="b ${apps.length ? "p" : ""}" id="apps">📨 Başvurular${apps.length ? ` (${apps.length})` : ""}</button><button class="b p" id="newb">+ Yeni işletme</button>`}</div>
+    <div class="row" style="margin:14px 0 8px"><h2 style="margin:0;flex:1">İşletmeler (${rows.length})</h2>
+      ${show ? "" : `<button class="b ${apps.length ? "p" : ""}" id="apps">Başvurular${apps.length ? ` (${apps.length})` : ""}</button><button class="b p" id="newb">+ Yeni işletme</button>`}</div>
     ${showApps && !show ? `<div class="tbl" style="margin-bottom:14px"><table><tr><th>Başvuru</th><th>İletişim</th><th></th></tr>
       ${apps.map(a => `<tr><td><b>${esc(a.business_name)}</b> <span class="hint">${esc(a.category)} · ${esc(a.city || "diğer şehir")}</span><br><span class="hint">${esc(a.address)}</span><br>${esc(a.blurb)}${a.ref_code ? `<br><span class="pill">ref: ${esc(a.ref_code)}</span>` : ""}</td>
         <td>${esc(a.contact_name)}<br><a href="mailto:${esc(a.email)}">${esc(a.email)}</a>${a.phone ? `<br>${esc(a.phone)}` : ""}<br><span class="hint">${a.created_at.slice(0, 10)}</span></td>
@@ -326,7 +509,7 @@ async function biz(edit){
       <b class="w">${e.id ? "İşletmeyi düzenle" : e._signup ? "Başvuruyu onayla: bilgileri kontrol et, Ekle'ye bas" : "Yeni işletme"}</b>
       <label>Ad<input name="name" required value="${esc(e.name)}"></label>
       <label>Kategori<select name="category">${Object.entries(CATS).map(([k, v]) => `<option value="${k}" ${k === e.category ? "selected" : ""}>${v}</option>`).join("")}</select></label>
-      <label>Şehir<select name="city">${cityOpts(e.city || "la")}</select></label>
+      <label>Şehir<select name="city">${cityOpts(e.city || cityNow || "amsterdam")}</select></label>
       <label>Saatler<input name="hours" value="${esc(e.hours)}"></label>
       <label class="w">Tanıtım (İngilizce, 1-2 cümle)<textarea name="blurb">${esc(e.blurb)}</textarea></label>
       <label class="w">Adres<input name="address" value="${esc(e.address)}"></label>
@@ -339,17 +522,17 @@ async function biz(edit){
       <label>Ödeme bitişi<input name="paid_until" type="date" value="${e.paid_until ?? ""}"></label>
       <label>İletişim e-postası (gizli)<input name="contact_email" type="email" value="${esc(e.contact_email)}"></label>
       <div class="row w">
-        <button type="button" class="b" id="geo">📍 Adresten koordinat bul</button>
+        <button type="button" class="b" id="geo">Adresten koordinat bul</button>
         <button class="b p">${e.id ? "Kaydet" : "Ekle"}</button>
         <button type="button" class="b" id="cancel">Vazgeç</button>
       </div>
       <p class="hint w">Kurallar: bedava paket 60 günde, ücretli paket 180 günde bir sticker fotoğrafıyla onaylanmazsa haritadan kendiliğinden düşer. Fotoğraf gelince "Sticker onaylandı"ya bas.</p>
     </form>` : ""}
     <div class="tbl"><table><tr><th>İşletme</th><th>Paket</th><th>Sticker</th><th></th></tr>
-      ${list.map(b => `<tr class="${b.active ? "" : "off"}"><td><b>${CATS[b.category] ? CATS[b.category].split(" ")[0] : "🛍️"} ${esc(b.name)}</b><br><span class="hint">${esc(b.city)} · ${esc(b.address)}</span></td>
+      ${rows.map(b => `<tr class="${b.active ? "" : "off"}"><td><b>${esc(b.name)}</b><br><span class="hint">${CATS[b.category] ? CATS[b.category] + " · " : ""}${esc(b.city)} · ${esc(b.address)}</span></td>
         <td>${esc(b.plan)}${b.plan_price_usd ? ` · $${b.plan_price_usd}` : ""}${b.paid_until ? `<br><span class="hint">bitiş ${b.paid_until}</span>` : ""}</td>
         <td>${stickerInfo(b)}${b.last_verified ? `<br><span class="hint">son ${b.last_verified}</span>` : ""}</td>
-        <td class="row"><button class="b" data-ok="${b.id}">✅ Sticker onaylandı</button><button class="b" data-ed="${b.id}">Düzenle</button>
+        <td class="row"><button class="b" data-ok="${b.id}">Sticker onaylandı</button><button class="b" data-ed="${b.id}">Düzenle</button>
           <button class="b" data-tg="${b.id}">${b.active ? "Gizle" : "Yayına al"}</button><button class="b r" data-del="${b.id}">Sil</button></td></tr>`).join("") || `<tr><td colspan="4">Henüz işletme yok</td></tr>`}
     </table></div>`;
   if ($("#newb")) $("#newb").onclick = () => biz({});
@@ -406,9 +589,9 @@ async function biz(edit){
 
 // ---------- ÖNERİLER (sitedeki formdan) ----------
 async function sugg(){
-  const list = await db("suggestions?select=*&status=eq.pending&source=neq.reddit&order=created_at.desc");
+  const list = (await db("suggestions?select=*&status=eq.pending&source=neq.reddit&order=created_at.desc")).filter(inCity);
   $("#main").innerHTML = `
-    <h2>📥 Ziyaretçi önerileri</h2>
+    <h2>Ziyaretçi önerileri</h2>
     <p class="hint">Sitedeki "Tuvalet ekle" formundan gelenler. Onayla'ya basarsan yıldızlı yer formu dolu gelir, son kontrolü sen yaparsın.</p>
     <div class="tbl"><table><tr><th>Öneri</th><th></th></tr>
       ${list.map(s => `<tr><td><b>${esc(s.name)}</b><br><span class="hint">${esc(s.city)} · ${esc(s.address)}${s.lat != null ? ` · <a href="https://www.openstreetmap.org/?mlat=${s.lat}&mlon=${s.lng}#map=18/${s.lat}/${s.lng}" target="_blank" rel="noopener">haritada gör</a>` : ""}</span><br>${esc(s.note)}<br><span class="hint">${s.created_at.slice(0, 10)}</span>
@@ -418,7 +601,7 @@ async function sugg(){
   document.querySelectorAll("[data-ap]").forEach(b => b.onclick = async () => {
     const s = list.find(x => x.id == b.dataset.ap);
     await db(`suggestions?id=eq.${s.id}`, "PATCH", { status:"approved" });
-    document.querySelectorAll("nav button").forEach(n => n.classList.toggle("on", n.dataset.t === "tips"));
+    mark("tips");
     tips({ name:s.name, city:s.city || "la", address:s.address, info:s.note, lat:s.lat, lng:s.lng });
   });
   document.querySelectorAll("[data-rj]").forEach(b => b.onclick = async () => {
@@ -440,21 +623,20 @@ let redditCity = "";
 async function reddit(){
   const list = await db(`suggestions?select=*&status=eq.pending&source=eq.reddit${redditCity ? "&city=eq." + redditCity : ""}&order=created_at.desc&limit=200`);
   $("#main").innerHTML = `
-    <h2>🟠 Reddit'te tuvalet soruları</h2>
+    <h2>Reddit'te tuvalet soruları</h2>
     <p class="hint">Her sabah şehir subreddit'lerinden toplanır. Gönderiyi aç, gerçekten yardımcı bir cevap yaz, Laloo'yu "kendi yaptığım ücretsiz harita" diye açıkça belirt, reklam gibi durmasın. Sonra "Cevapladım" de.</p>
-    <div class="row"><select id="rc" style="max-width:240px">${cityOpts(redditCity, true)}</select><span class="hint">${list.length} gönderi</span></div>
+    <p class="hint">${list.length} gönderi</p>
     <div class="tbl" style="margin-top:10px"><table><tr><th>Gönderi</th><th></th></tr>
       ${list.map(s => `<tr><td><b>${esc(s.name)}</b><br><span class="hint">${esc(s.note)} · ${esc(s.city)} · ${s.created_at.slice(0, 10)}</span></td>
         <td class="row"><a class="b p" href="${esc(s.url)}" target="_blank" rel="noopener">Aç</a><button class="b" data-done="${s.id}">Cevapladım</button><button class="b r" data-rj="${s.id}">Geç</button></td></tr>`).join("") || `<tr><td colspan="2">Bekleyen gönderi yok</td></tr>`}
     </table></div>`;
-  $("#rc").onchange = ev => { redditCity = ev.target.value; reddit(); };
   document.querySelectorAll("[data-done]").forEach(b => b.onclick = async () => { await db(`suggestions?id=eq.${b.dataset.done}`, "PATCH", { status:"approved" }); toast("Güzel, işaretlendi"); reddit(); });
   document.querySelectorAll("[data-rj]").forEach(b => b.onclick = async () => { await db(`suggestions?id=eq.${b.dataset.rj}`, "PATCH", { status:"rejected" }); reddit(); });
 }
 
 // ---------- HİKAYELER (laloo.org/stories) ----------
 let storyTab = "pending", storyOpen = null;
-const PL = { wc:{yes:"🚻 tuvalet var",no:"tuvalet yok",unsure:"hatırlamıyor"}, code:{yes:"şifreli",no:"şifresiz"}, who:{all:"herkese açık",cust:"sadece müşteri",ask:"sor"},
+const PL = { wc:{yes:"tuvalet var",no:"tuvalet yok",unsure:"hatırlamıyor"}, code:{yes:"şifreli",no:"şifresiz"}, who:{all:"herkese açık",cust:"sadece müşteri",ask:"sor"},
   clean:{3:"temiz",2:"idare eder",1:"kötü"}, queue:{none:"sıra yok",short:"kısa sıra",long:"uzun sıra"}, baby:{yes:"bebek masası",no:"bebek masası yok"}, parking:{yes:"otopark",street:"sokakta park",no:"otopark yok"} };
 function storyMail(s, kind){
   const link = `https://laloo.org/stories/?s=${s.id}`;
@@ -474,7 +656,7 @@ async function stories(){
   const words = t => (String(t || "").trim().match(/\S+/g) || []).length;
   const cl = s => (s.cities || []).map(c => c.city + (c.country ? ", " + c.country : "")).join(" · ");
   $("#main").innerHTML = `
-    <h2>📖 Hikayeler</h2>
+    <h2>Hikayeler</h2>
     <p class="hint">laloo.org/stories formundan gelir. Kontrol listesi: kumarhane adı yok, kesin gün/saat yok, hatırlanmayan mekan tahmin edilmemiş, kişisel bilgi/küfür yok. Hafif düzenleyebilirsin. Yayınla dediğinde yerler haritaya otomatik yerleştirilir. İki hafta içinde yayınla.</p>
     <div class="row">${["pending","published","rejected"].map(t => `<button class="b ${t === storyTab ? "p" : ""}" data-st="${t}">${{pending:"Bekleyen",published:"Yayında",rejected:"Reddedilen"}[t]}</button>`).join("")}
       <a class="b" href="https://laloo.org/stories/" target="_blank" rel="noopener">Sayfayı aç</a><span class="hint">${list.length} hikaye</span></div>
@@ -483,7 +665,7 @@ async function stories(){
         const age = Math.floor((Date.now() - new Date(s.created_at)) / 864e5);
         return `<tr><td><b>${esc(s.title)}</b><br><span class="hint">${esc(s.nickname)}${s.email ? " · " + esc(s.email) : ""} · ${esc(cl(s))} · ${words(s.body)} kelime · ${esc(s.lang || "")} · ${s.created_at.slice(0, 10)}</span>
           ${storyTab === "pending" ? `<br><span class="pill ${age >= 10 ? "bad" : ""}">${age} gün önce geldi${age >= 10 ? ", süre doluyor" : ""}</span>` : ""}
-          ${s.flag_count ? `<br><span class="pill bad">⚑ ${s.flag_count} şikayet${s.flag_count >= 3 ? ", otomatik askıya alındı" : ""}</span>` : ""}${s.bad_words ? ` <span class="pill bad">küfür olabilir</span>` : ""}
+          ${s.flag_count ? `<br><span class="pill bad">${s.flag_count} şikayet${s.flag_count >= 3 ? ", otomatik askıya alındı" : ""}</span>` : ""}${s.bad_words ? ` <span class="pill bad">küfür olabilir</span>` : ""}
           ${storyTab === "published" ? `<br><span class="pill ok">${s.reads} okunma</span> ${s.mailed_at ? `<span class="pill">son mail ${s.mailed_at.slice(0, 10)}</span>` : ""}` : ""}</td>
           <td class="row"><button class="b" data-so="${s.id}">${storyOpen === s.id ? "Kapat" : "Aç"}</button>
           ${storyTab === "published" ? `<a class="b" href="https://laloo.org/stories/?s=${s.id}" target="_blank" rel="noopener">Gör</a>${s.email ? `<a class="b" data-ml="${s.id}" href="${storyMail(s, "reads")}">Okunma maili</a>` : ""}` : ""}</td></tr>
@@ -575,18 +757,19 @@ async function stories(){
 
 // ---------- BELEDİYELER ----------
 async function muni(){
-  const [list, counts] = await Promise.all([
+  const [profiles, counts] = await Promise.all([
     db("muni_profiles?select=*&order=created_at.desc"),
     db("places?select=muni_id&muni_id=not.is.null&limit=20000"),
   ]);
+  const list = profiles.filter(inCity);
   const n = {}; counts.forEach(r => n[r.muni_id] = (n[r.muni_id] || 0) + 1);
   const link = id => `https://laloo.org/account.html?claim=${id}`;
   $("#main").innerHTML = `
-    <h2>🏛️ Belediye profilleri</h2>
+    <h2>Belediye profilleri</h2>
     <p class="hint">Profil hazırla, tuvaletleri bağla, sahiplenme linkini belediyeye e-postayla gönder. Sadece o alan adındaki e-postayla (ör. @amsterdam.nl) sahiplenilebilir.</p>
     <form class="f" id="mf">
       <b class="w">Yeni profil</b>
-      <label>Şehir<select name="city">${cityOpts("amsterdam")}</select></label>
+      <label>Şehir<select name="city">${cityOpts(cityNow || "amsterdam")}</select></label>
       <label>Ad (İngilizce)<input name="name" required placeholder="City of Amsterdam"></label>
       <label>Resmi e-posta alan adı<input name="email_domain" required placeholder="amsterdam.nl"></label>
       <label>Web sitesi<input name="website" placeholder="https://www.amsterdam.nl"></label>
@@ -639,25 +822,26 @@ async function muni(){
 let revTab = "pending";
 const RTAG = { clean:"temiz", paper:"kağıt", soap:"sabun", free:"ücretsiz", code:"şifreli", queue:"sıra", accessible:"erişilebilir", baby:"bebek masası", dirty:"kirli", broken:"bozuk" };
 async function revs(){
-  const [list, all] = await Promise.all([
+  const [found, all] = await Promise.all([
     db(`reviews?select=*&status=eq.${revTab}&order=created_at.desc&limit=300`),
     db("reviews?select=ref,status&limit=5000"),
   ]);
+  const list = found.filter(inCity);
   const byRef = {}; all.forEach(r => { const k = r.ref || "direct"; byRef[k] = byRef[k] || { n:0, ok:0 }; byRef[k].n++; if (r.status === "approved") byRef[k].ok++; });
   const silent = list.filter(r => !r.comment && !r.bad_words);
   $("#main").innerHTML = `
-    <h2>🌟 Puanlar</h2>
+    <h2>Puanlar</h2>
     <p class="hint">laloo.org/rate sayfasından gelir. Onaylananlar haritada yerin penceresinde görünür (ortalama ve son 2 yorum). Üç farklı cihazdan şikayet gelen puan kendiliğinden buraya geri düşer.</p>
     <div class="row">${["pending","approved","rejected"].map(t => `<button class="b ${t === revTab ? "p" : ""}" data-rt="${t}">${{pending:"Bekleyen",approved:"Onaylı",rejected:"Reddedilen"}[t]}</button>`).join("")}
       <a class="b" href="https://laloo.org/rate/" target="_blank" rel="noopener">Sayfayı aç</a><span class="hint">${list.length} puan</span>
       ${revTab === "pending" && silent.length ? `<button class="b p" id="bulk">Yorumsuzları toplu onayla (${silent.length})</button>` : ""}</div>
     <div class="tbl" style="margin-top:10px"><table><tr><th>Puan</th><th></th></tr>
-      ${list.map(r => `<tr><td><b>${"★".repeat(r.stars)}<span style="color:#c9c2b0">${"★".repeat(5 - r.stars)}</span></b> · <b>${esc(r.place_name)}</b>${r.place_id ? "" : ` <span class="pill">listede yoktu</span>`}
+      ${list.map(r => `<tr><td><b>${"★".repeat(r.stars)}<span style="color:#ddd1d6">${"★".repeat(5 - r.stars)}</span></b> · <b>${esc(r.place_name)}</b>${r.place_id ? "" : ` <span class="pill">listede yoktu</span>`}
         <br><span class="hint">${esc(r.city || "şehir yok")} · ${esc(r.ref || "direct")} · ${esc(r.lang || "")} · ${r.created_at.slice(0, 16).replace("T", " ")}${r.nickname ? " · " + esc(r.nickname) : ""}
         ${r.lat != null ? ` · <a href="https://www.openstreetmap.org/?mlat=${r.lat}&mlon=${r.lng}#map=18/${r.lat}/${r.lng}" target="_blank" rel="noopener">konum</a>` : ""}</span>
         ${(r.tags || []).length ? `<br>${r.tags.map(t => `<span class="pill ${t === "dirty" || t === "broken" ? "bad" : ""}">${RTAG[t] || esc(t)}</span>`).join(" ")}` : ""}
         ${r.comment ? `<div class="note" style="margin-top:6px">${esc(r.comment)}</div>` : ""}
-        ${r.bad_words ? `<span class="pill bad">küfür olabilir</span> ` : ""}${r.flag_count ? `<span class="pill bad">⚑ ${r.flag_count} şikayet</span>` : ""}</td>
+        ${r.bad_words ? `<span class="pill bad">küfür olabilir</span> ` : ""}${r.flag_count ? `<span class="pill bad">${r.flag_count} şikayet</span>` : ""}</td>
         <td class="row">${r.status !== "approved" ? `<button class="b p" data-ra="${r.id}">Onayla</button>` : ""}${r.status !== "rejected" ? `<button class="b r" data-rr="${r.id}">Reddet</button>` : ""}</td></tr>`).join("") || `<tr><td colspan="2">Burada puan yok</td></tr>`}
     </table></div>
     <h2>Kaynağa göre</h2>
@@ -684,7 +868,7 @@ async function mem(){
   const badge = t => t === 100 ? "İlk 100" : t === 500 ? "İlk 500" : t === 1000 ? "İlk 1000" : "Üye";
   const pct = t => t === 100 ? 30 : t === 500 ? 25 : t === 1000 ? 15 : 10;
   $("#main").innerHTML = `
-    <h2>🏅 Erken üyeler</h2>
+    <h2>Erken üyeler</h2>
     <p class="hint">laloo.org/join sayfasından gelir. Onaylayınca sıra numarası ve rozet verilir (1-100 İlk 100, 101-500 İlk 500, 501-1000 İlk 1000). Hikaye ve puan sayıları üyenin cihazı ve e-postasıyla eşleşir. "E-posta onaylı" = kişi maildeki linke tıkladı.</p>
     <div class="cards">
       <div class="card"><b>${inT(0, 100)}/100</b><span>İlk 100 (sonraki yıllar %30)</span></div>
@@ -719,7 +903,7 @@ async function set(){
   let off = false; try{ off = !!localStorage.getItem("laloo_notrack"); }catch(e){}
   $("#main").innerHTML = `
     <h2>Bu cihaz</h2>
-    <div class="card">${STANDALONE ? `<p class="note" style="margin:0">Bu ayar tarayıcıya kaydedilir. Ana ekran uygulamasının hafızası tarayıcıdan ayrı olduğu için burada işe yaramaz. Haritayı hangi tarayıcıda açıyorsan (Safari, Chrome) orada laloo.org/admin.html'i aç ve giriş ekranındaki "Bu cihazı istatistiğe sayma" düğmesine bas.</p>` : `<div class="row"><span>${off ? "✅ Bu cihaz istatistiklere <b>sayılmıyor</b>." : "Bu cihaz şu an istatistiklere sayılıyor."}</span>
+    <div class="card">${STANDALONE ? `<p class="note" style="margin:0">Bu ayar tarayıcıya kaydedilir. Ana ekran uygulamasının hafızası tarayıcıdan ayrı olduğu için burada işe yaramaz. Haritayı hangi tarayıcıda açıyorsan (Safari, Chrome) orada laloo.org/admin.html'i aç ve giriş ekranındaki "Bu cihazı istatistiğe sayma" düğmesine bas.</p>` : `<div class="row"><span>${off ? "Bu cihaz istatistiklere <b>sayılmıyor</b>." : "Bu cihaz şu an istatistiklere sayılıyor."}</span>
       <button class="b ${off ? "" : "p"}" id="nt">${off ? "Tekrar say" : "Bu cihazı sayma"}</button></div>
       <p class="hint">Senin ve çalışanların telefonlarında laloo.org/admin.html'i bir kez açıp bu düğmeye basın. Giriş yapmaya gerek yok, düğme giriş ekranının altında da var.</p>`}</div>
     <h2>Ekip (sadece görüntüleme)</h2>
@@ -808,7 +992,7 @@ async function cityQr(){
   if (STANDALONE){ $("#a2hs").textContent = "Uygulama modundasın. \"Bu cihazı sayma\" ayarı tarayıcıda (Safari/Chrome) laloo.org/admin.html açılarak yapılır."; return; }
   const btn = document.createElement("button");
   btn.className = "b"; btn.type = "button";
-  const lbl = () => { let off = false; try{ off = !!localStorage.getItem("laloo_notrack"); }catch(e){} btn.textContent = off ? "✅ Bu cihaz sayılmıyor" : "Bu cihazı istatistiğe sayma"; return off; };
+  const lbl = () => { let off = false; try{ off = !!localStorage.getItem("laloo_notrack"); }catch(e){} btn.textContent = off ? "Bu cihaz sayılmıyor" : "Bu cihazı istatistiğe sayma"; return off; };
   lbl();
   btn.onclick = () => { const off = lbl(); try{ off ? localStorage.removeItem("laloo_notrack") : localStorage.setItem("laloo_notrack", "1"); }catch(e){} lbl(); };
   $("#login").appendChild(btn);

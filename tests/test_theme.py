@@ -1,0 +1,33 @@
+"""Run: python3 -m unittest discover -s tests -p test_theme.py -v"""
+import importlib.util
+import tempfile
+import unittest
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location("theme", Path(__file__).resolve().parents[1] / "tools" / "theme.py")
+T = importlib.util.module_from_spec(spec); spec.loader.exec_module(T)
+OLD = "<html><head><style>:root{--blue:#1c4fa0}@media (prefers-color-scheme:dark){:root{--blue:#8fb4ff}header img{background:#fefef8}}a{color:RGBA(28, 79,160,.5)}</style></head><body>x</body></html>"
+
+
+class Theme(unittest.TestCase):
+    def test_old_look_becomes_new_look(self):
+        new = T.page(OLD)
+        self.assertIn("--blue:#7a1257", new); self.assertIn("122,18,87,.5)", new); self.assertIn(T.LINK, new)
+        self.assertNotIn("prefers-color-scheme", new); self.assertNotIn("8fb4ff", new)
+        self.assertEqual(new.count("{"), new.count("}"))
+
+    def test_twice_is_the_same_as_once(self):
+        self.assertEqual(T.page(T.page(OLD)), T.page(OLD))
+        self.assertEqual(T.recolor(T.recolor(OLD)), T.recolor(OLD))
+
+    def test_home_and_panel_are_left_alone(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d); (root / "assets" / "sponsor").mkdir(parents=True); (root / "rome").mkdir()
+            for f in ("index.html", "admin.html", "rome/index.html", "assets/sponsor/a.css"): (root / f).write_text(OLD, encoding="utf-8")
+            self.assertEqual(T.apply(root), 1)
+            self.assertEqual((root / "index.html").read_text(encoding="utf-8"), OLD)
+            self.assertEqual(T.apply(root), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

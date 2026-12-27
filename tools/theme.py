@@ -28,7 +28,7 @@ COLORS = {
 }
 RGB = {"28,79,160": "122,18,87", "16,34,61": "43,21,32", "242,165,22": "240,122,18", "127,215,154": "240,122,18", "27,122,58": "168,72,0"}
 HEX = re.compile("|".join(COLORS), re.I)
-RGBA = re.compile(r"(rgba?\(\s*)(\d+)\s*,\s*(\d+)\s*,\s*(\d+)")
+RGBA = re.compile(r"(rgba?\(\s*)(\d+)\s*,\s*(\d+)\s*,\s*(\d+)", re.I)
 DARK = re.compile(r"@media\s*\(\s*prefers-color-scheme\s*:\s*dark\s*\)\s*\{", re.I)
 
 

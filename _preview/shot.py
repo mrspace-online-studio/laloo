@@ -5,7 +5,7 @@ log=open("_preview/log.txt","w")
 def say(*a): print(*a); print(*a,file=log,flush=True)
 for f in glob.glob("_preview/*.jpg"): os.remove(f)
 subprocess.run("rm -rf /tmp/_site; mkdir /tmp/_site; rsync -a --exclude='.git*' --exclude=tools --exclude=tests --exclude=_notes --exclude=_preview ./ /tmp/_site/; python tools/theme.py /tmp/_site",shell=True,check=True)
-ONLY=os.environ.get("ONLY","home,pages").split(",")
+ONLY=os.environ.get("ONLY",open("_preview/only.txt").read().strip()).split(",")
 srv=subprocess.Popen([sys.executable,"-m","http.server","8123","-d","/tmp/_site"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); time.sleep(1)
 DAM={"latitude":52.3731,"longitude":4.8926}
 async def ctx(b,w,h,loc=None,lang="en-US",tz="Europe/Amsterdam",mobile=True):
@@ -59,6 +59,37 @@ async def home(pw):
     c,p=await ctx(ch,1440,900,DAM,mobile=False); await opened(p); await p.wait_for_timeout(8000); say("desk",await state(p)); await shot(p,"d1-masa"); await c.close()
     c,p=await ctx(ch,394,846,None); await opened(p,"/?embed=1&at=41.0086,28.9760,15"); await p.wait_for_timeout(6000); say("embed",await state(p)); await shot(p,"e1-embed"); await c.close()
     return wk,ch
+FAKE={
+ "cities":[{"id":i,"name":n,"country":c,"active":True} for i,n,c in [("amsterdam","Amsterdam","NL"),("istanbul","Istanbul","TR"),("tokyo","Tokyo","JP"),("nyc","New York","US"),("paris","Paris","FR"),("rome","Rome","IT")]],
+ "suggestions":[{"id":1,"name":"Vondelpark, güney girişi","city":"amsterdam","address":"Vondelpark","note":"Clean, free","created_at":"2026-12-18T10:00:00","photos":[],"lat":52.35,"lng":4.86},{"id":2,"name":"Ueno Park, müze yanı","city":"tokyo","address":"Ueno","note":"","created_at":"2026-12-22T10:00:00","photos":[]}],
+ "business_signups":[{"id":5,"business_name":"Örnek Kafe","category":"cafe","city":"paris","address":"Rue Örnek 1","blurb":"Coffee","contact_name":"Örnek","email":"ornek@example.com","created_at":"2026-12-20T10:00:00"}],
+ "stories":[{"id":"a1","title":"A quiet morning by the canal","nickname":"traveler","cities":[],"body":"x y z","created_at":"2026-12-21T10:00:00","status":"pending","photos":[],"places":[]}],
+ "reviews":[{"id":9,"place_name":"Gülhane Parkı","stars":4,"comment":None,"city":"istanbul","created_at":"2026-12-24T10:00:00","status":"pending","tags":["clean"]}],
+ "muni_profiles":[{"id":1,"city":"amsterdam","name":"City of Amsterdam","email_domain":"amsterdam.nl","status":"claimed","claimed_at":"2026-12-01"},{"id":2,"city":"rome","name":"Comune di Roma","email_domain":"comune.roma.it","status":"open"}],
+ "stats_returning":[{"devices":1240,"returning_pct":21}],"stats_business":[{"name":"Örnek Kafe","city":"paris","views":320,"clicks":24,"click_pct":7.5,"routes":9,"codes":3}],"stats_daily":[{"day":"2026-12-26","visitors":80,"visits":101,"business_clicks":3}],"stats_ref":[{"ref":"direct","visitors":600,"visits":800}],"stats_city":[{"city":"paris","visitors":200,"business_clicks":9}],
+ "businesses":[{"id":"b1","name":"Örnek Kafe","category":"cafe","city":"paris","address":"Rue Örnek 1","plan":"free","plan_price_usd":0,"active":True,"created_at":"2026-12-01T00:00:00","last_verified":"2026-12-10"}],
+ "places":[{"id":1,"name":"Amstelpark","area":"Zuid","fee":"Free","hours":"24/7","city":"amsterdam","active":True,"lat":52.3,"lng":4.9}],
+ "admins":[{"email":"panel"}],"rpc/admin_members":[{"id":3,"nickname":"aday-1","email":"aday@example.com","status":"pending","created_at":"2026-12-23T10:00:00","seq":None,"invite_code":"abc123","invited":0,"stories":0,"reviews":1}]+[{"id":100+i,"nickname":f"üye-{i}","email":"uye@example.com","status":"approved","created_at":"2026-12-01T10:00:00","seq":i,"tier":100,"invite_code":"abc123","invited":0,"stories":0,"reviews":1} for i in range(1,38)],"rpc/laloo_viewer_list":[]}
+import json
+async def panel(pw):
+    ch=await pw.chromium.launch()
+    async def sb(r):
+        path=r.request.url.split("/rest/v1/")[-1].split("?")[0]
+        await r.fulfill(status=200,content_type="application/json",headers={"access-control-allow-origin":"*","access-control-allow-headers":"*"},body=json.dumps(FAKE.get(path,[])))
+    for tag,w,h in (("m",390,844),("d",1280,860)):
+        c,p=await ctx(ch,w,h,None,"tr-TR",mobile=tag=="m")
+        await c.route("**/tizfdnsjhhepxnqqrzuk.supabase.co/**",sb)
+        await p.goto(B+"/admin.html"); await p.wait_for_timeout(700); await shot(p,f"a-{tag}-giris")
+        await p.evaluate("localStorage.setItem('laloo_admin',JSON.stringify({access_token:'x',refresh_token:'y',expires_at:9999999999,email:'panel@example.com'}))")
+        await p.reload(); await p.wait_for_timeout(1200); await shot(p,f"a-{tag}-kutu")
+        say("panel",tag,await p.evaluate("document.documentElement.scrollWidth-innerWidth"))
+        for t in ("stats","tips","biz","muni","sugg","reddit","stories","revs","mem","set"):
+            if tag=="m": await p.locator("#openMenu").click(); await p.wait_for_timeout(300)
+            if tag=="m" and t=="stats": await shot(p,"a-m-menu")
+            await p.locator(f"nav button[data-t={t}]").click(); await p.wait_for_timeout(500)
+            say("tab",tag,t,(await p.locator("#main h2").first.text_content())[:40],await p.evaluate("document.documentElement.scrollWidth-innerWidth"))
+            if t in ("stats","tips","biz","muni","sugg","mem","set"): await shot(p,f"a-{tag}-{t}")
+        await c.close()
 PAGES=[l.split() for l in open("_preview/pages.txt") if l.strip()]
 async def pages(pw):
     ch=await pw.chromium.launch(args=["--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"])
@@ -74,6 +105,7 @@ async def main():
     async with async_playwright() as pw:
         if "home" in ONLY: await home(pw)
         if "pages" in ONLY: await pages(pw)
+        if "panel" in ONLY: await panel(pw)
 try: asyncio.run(main())
 except Exception as e: say("FAIL",repr(e)[:800])
 srv.terminate()
