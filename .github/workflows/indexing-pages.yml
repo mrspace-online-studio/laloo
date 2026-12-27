@@ -26,6 +26,8 @@ jobs:
           python-version: '3.12'
       - name: Test indexing logic
         run: python3 -m unittest discover -s tests -p test_indexing.py -v
+      - name: Test the site look
+        run: python3 -m unittest discover -s tests -p test_theme.py -v
       - name: Test growth worker
         if: github.event_name == 'pull_request'
         run: python3 -m unittest discover -s tests -p test_grow.py -v
@@ -35,6 +37,8 @@ jobs:
         run: |
           mkdir -p _site
           rsync -a --exclude='.git*' --exclude='_site' --exclude='_indexnow-changes.json' --exclude='tools' --exclude='tests' --exclude='__pycache__' --exclude='_notes' ./ _site/
+      - name: Give every page the site look
+        run: python3 tools/theme.py _site
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request'
         with:
