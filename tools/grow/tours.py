@@ -206,13 +206,14 @@ def split_days(ps, days=3):
 
 
 def walk(stops):
-    """Yaya yolu: çizgi ve ara mesafeler."""
+    """Yaya yolu: çizgi ve ara mesafeler. Yol vapura biniyorsa o ayağın sırası (int), yol yoksa None."""
     co = ";".join(f"{p['lng']:.6f},{p['lat']:.6f}" for p in stops)
     d = http(FOOT + co + "?overview=full&geometries=geojson&steps=true")
     time.sleep(1.2)                                                       # sunucu kuralı: saniyede en çok 1 istek
     if d.get("code") != "Ok": return None
     r = d["routes"][0]
-    if any(s.get("mode") != "walking" for l in r["legs"] for s in l["steps"]): return None      # vapur ya da feribot yürüyüş değildir
+    for i, l in enumerate(r["legs"]):
+        if any(s.get("mode") != "walking" for s in l["steps"]): return i
     line = [[round(y, 5), round(x, 5)] for x, y in r["geometry"]["coordinates"]]
     slim = [line[0]]
     for p in line[1:]:
@@ -272,7 +273,10 @@ def build(city, theme, all_places, helpers, sponsors, used):
     for stops in split_days(ps, 7):                       # yedi aday günden kontrolü geçen ilk üçü
         if len(days) == 3: break
         w = walk(stops)
-        if not w: drop.append("no path on foot"); continue
+        if isinstance(w, int):                            # vapurla geçilen yerde günü böl, durağı çok olan yakada kal
+            stops = max(stops[:w + 1], stops[w + 1:], key=len)
+            w = walk(stops) if len(stops) >= MIN_DAY else None
+        if not isinstance(w, dict): drop.append("no path on foot"); continue
         m = sum(l["m"] for l in w["legs"])
         if m > MAX_DAY or max(l["m"] for l in w["legs"]) > MAX_LEG: drop.append(f"{m / 1000:.1f} km"); continue
         wc, n_wc, gap = breaks(w["pts"], helpers)
@@ -301,7 +305,7 @@ def build(city, theme, all_places, helpers, sponsors, used):
         h1 = "{c}'s " + what + " in {n} days"
     name = city["name"]
     return {"slug": f"{slug}-in-{n}-days", "city": city["id"], "cityName": name, "citySlug": city["slug"], "theme": theme, "what": what, "h1": h1.format(c=name, n=n),
-            "date": date.today().isoformat(), "gate": {"date": date.today().isoformat(), "stops": sum(len(d["stops"]) for d in days), "left_out": len(gone)}, "days": days, "sources": sorted({s["src"] for d in days for s in d["stops"] + d["cafes"]})}, ""
+            "date": date.today().isoformat(), "gate": {"date": date.today().isoformat(), "foot": True, "stops": sum(len(d["stops"]) for d in days), "left_out": len(gone)}, "days": days, "sources": sorted({s["src"] for d in days for s in d["stops"] + d["cafes"]})}, ""
 
 
 def city_titles(state, cities):
@@ -326,6 +330,13 @@ def grow(state, cities, slug_of, n):
     done = state.setdefault("tours", {})            # "şehir/tema": "tarih" ya da "tarih sebep"; olmayan 120 gün sonra yeniden denenir
     old = (date.today() - timedelta(days=120)).isoformat()
     for k in [k for k, v in done.items() if " " in v and v[:10] < old]: del done[k]
+    home = {c["id"]: c for c in cities}
+    for f in sorted((DATA / "tours").glob("*.json")):          # kapı sıkılaşınca eski tur da yeniden ölçülür; geçmeyen silinir ve baştan kurulur
+        t = json.loads(f.read_text(encoding="utf-8"))
+        bad = gate.tour(t, home[t["city"]]) if t["city"] in home else []
+        if bad:
+            print(f"  x {t['h1']} taken down, to be rebuilt: {'; '.join(bad[:3])}")
+            f.unlink(); done.pop(f"{t['city']}/{t['theme']}", None)
     made, tries = [], 0
     def turns(cid): return sum(1 for k in done if k.startswith(cid + "/"))
     order = sorted((c for c in cities if titles.get(c["id"], ["", 0])[0]), key=lambda c: (turns(c["id"]), -titles[c["id"]][1]))

@@ -10,7 +10,7 @@ from .common import VOY, claim_ids, chunks, dist, entities, overpass, slugify, w
 DAY_KM = 9            # bir günde en çok yürüyüş
 LEG_KM = 3            # iki durak arası en çok
 SPREAD = 5000         # aynı günün en uzak iki durağı (kuş uçuşu, metre)
-MAX_STRAIGHT = 450    # çizgide tek düz parça (Galata Köprüsü 400 m); uzunu vapur hattıdır
+MAX_STRAIGHT = 300    # çizgide tek düz parça; uzunu vapur hattıdır (Eminönü-Karaköy 397 m, Hong Kong 506 m)
 OFF_STOP = 300        # durak çizilen yoldan en çok bu kadar uzak
 OFF_WC = 320          # tuvalet/su yoldan en çok bu kadar uzak
 SAME_SPOT = 400       # rehberdeki nokta ile haritadaki yer arası en çok
@@ -116,6 +116,7 @@ def tour(t, city):
     if not 2 <= len(days) <= 3: bad.append(f"{len(days)} days")
     if t.get("city") != city["id"]: bad.append("belongs to another city")
     if not (t.get("gate") or {}).get("stops"): bad.append("stops were never checked on the map")
+    if not (t.get("gate") or {}).get("foot"): bad.append("never checked for ferries")
     seen = []
     for i, d in enumerate(days, 1):
         say = lambda w: bad.append(f"day {i}: {w}")

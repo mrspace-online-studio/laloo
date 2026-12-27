@@ -107,7 +107,7 @@ def sound_tour():
         days.append({"km": 3.0, "min": 39, "pts": pts, "legs": [{"m": 995, "min": 13}] * 3, "wc_total": 1, "gap": 2000, "cafes": [], "ads": [], "stops": ss,
                      "breaks": [{"kind": "public", "name": "Public restroom", "info": "Free", "lat": lat + 0.001, "lng": 12.465, "off": 110, "at": 1200}]})
     return {"slug": "museums-in-2-days", "city": "rome", "cityName": "Rome", "citySlug": "rome", "theme": "museums", "what": "museums", "h1": "Rome's museums in 2 days", "date": "2026-12-27",
-            "gate": {"stops": 8}, "days": days, "sources": ["Rome"]}
+            "gate": {"stops": 8, "foot": True}, "days": days, "sources": ["Rome"]}
 
 
 ROME = {"id": "rome", "name": "Rome", "country": "IT", "active": True, "min_lat": 41.79, "max_lat": 42.01, "min_lng": 12.34, "max_lng": 12.64}
@@ -140,6 +140,23 @@ class Gate(unittest.TestCase):
             d = t["days"][0]; d["legs"] = d["legs"][:2] + [{"m": 2529, "min": 22}]
         self.assertIn("not at walking pace", self.broken(ferry))
         self.assertIn("crosses water", self.broken(lambda t: t["days"][0]["pts"].__delitem__(slice(12, 17))))
+
+    def test_tour_from_before_the_ferry_check(self):
+        self.assertIn("never checked for ferries", self.broken(lambda t: t["gate"].pop("foot")))
+        self.assertIn("crosses water", self.broken(lambda t: t["days"][0]["pts"].__delitem__(slice(12, 15))))      # 397 m: Haliç vapuru
+
+    def test_day_is_cut_at_the_ferry(self):
+        mk = lambda i: {"name": f"P{i}", "q": f"Q{i}", "lat": 41.0 + i * 0.003, "lng": 28.97, "text": "A palace with four courts and a long history behind its walls.", "kinds": ["palace"], "fame": 60 - i,
+                        "address": "", "hours": "", "price": "", "edit": "", "src": "X"}
+        legs = lambda ps: {"pts": [[p["lat"], p["lng"]] for p in ps], "legs": [{"m": 334, "min": 4}] * (len(ps) - 1)}
+        days = [[mk(i) for i in range(6)], [mk(i) for i in range(10, 16)]]
+        real = T.gate.places, T.split_days, T.walk
+        T.gate.places, T.split_days = (lambda ps, theme: (ps, [])), (lambda ps, n: days)
+        T.walk = lambda ps: 4 if len(ps) == 6 and ps[0]["name"] == "P0" else legs(ps)
+        wc = [{"kind": "public", "name": "Public restroom", "info": "Free", "lat": 41.0 + k * 0.003, "lng": 28.9701} for k in range(20)]
+        try: tour, why = T.build({"id": "x", "name": "X", "slug": "x"}, "landmarks", days[0] + days[1], wc, [], {"cafes": [], "names": set()})
+        finally: T.gate.places, T.split_days, T.walk = real
+        self.assertEqual([len(d["stops"]) for d in tour["days"]], [5, 6], why)
 
     def test_stop_in_another_place(self):
         self.assertIn("outside the city", self.broken(lambda t: t["days"][0]["stops"][2].update(lat=48.858, lng=2.294)))
