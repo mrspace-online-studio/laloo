@@ -1,36 +1,6 @@
 {
  "queue": [
   {
-   "id": "nara",
-   "t": "Nara",
-   "name": "Nara",
-   "country": "JP",
-   "min_lat": 34.573,
-   "min_lng": 135.666,
-   "max_lat": 34.793,
-   "max_lng": 135.934,
-   "toilets": 207,
-   "center": 19,
-   "asked": 0,
-   "views": 351,
-   "checked": "2026-12-27"
-  },
-  {
-   "id": "nicosia",
-   "t": "Nicosia",
-   "name": "Nicosia",
-   "country": "CY",
-   "min_lat": 35.057,
-   "min_lng": 33.232,
-   "max_lat": 35.277,
-   "max_lng": 33.501,
-   "toilets": 61,
-   "center": 31,
-   "asked": 0,
-   "views": 277,
-   "checked": "2026-12-27"
-  },
-  {
    "id": "glasgow",
    "t": "Glasgow",
    "name": "Glasgow",
@@ -178,6 +148,36 @@
    "center": 81,
    "asked": 0,
    "views": 399,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "kaliningrad",
+   "t": "Kaliningrad",
+   "name": "Kaliningrad",
+   "country": "RU",
+   "min_lat": 54.607,
+   "min_lng": 20.326,
+   "max_lat": 54.827,
+   "max_lng": 20.707,
+   "toilets": 131,
+   "center": 46,
+   "asked": 0,
+   "views": 410,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "gibraltar",
+   "t": "Gibraltar",
+   "name": "Gibraltar",
+   "country": "GB",
+   "min_lat": 36.029,
+   "min_lng": -5.484,
+   "max_lat": 36.249,
+   "max_lng": -5.211,
+   "toilets": 40,
+   "center": 17,
+   "asked": 0,
+   "views": 602,
    "checked": "2026-12-27"
   }
  ],
@@ -1010,7 +1010,10 @@
   "rome/landmarks": "2026-12-27",
   "paris/museums": "2026-12-27",
   "kyoto/sacred": "2026-12-27",
-  "tokyo/landmarks": "2026-12-27"
+  "tokyo/landmarks": "2026-12-27",
+  "sydney/landmarks": "2026-12-27",
+  "singapore/landmarks": "2026-12-27 gate: day 3: City Hall comes twice",
+  "macau/landmarks": "2026-12-27"
  },
  "opened": [
   {
@@ -1095,6 +1098,18 @@
    "id": "kaunas",
    "name": "Kaunas",
    "country": "LT",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "nara",
+   "name": "Nara",
+   "country": "JP",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "nicosia",
+   "name": "Nicosia",
+   "country": "CY",
    "date": "2026-12-27"
   }
  ]
