@@ -6,11 +6,13 @@ get it, today and later. The page templates themselves stay untouched.
 
     python3 tools/theme.py _site
 """
+import json
 import re
 import sys
 from pathlib import Path
 
-LINK = '<link rel="stylesheet" href="/assets/laloo-theme.css?v=1">'
+LINK = '<link rel="stylesheet" href="/assets/laloo-theme.css?v=2">'
+MAPS = '<script src="/assets/laloo-maps.js?v=1" defer></script>'      # folds the map credits on phones
 SKIP = {"index.html", "admin.html", "explore.css"}            # already drawn in the new look
 SKIP_DIRS = ("no-scrape/", "assets/sponsor/", "assets/fonts/")
 
@@ -56,7 +58,16 @@ VIEWPORT = '<meta name="viewport" content="width=device-width,initial-scale=1">'
 def page(text):
     if LINK in text or "</head>" not in text: return text
     extra = LINK if 'name="viewport"' in text else VIEWPORT + "\n" + LINK
+    if "maplibregl.Map(" in text: extra += "\n" + MAPS
     return recolor(text).replace("</head>", extra + "\n</head>", 1)
+
+
+def count_cities(root):
+    """The home page says how many cities there are: 202 becomes 200+, 214 becomes 210+."""
+    n = len(json.loads((root / "cities.json").read_text(encoding="utf-8"))) // 10 * 10
+    home = root / "index.html"
+    home.write_text(re.sub(r"(<b data-cities>)[^<]*", rf"\g<1>{n}+", home.read_text(encoding="utf-8")), encoding="utf-8")
+    return n
 
 
 def apply(root):
@@ -73,4 +84,4 @@ def apply(root):
 if __name__ == "__main__":
     root = Path(sys.argv[1] if len(sys.argv) > 1 else "_site")
     if not (root / "index.html").exists(): sys.exit(f"{root} is not a staged site")
-    print(f"site look: {apply(root)} files")
+    print(f"site look: {apply(root)} files, {count_cities(root)}+ cities")

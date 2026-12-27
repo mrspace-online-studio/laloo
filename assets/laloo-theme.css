@@ -48,3 +48,6 @@ ul.cl li{break-inside:avoid}ul.cl a{display:block;padding:9px 0;font-weight:600;
 .pin{animation:none;box-shadow:0 1px 3px #2b152059}
 .rv{opacity:1;transform:none;transition:none}
 #hud{background:#2b1520e6;backdrop-filter:none}#hud .bar i{background:#f07a12}
+/* Harita kaynakları küçük yazıyla */
+.maplibregl-ctrl-attrib,.leaflet-container .leaflet-control-attribution{font:500 10px/1.4 var(--font);color:#4d3b45}
+.maplibregl-ctrl-attrib a,.leaflet-container .leaflet-control-attribution a{color:inherit}

@@ -13,7 +13,7 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
 body{height:100vh;height:100dvh;display:flex;flex-direction:column;background:#fff;color:var(--ink);
   font:500 16px/1.3 var(--font);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;touch-action:manipulation}
 button,input,textarea{font:inherit;color:inherit}
-.app-header button,.tools button,.explorer button,.city-line,.list-button,dialog button{border:0;background:transparent;padding:0;min-width:44px;min-height:44px;cursor:pointer}
+.app-header button,.tools button,.explorer button,.city-line,.list-button,.map-stage>button,.loc-wait button,.loc-bar button,dialog button{border:0;background:transparent;padding:0;min-width:44px;min-height:44px;cursor:pointer}
 .app-header button,.lead-bar button,.list-button,.map-button,.city-line,.lead-go>*{display:flex;gap:7px;align-items:center;justify-content:center;font-weight:650;text-decoration:none}
 button:active,a:active{opacity:.72}
 :focus-visible{outline:3px solid var(--main);outline-offset:-3px}
@@ -27,7 +27,6 @@ button:active,a:active{opacity:.72}
 .app-header{flex:none;display:flex;align-items:center;height:calc(62px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 9px 0 var(--pad);background:#fff}
 .app-header h1{margin:0 auto 0 0;line-height:0}
 .app-header h1 img{display:block;width:112px;height:auto}
-#locate{padding:0 9px;color:var(--main);white-space:nowrap}
 #saved-button[aria-pressed=true]{color:var(--main)}
 #saved-button[aria-pressed=true] .ic{fill:var(--main)}
 .tools{flex:none;position:relative;z-index:1200;background:#fff}
@@ -57,11 +56,14 @@ button:active,a:active{opacity:.72}
 .map-stage{position:absolute;inset:0 0 auto;height:55%;overflow:hidden;background:#f0eeee;isolation:isolate}
 #map{position:absolute;inset:0;background:#f0eeee;font:500 14px/1.35 var(--font)}
 #map .leaflet-tile-pane{opacity:.8;filter:saturate(.35)}
-#map .leaflet-control-attribution{padding:2px 6px;background:#fffffff2;color:#4d3b45;font-size:11px;line-height:1.3}
+#map .leaflet-control-attribution{margin:0 0 0 27px;padding:2px 5px 3px;background:#ffffffd9;color:#4d3b45;font-size:10px;line-height:13px;white-space:nowrap}
+.map-stage:not(.credits-open) .leaflet-control-attribution{display:none}
+.credits{position:absolute;z-index:1000;left:0;bottom:0;display:grid;place-items:end start;padding:0 0 3px 6px!important}
+.credits span{display:grid;place-items:center;width:17px;height:17px;border:1.5px solid #6a5560;border-radius:50%;background:#ffffffe6;color:#6a5560;font:700 11px/1 var(--font)}
 #map .leaflet-control-attribution a{color:inherit}
 #map .leaflet-control-zoom{display:none}
 #msg{position:absolute;z-index:1000;left:50%;top:10px;transform:translateX(-50%);max-width:calc(100% - 24px);display:none;padding:9px 14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-weight:600;font-size:15px;cursor:pointer;box-shadow:0 1px 4px #2b15202e}
-.list-button{position:absolute;z-index:1000;right:15px;bottom:29px;padding:0 15px!important;border:1px solid var(--line)!important;border-radius:12px;background:#fff!important;color:var(--main);box-shadow:0 1px 4px #2b15202e}
+.list-button{position:absolute;z-index:1000;right:67px;bottom:24px;padding:0 15px!important;border:1px solid var(--line)!important;border-radius:12px;background:#fff!important;color:var(--main);box-shadow:0 1px 4px #2b15202e}
 .laloo-pin{position:absolute;display:grid;place-items:center;color:#6f6169;filter:drop-shadow(0 1px 1px #2b15203b);cursor:pointer;outline:none}
 .laloo-pin.business{color:#b3261e}
 .laloo-pin.selected{color:var(--main)}
@@ -82,7 +84,25 @@ button:active,a:active{opacity:.72}
 .leaflet-popup-content{margin:6px 40px 6px 14px;font:500 15px/1.35 var(--font)}
 .leaflet-container a.leaflet-popup-close-button{width:36px;height:36px;color:var(--muted);font:600 20px/36px var(--font)}
 .choosing .list-button{display:none}
-.list-button.left{right:auto;left:15px}
+.list-button.left{right:auto;left:33px}
+.here-button{position:absolute;z-index:1000;right:15px;bottom:24px;display:grid;place-items:center;width:44px;border:1px solid var(--line)!important;border-radius:12px;background:#fff!important;color:var(--ink);box-shadow:0 1px 4px #2b15202e}
+.here-button[aria-pressed=true]{color:var(--main)}
+.here-button[aria-pressed=true] circle{fill:currentColor}
+.here-button.off{color:#9c8d95}
+.here-button.busy circle{fill:currentColor;animation:here 1.2s ease-in-out infinite alternate}
+@keyframes here{from{opacity:.15}}
+/* Açılışta konum beklenirken haritanın yerinde durur */
+.loc-wait{position:absolute;inset:0;z-index:1100;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#f7f3f5;color:var(--muted);font-weight:600}
+.arriving .loc-wait{display:flex}
+.loc-wait p{margin:0;padding:0 20px;text-align:center}
+.loc-wait i{width:18px;height:18px;border:3px solid #fff;border-radius:50%;background:var(--main);box-shadow:0 0 0 9px #7a125726;animation:wait 1.3s ease-in-out infinite alternate}
+.loc-wait button{color:var(--main);font-weight:650;padding:0 14px}
+@keyframes wait{from{box-shadow:0 0 0 3px #7a125726}}
+.loc-bar{position:absolute;z-index:1001;left:50%;top:10px;transform:translateX(-50%);display:flex;align-items:center;max-width:calc(100% - 24px);border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 1px 4px #2b15202e}
+.loc-bar #loc-on{display:flex;align-items:center;gap:7px;padding:0 15px;color:var(--main);font-weight:650;white-space:nowrap}
+.loc-bar p{width:max-content;max-width:330px;margin:0;padding:9px 0 9px 14px;font-size:14px;line-height:1.3}
+.loc-bar #loc-close{flex:none;display:grid;place-items:center;color:var(--muted)}
+.map-stage:has(.loc-bar:not([hidden])) #msg{top:64px}
 .pin-group-list button{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer}
 .pin-group-list button:last-child{border-bottom:0}
 .pin-group-list strong{display:block;font-weight:650}
@@ -164,6 +184,7 @@ button:active,a:active{opacity:.72}
 .dd-strip-track{display:flex;width:max-content;height:100%;align-items:center;animation:dd-marquee 40s linear infinite;will-change:transform}
 .dd-strip:hover .dd-strip-track,.dd-strip:focus-visible .dd-strip-track{animation-play-state:paused}
 .dd-strip-set{display:flex;flex:none;align-items:center;gap:22px;padding-right:22px;white-space:nowrap}
+.dd-strip-set b{font-weight:inherit}
 .dd-strip-set i{width:1px;height:22px;background:#ffffff4d}
 .dd-strip-dd{display:block;width:58px;height:auto;margin:0 -8px}
 .dd-strip:focus-visible{outline:3px solid #fff;outline-offset:-5px}
@@ -226,8 +247,6 @@ dialog::backdrop{background:#2b152044}
   :root{--pad:12px}
   .app-header{padding-right:3px}
   .app-header h1 img{width:90px}
-  #locate{padding:0 5px}
-  #locate span{max-width:104px;overflow:hidden;text-overflow:ellipsis}
   .bar{padding:0 7px}
   .lead-bar{margin-right:-5px}
   .lead-top h2,#distance{font-size:22px}
@@ -255,9 +274,10 @@ dialog::backdrop{background:#2b152044}
   .lead-go{height:44px}
   .dd-strip{height:44px}
   .dd-strip-dd{width:46px}
-  .list-button{bottom:22px}
+  .list-button,.here-button{bottom:22px}
 }
-.embed .dd-strip,.embed .city-line{display:none}
+.embed .dd-strip,.embed .city-line,.embed .here-button{display:none}
+.embed .list-button{right:15px}
 @media(min-width:900px){
   body{--column:412px;width:var(--column);border-right:1px solid var(--line)}
   .workspace{position:static}
@@ -266,7 +286,9 @@ dialog::backdrop{background:#2b152044}
   #map .leaflet-control-zoom a{width:44px;height:44px;color:var(--main);font:500 22px/44px var(--font)}
   .explorer{position:relative;height:100%;transform:none!important;box-shadow:none}
   #scroller{overflow-y:auto}
-  #handle::before,#handle::after,.map-button,.list-button{display:none}
+  #handle::before,#handle::after,.map-button,.list-button,.credits{display:none}
+  .map-stage .leaflet-control-attribution{display:block!important;margin-left:0!important}
+  .here-button{right:10px;bottom:112px}
   #handle{cursor:default}
   dialog{margin:auto;border-radius:16px}
   .sheet{align-items:center}
@@ -275,5 +297,5 @@ dialog::backdrop{background:#2b152044}
 }
 @media(prefers-reduced-motion:reduce){
   :root{--slide:0s}
-  .dd-strip-track{animation:none}
+  .dd-strip-track,.loc-wait i,.here-button.busy circle{animation:none}
 }

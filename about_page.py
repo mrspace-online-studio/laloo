@@ -309,7 +309,7 @@ def build(listed, routes, n_pages, names, city_url, now, site, lang="en", month=
  <div class="wrap">
   <h2>{_("Try it now. Then put your city on it.")}</h2>
   <div class="grid4">
-   <div class="feat"><h3>{_("Travelers")}</h3><p>{_("Open laloo.org and tap “Near me”.")}</p><p><a href="/?ref=about">{_("Open the map")} →</a></p></div>
+   <div class="feat"><h3>{_("Travelers")}</h3><p>{_("Open laloo.org and allow location.")}</p><p><a href="/?ref=about">{_("Open the map")} →</a></p></div>
    <div class="feat"><h3>{_("Businesses")}</h3><p>{_("Free listing in minutes.")}</p><p><a href="/business.html">laloo.org/business.html →</a></p></div>
    <div class="feat"><h3>{_("Hosts and hostels")}</h3><p>{_("A free printable QR card for your guests.")}</p><p><a href="/hosts/">laloo.org/hosts →</a></p></div>
    <div class="feat"><h3>{_("Press, cities, investors")}</h3><p>{_("We'd love to talk.")}</p><p><a href="mailto:hello@laloo.org">hello@laloo.org</a> · Instagram <a href="https://instagram.com/loo.la.loo" rel="noopener">@loo.la.loo</a></p></div>

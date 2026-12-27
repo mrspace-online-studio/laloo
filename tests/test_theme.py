@@ -1,5 +1,6 @@
 """Run: python3 -m unittest discover -s tests -p test_theme.py -v"""
 import importlib.util
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -27,6 +28,18 @@ class Theme(unittest.TestCase):
             self.assertEqual(T.apply(root), 1)
             self.assertEqual((root / "index.html").read_text(encoding="utf-8"), OLD)
             self.assertEqual(T.apply(root), 0)
+
+    def test_city_count_follows_the_list(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "cities.json").write_text(json.dumps([{"id": i} for i in range(214)]), encoding="utf-8")
+            (root / "index.html").write_text("IN <b data-cities>200+</b> CITIES <b>5</b> <b data-cities>1+</b>", encoding="utf-8")
+            self.assertEqual(T.count_cities(root), 210)
+            self.assertEqual((root / "index.html").read_text(encoding="utf-8"), "IN <b data-cities>210+</b> CITIES <b>5</b> <b data-cities>210+</b>")
+
+    def test_only_map_pages_get_the_credit_fold(self):
+        self.assertNotIn(T.MAPS, T.page(OLD))
+        self.assertEqual(T.page(OLD.replace("x</body>", "<script>new maplibregl.Map({})</script></body>")).count(T.MAPS), 1)
 
 
 if __name__ == "__main__":
