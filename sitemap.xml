@@ -559,7 +559,13 @@
     <loc>https://www.laloo.org/de/geneva/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/de/glasgow/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/de/gold-coast/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/de/gothenburg/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/de/granada/</loc>
@@ -1210,7 +1216,13 @@
     <loc>https://www.laloo.org/es/geneva/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/es/glasgow/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/es/gold-coast/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/es/gothenburg/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/es/granada/</loc>
@@ -1840,7 +1852,13 @@
     <loc>https://www.laloo.org/fr/geneva/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/fr/glasgow/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/fr/gold-coast/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/fr/gothenburg/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/fr/granada/</loc>
@@ -2296,7 +2314,13 @@
     <loc>https://www.laloo.org/geneva/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/glasgow/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/gold-coast/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/gothenburg/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/granada/</loc>
@@ -2599,6 +2623,9 @@
     <loc>https://www.laloo.org/routes/amsterdam/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/routes/amsterdam/landmarks-in-3-days/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/routes/amsterdam/rota-1/</loc>
   </url>
   <url>
@@ -2620,12 +2647,6 @@
     <loc>https://www.laloo.org/routes/barcelona/rota-1/</loc>
   </url>
   <url>
-    <loc>https://www.laloo.org/routes/barcelona/rota-2/</loc>
-  </url>
-  <url>
-    <loc>https://www.laloo.org/routes/barcelona/rota-3/</loc>
-  </url>
-  <url>
     <loc>https://www.laloo.org/routes/barcelona/rota-4/</loc>
   </url>
   <url>
@@ -2636,9 +2657,6 @@
   </url>
   <url>
     <loc>https://www.laloo.org/routes/berlin/rota-1/</loc>
-  </url>
-  <url>
-    <loc>https://www.laloo.org/routes/berlin/rota-2/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/routes/brisbane/</loc>
@@ -2660,6 +2678,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/routes/eiffel-tower-to-louvre-bathrooms/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/routes/hanoi/landmarks-in-2-days/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/routes/hong-kong/</loc>
@@ -2698,9 +2719,6 @@
     <loc>https://www.laloo.org/routes/london/rota-2/</loc>
   </url>
   <url>
-    <loc>https://www.laloo.org/routes/london/rota-3/</loc>
-  </url>
-  <url>
     <loc>https://www.laloo.org/routes/london/tower-and-southwark/</loc>
   </url>
   <url>
@@ -2711,12 +2729,6 @@
   </url>
   <url>
     <loc>https://www.laloo.org/routes/los-angeles/rota-1/</loc>
-  </url>
-  <url>
-    <loc>https://www.laloo.org/routes/los-angeles/rota-2/</loc>
-  </url>
-  <url>
-    <loc>https://www.laloo.org/routes/los-angeles/rota-3/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/routes/los-angeles/santa-monica-center/</loc>
@@ -2735,9 +2747,6 @@
   </url>
   <url>
     <loc>https://www.laloo.org/routes/madrid/art-triangle/</loc>
-  </url>
-  <url>
-    <loc>https://www.laloo.org/routes/madrid/rota-1/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/routes/madrid/rota-2/</loc>
@@ -2761,12 +2770,6 @@
     <loc>https://www.laloo.org/routes/melbourne/federation-square-and-degraves/</loc>
   </url>
   <url>
-    <loc>https://www.laloo.org/routes/melbourne/rota-1/</loc>
-  </url>
-  <url>
-    <loc>https://www.laloo.org/routes/melbourne/rota-2/</loc>
-  </url>
-  <url>
     <loc>https://www.laloo.org/routes/midtown-manhattan-bathrooms-walk/</loc>
   </url>
   <url>
@@ -2777,9 +2780,6 @@
   </url>
   <url>
     <loc>https://www.laloo.org/routes/milan/rota-1/</loc>
-  </url>
-  <url>
-    <loc>https://www.laloo.org/routes/milan/rota-2/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/routes/montreal/</loc>
@@ -2818,12 +2818,6 @@
     <loc>https://www.laloo.org/routes/paris/museums-in-3-days/</loc>
   </url>
   <url>
-    <loc>https://www.laloo.org/routes/paris/rota-1/</loc>
-  </url>
-  <url>
-    <loc>https://www.laloo.org/routes/paris/rota-2/</loc>
-  </url>
-  <url>
     <loc>https://www.laloo.org/routes/paris/rota-3/</loc>
   </url>
   <url>
@@ -2834,12 +2828,6 @@
   </url>
   <url>
     <loc>https://www.laloo.org/routes/prague/rota-2/</loc>
-  </url>
-  <url>
-    <loc>https://www.laloo.org/routes/roma/</loc>
-  </url>
-  <url>
-    <loc>https://www.laloo.org/routes/roma/rota-1/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/routes/roma/rota-2/</loc>
@@ -3298,7 +3286,13 @@
     <loc>https://www.laloo.org/tr/geneva/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/tr/glasgow/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/tr/gold-coast/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/tr/gothenburg/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/tr/granada/</loc>
