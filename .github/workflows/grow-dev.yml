@@ -15,10 +15,11 @@ jobs:
           SUPABASE_SECRET: ${{ secrets.SUPABASE_SECRET }}
           PYTHONUNBUFFERED: "1"
           GROW_DRY: "1"
-          GROW_WANT: rome/museums,rome/landmarks,istanbul/landmarks
+          GROW_WANT: rome/museums,istanbul/landmarks,krakow/landmarks
           GROW_TOURS: "3"
+      - run: python3 tools/grow/devshot.py
       - if: always()
         run: |
           git config user.name "laloo-bot"; git config user.email "actions@github.com"
-          git add tools/grow/data && git diff --cached --quiet && exit 0
+          git add tools/grow/data _preview && git diff --cached --quiet && exit 0
           git commit -m "Growth worker: dry run output" && git push

@@ -1,13 +1,14 @@
 """Rota kurucu: 2-3 günlük temalı yürüyüş turları.
 Yerler ve anlatım Wikivoyage'dan (CC BY-SA, sayfada kaynak gösterilir), tuvalet ve su Laloo verisinden (OpenStreetMap),
 yürüyüş yolu ve süresi FOSSGIS yaya yönlendiricisinden gelir. Kaynakta olmayan saat, ücret ya da iddia yazılmaz."""
-import itertools, re, time
+import html, itertools, json, math, os, re, time, urllib.parse
 from datetime import date
 
-from .common import VOY, article, chunks, claim_ids, dist, entities, http, load, save, sb_all, slugify, wiki
+from .common import DATA, VOY, chunks, claim_ids, dist, entities, http, load, save, sb_all, slugify, wiki
 
 FOOT = "https://routing.openstreetmap.de/routed-foot/route/v1/driving/"
-NEAR = 150            # tuvalet/su yoldan en çok bu kadar uzak (metre)
+NEAR = 300            # tuvalet/su yoldan en çok bu kadar uzak (metre); yakın olan tercih edilir
+MAX_GAP = 4500        # günde tuvaletsiz en uzun yürüyüş
 MAX_LEG = 2500        # iki durak arası en çok
 MAX_DAY = 9000        # günlük yürüyüş en çok
 MIN_DAY = 4           # günde en az durak
@@ -31,7 +32,7 @@ THEMES = {
 }
 ORDER = ["landmarks", "museums", "old-city", "green", "sacred"]
 SKIP_NAME = re.compile(r"\b(tour|tours|pass|card|bus|tram|airport|station|information|cruise|segway|hop|class|rental|hotel|hostel|festival)\b", re.I)
-SKIP_TEXT = re.compile(r"(permanently|temporarily) closed|closed (for|until|since|due|down)|is closed|been demolished|under (re)?construction|no longer (open|exists)|not open to the public|closed to (the )?(public|visitors)", re.I)
+SKIP_TEXT = re.compile(r"(permanently|temporarily) closed|closed (for|until|since|due|down)|\bis closed\b|been demolished|under (re)?construction|no longer (open|exists)|not open to the public|closed to (the )?(public|visitors)", re.I)
 SKIP_TYPE = re.compile(r"university|embassy|company|sport|stadium|event|festival|human|airline|hotel|cemetery|neighbo|quarter|municipal|district|borough|street|organi[sz]ation|theme park", re.I)
 OLD_CAFE = re.compile(r"\b(since|founded|established|opened|dating|dates|open(ed)? in)\b[^.]{0,40}\b(1[5-8]\d\d|19[0-5]\d)\b|\boldest\b|\bhistoric(al)? (caf|coffee|bar|pub)", re.I)
 
@@ -76,7 +77,7 @@ def plain(s):
     s = re.sub(r"\[https?://\S+\s+([^\]]+)\]", r"\1", s)
     s = re.sub(r"\[?https?://\S+\]?", "", s)
     s = re.sub(r"'{2,}|<[^>]+>|__\w+__", "", s)
-    s = (s.replace("&nbsp;", " ").replace("&ndash;", "–").replace("&amp;", "&").replace("–", "-").replace("—", ", "))
+    s = re.sub(r"\s*—\s*", ", ", html.unescape(s)).replace("\xa0", " ").replace("–", "-")
     s = re.sub(r"\(\s*[,;]?\s*\)", "", s)
     return re.sub(r"\s+([.,;:])", r"\1", re.sub(r"\s+", " ", s)).strip(" ,;")
 
@@ -94,9 +95,14 @@ def short(text, lo=90, hi=330):
     return out if 40 <= len(out) <= hi + 120 else ""
 
 
+def closed(p):
+    """Kapalı/tadilatta notu yerin kendisi içinse atla (metnin başı ya da saat alanı); "üst galeri kapalı" gibi ayrıntı saymaz."""
+    return bool(SKIP_TEXT.search(short(p["text"]) + " " + p["hours"][:60]) or re.match(r"\s*(currently |temporarily )?closed\b", p["hours"], re.I))
+
+
 def listings(title):
     """Şehrin ve semt sayfalarının koordinatlı yerleri."""
-    d = http(VOY + "?action=query&format=json&list=allpages&aplimit=100&apfilterredir=nonredirects&apprefix=" + __import__("urllib.parse").parse.quote(title + "/"))
+    d = http(VOY + "?action=query&format=json&list=allpages&aplimit=100&apfilterredir=nonredirects&apprefix=" + urllib.parse.quote(title + "/"))
     subs = [p["title"] for p in d["query"]["allpages"]]
     out = []
     for part in chunks([title] + subs, 20):
@@ -136,11 +142,10 @@ def kind_label(kinds):
     words = ["museum", "gallery", "cathedral", "basilica", "church", "mosque", "synagogue", "shrine", "temple", "castle", "palace", "fort", "bridge",
              "garden", "park", "square", "fountain", "market", "tower", "beach", "monument", "memorial", "library", "theatre", "opera", "zoo", "aquarium",
              "amphitheatre", "archaeological site", "city gate", "hill", "viewpoint", "tomb", "skyscraper"]
-    joined = " | ".join(kinds).lower()
-    if "archaeological" in joined: return "archaeological site"
-    for w in words:
-        if w in joined: return w
-    return "attraction"
+    for k in kinds:
+        for w in words:
+            if w != "archaeological site" and w in k.lower(): return w
+    return "archaeological site" if any("archaeological" in k.lower() for k in kinds) else "attraction"
 
 
 # ---------- Günleri kurma ----------
@@ -188,7 +193,7 @@ def along(pts, lat, lng):
     best, run = (1e9, 0), 0
     for a, b in zip(pts, pts[1:]):
         seg = dist(*a, *b)
-        k = max(0.2, __import__("math").cos(__import__("math").radians(a[0])))
+        k = max(0.2, math.cos(math.radians(a[0])))
         ax, ay, bx, by, px, py = a[1] * k, a[0], b[1] * k, b[0], lng * k, lat
         den = (bx - ax) ** 2 + (by - ay) ** 2
         t = max(0, min(1, ((px - ax) * (bx - ax) + (py - ay) * (by - ay)) / den)) if den else 0
@@ -204,7 +209,7 @@ def breaks(pts, places):
     near = []
     for p in places:
         off, at = along(pts, p["lat"], p["lng"])
-        if off <= NEAR: near.append(dict(p, off=round(off / 10) * 10, at=round(at)))
+        if off <= NEAR and "closed" not in (p.get("info") or "").lower(): near.append(dict(p, off=round(off / 10) * 10, at=round(at)))
     good = [p for p in near if p["kind"] == "public" and "Customers" not in (p.get("info") or "")]
     marks = sorted([0, total] + [p["at"] for p in good])
     gap = max(b - a for a, b in zip(marks, marks[1:]))
@@ -212,7 +217,7 @@ def breaks(pts, places):
     for target in [total * f for f in ((0.2, 0.5, 0.8) if total > 3000 else (0.33, 0.75))]:
         cand = [p for p in good if all(abs(p["at"] - x["at"]) > 250 for x in pick)]
         if cand: pick.append(min(cand, key=lambda p: abs(p["at"] - target) + p["off"] * 2 - (150 if "Free" in (p.get("info") or "") else 0) - (80 if p["name"] not in ("Public restroom", "Restroom") else 0)))
-    water = sorted((p for p in near if p["kind"] == "water"), key=lambda p: p["off"])[:1]
+    water = sorted((p for p in near if p["kind"] == "water" and p["off"] <= 100), key=lambda p: p["off"])[:1]
     return sorted(pick + water, key=lambda p: p["at"]), len(good), round(gap / 50) * 50
 
 
@@ -220,10 +225,11 @@ def recent(edit):
     return bool(re.match(r"\d{4}", edit)) and int(edit[:4]) >= date.today().year - 2
 
 
-def build(city, title, theme, all_places, helpers, sponsors, used):
+def build(city, theme, all_places, helpers, sponsors, used):
     """Tek tur. Sağlam çıkmazsa (None, sebep)."""
     words, slug, h1, what = THEMES[theme]
-    ps = [p for p in all_places if re.search(words, " | ".join(p["kinds"]), re.I) and short(p["text"])]
+    ps = [dict(p, fame=p["fame"] * (0.3 if p["name"] in used["names"] else 1)) for p in all_places      # şehrin önceki turundaki yer geri plana
+          if re.search(words, " | ".join(p["kinds"][:2] + [p["name"]]), re.I) and short(p["text"])]
     if theme == "landmarks": ps = [p for p in ps if p["fame"] >= 12]
     ps = sorted(ps, key=lambda p: -p["fame"])[:40]
     if len(ps) < 2 * MIN_DAY: return None, f"only {len(ps)} good places"
@@ -234,7 +240,7 @@ def build(city, title, theme, all_places, helpers, sponsors, used):
         m = sum(l["m"] for l in w["legs"])
         if m > MAX_DAY or max(l["m"] for l in w["legs"]) > MAX_LEG: continue
         wc, n_wc, gap = breaks(w["pts"], helpers)
-        if not n_wc: continue
+        if not n_wc or gap > MAX_GAP: continue
         cafes = []
         for p in used["cafes"]:
             off, at = along(w["pts"], p["lat"], p["lng"])
@@ -284,7 +290,7 @@ def grow(state, cities, slug_of, n):
     made, tries = [], 0
     def turns(cid): return sum(1 for k in done if k.startswith(cid + "/"))
     order = sorted((c for c in cities if titles.get(c["id"], [""])[0]), key=lambda c: (turns(c["id"]), -titles[c["id"]][1]))
-    want = [tuple(x.split("/")) for x in __import__("os").environ.get("GROW_WANT", "").split(",") if "/" in x]
+    want = [tuple(x.split("/")) for x in os.environ.get("GROW_WANT", "").split(",") if "/" in x]
     if want: order = sorted((c for c in cities if c["id"] in {w[0] for w in want}), key=lambda c: [w[0] for w in want].index(c["id"]))
     for c in order:
         if len(made) >= n or tries >= 8: break
@@ -294,12 +300,14 @@ def grow(state, cities, slug_of, n):
         title = titles[c["id"]][0]
         try:
             ls = [p for p in listings(title) if c["min_lat"] <= p["lat"] <= c["max_lat"] and c["min_lng"] <= p["lng"] <= c["max_lng"]]
-            sights = rate([p for p in ls if p["type"] in ("see", "do") and p["text"] and not SKIP_NAME.search(p["name"]) and not SKIP_TEXT.search(p["text"] + " " + p["hours"])])
+            sights = rate([p for p in ls if p["type"] in ("see", "do") and p["text"] and not SKIP_NAME.search(p["name"]) and not closed(p)])
             sights = [p for p in sights if p["fame"] >= 3 and not SKIP_TYPE.search(" | ".join(p["kinds"][:1]))]
-            cafes = [p for p in ls if p["type"] in ("eat", "drink") and OLD_CAFE.search(p["text"]) and not SKIP_TEXT.search(p["text"])]
+            cafes = [p for p in ls if p["type"] in ("eat", "drink") and OLD_CAFE.search(p["text"]) and not closed(p)]
             helpers = sb_all(f"places?select=kind,name,info,lat,lng&city=eq.{c['id']}&active=eq.true&kind=in.(public,water)&lat=not.is.null&order=id")
             ads = sb_all(f"businesses?select=name,lat,lng,blurb,website&active=eq.true&city=eq.{c['id']}&lat=not.is.null&order=id")
-            tour, why = build(dict(c, slug=slug_of(c)), title, theme, sights, helpers, ads, {"cafes": cafes})
+            old = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((DATA / "tours").glob(f"{c['id']}--*.json"))]
+            names = {s["name"] for t in old if t["theme"] != theme for d in t["days"] for s in d["stops"]}
+            tour, why = build(dict(c, slug=slug_of(c)), theme, sights, helpers, ads, {"cafes": cafes, "names": names})
         except Exception as e:
             print(f"  ! {c['id']}/{theme}: {type(e).__name__} {e}"); continue        # ağ hatası: sonraki koşuda yeniden
         done[f"{c['id']}/{theme}"] = date.today().isoformat() if tour else why
