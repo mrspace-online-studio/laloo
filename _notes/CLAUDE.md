@@ -22,6 +22,11 @@ Her oturumda önce bu dosya okunur, sonra sadece ilgili dosyanın ilgili kısmı
 - hosts/, about/, routes/, <şehir>/, tr/ es/ de/ fr/: pages.py / about_page.py çıktıları, elle dokunulmaz.
 - build.py: Gece koşusu. OSM'den en eski 30 şehri günceller (osm_id upsert, silinen nokta active=false), adres bulur (450/koşu, bulamazsa "??"), Reddit tarar, sonra pages.generate çağırır.
 - pages.py: Şehir sayfaları (10+ yer), Loo Routes (routes.json), hikaye statik sayfaları, sitemap.xml, llms.txt, cities.json, pages-manifest.json (eski sayfaları silmek için).
+- tools/grow/: Büyüme işçisi (update.yml içinde build.py'den önce). run.py sırayla: kuyruktan şehir açar, kuyruğu doldurur, 2-3 günlük tur yazar.
+  - cities.py: aday sırası (Wikidata ünlü yer puanı x Wikivoyage okunması, aranan şehir öne), tuvalet kontrolü (kutuda 15, merkezde 4), çakışmayan kutu.
+  - tours.py: turu kurar (Wikivoyage metni kaynaklı, tuvalet places tablosundan). render.py: sayfası (tools/route_page.py görünümü). data/: kuyruk, havuz, turlar.
+  - gate.py: son kapı. Şehrin adı, ülkesi ve konumu Wikivoyage + Wikidata + OpenStreetMap ile, her durak haritada o noktada aranarak denetlenir. Tur: günde en çok 9 km, duraklar arası 3 km, tuvalet yoldan 300 m. pages.py her üretimde turu yeniden ölçer; geçmeyen sayfaya çıkmaz.
+  - Ayar: GROW_CITIES, GROW_TOURS, MAX_CITIES (update.yml). Tek şehir kapatmak: cities tablosunda active=false. Tur kaldırmak: data/tours dosyasını sil.
 - about_page.py + about_i18n.json: /about/ 5 dilde.
 - backup.py: Haftalık şifreli yedek (tablolar otomatik bulunur).
 - .github/workflows/update.yml: Günde 2 koşu, timeout 150 dk. backup.yml: Pazar.
@@ -65,3 +70,4 @@ Her oturumda önce bu dosya okunur, sonra sadece ilgili dosyanın ilgili kısmı
 - 12-20: Açılış animasyonlu (~7,6 sn, yalnız ilk giriş): Laloo logosu zıplar, renkli pinler pıt pıt düşer, yazılar yanlardan gelir; sonra iki denim kapı kapanır, Damn Denim logosu yaklaşarak oturur, satırlar yanlardan. Dokununca geçer; hareket azaltma açıksa eski sade 2,9 sn. Sayfa geçiş ekranı değişmedi.
 - 12-20: Açılıştaki renkli pinler kaldırıldı (okyanusa düşüyordu, Uzay istedi).
 - 12-25: Heron örnek kartlarında saat düzeltildi (Pzt-Per 10:30-5, Cum-Paz 10:30-5:30): about 5 dilde (about_page.py, sözlük, çıktılar) ve tour/ animasyonu 5 dilde. Yalnız saat yazıları.
+- 12-26: Büyüme işçisi eklendi (yeni şehir + 2-3 günlük turlar, koşu başına 2 + 2). update.yml, pages.py (turlar şehir ve rota listelerinde), tools/grow/. Yapay zeka ve anahtar kullanmaz. Yeniler sorulmadan eklenir ama önce gate.py kapısından geçer (Uzay, 26 Aralık 2026).

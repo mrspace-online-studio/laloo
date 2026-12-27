@@ -470,7 +470,7 @@ def story_pages(stories, root, made):
     out.append((s, slug))
   return out
 
-def llms_txt(listed, stories, routes, root):
+def llms_txt(listed, stories, routes, root, tours=()):
   """Yapay zeka arama motorları için kısa özet (llmstxt.org biçimi). Her gece canlı sayılarla yazılır."""
   L = ["# Laloo", "",
        "> Laloo (laloo.org) is a free web map that helps travelers find the nearest bathroom anywhere, with no app to download. "
@@ -496,6 +496,7 @@ def llms_txt(listed, stories, routes, root):
     L.append("## Loo Routes (walks with bathroom stops)")
     for r in routes:
       if "en" in r.get("i18n", {}): L.append(f'- [{r["i18n"]["en"]["h1"]}]({SITE}/routes/{r["slug"]}/)')
+    for x in tours[:40]: L.append(f'- [{x["h1"]}]({SITE}/routes/{x["citySlug"]}/{x["slug"]}/)')
     L.append("")
   if stories:
     L.append("## Recent stories")
@@ -517,6 +518,13 @@ def generate(cities, places_for, root=".", now=None, stories=None):
   used = set()
   routes = json.load(open(os.path.join(root, ROUTES_FILE), encoding="utf-8")) if os.path.exists(os.path.join(root, ROUTES_FILE)) else []
   rpath = lambda l, slug: f"/routes/{slug}/" if l == "en" else f"/{l}/routes/{slug}/"
+  # Büyüme işçisinin yazdığı 2-3 günlük turlar (tools/grow). Yalnız açık şehirlerinki yayınlanır.
+  try:
+    from tools.grow import gate, render as tour_page
+    tours = gate.published(tour_page.load_tours(root), cities)          # son kapı: ölçüsü tutmayan tur sayfaya çıkmaz
+  except Exception as ex:
+    tours = []; print("tours failed:", ex)
+  tour_li = lambda t: f'<li><a href="{tour_page.path(t)}">{esc(t["h1"])}</a><span>{esc(tour_page.summary(t))}</span></li>'
   for c in sorted(cities, key=lambda c: c["name"]):
     if not c.get("active", True): continue
     slug = SLUGS.get(c["id"]) or slugify(NAMES.get(c["id"], {}).get("en") or c["name"]) or c["id"]
@@ -531,9 +539,11 @@ def generate(cities, places_for, root=".", now=None, stories=None):
     for lang in LANGS:
       body, n = city_body(c, lang, tips, pubs, areas, now)
       mine = [r for r in routes if r["city"] == c["id"] and lang in r["i18n"]]
-      if mine:
+      own = [t for t in tours if t["city"] == c["id"]] if lang == "en" else []      # turlar şimdilik İngilizce
+      if mine or own:
         body = body.replace('<h2>', f'<h2>{esc(T[lang]["routes_city"].format(c=cname(c, lang)))}</h2><ul class="rl">' + "".join(
-          f'<li><a href="{rpath(lang, r["slug"])}">{esc(r["i18n"][lang]["h1"])}</a><span>{esc(r["i18n"][lang]["desc"])}</span></li>' for r in mine) + '</ul><h2>', 1)
+          f'<li><a href="{rpath(lang, r["slug"])}">{esc(r["i18n"][lang]["h1"])}</a><span>{esc(r["i18n"][lang]["desc"])}</span></li>' for r in mine)
+          + "".join(tour_li(t) for t in own) + '</ul><h2>', 1)
       cn = cname(c, lang); t = T[lang]
       rel = f"{slug}/index.html" if lang == "en" else f"{lang}/{slug}/index.html"
       write(os.path.join(root, rel), page(lang, t["title"].format(c=cn), t["desc"].format(c=cn, n=n), url(lang, slug), alts, body,
@@ -551,11 +561,16 @@ def generate(cities, places_for, root=".", now=None, stories=None):
       write(os.path.join(root, rel), page(lang, d["title"], d["desc"], SITE + rpath(lang, r["slug"]), alts, route_body(r, lang, now),
                                           lambda l, s=r["slug"], ls=langs: rpath(l, s) if l in ls else ("/" if l == "en" else f"/{l}/cities/")))
       made.append(rel)
+  for t in tours:
+    rel = tour_page.path(t).strip("/") + "/index.html"
+    write(os.path.join(root, rel), tour_page.tour_html(t))
+    made.append(rel)
   if routes:
     for lang in LANGS:
       t = T[lang]; mine = [r for r in sorted(routes, key=lambda r: r["date"], reverse=True) if lang in r["i18n"]]
       body = [f'<h1>{esc(t["routes_h1"])}</h1><p class="lead">{esc(t["routes_d"])}</p><ul class="rl">']
       body += [f'<li><a href="{rpath(lang, r["slug"])}">{esc(r["i18n"][lang]["h1"])}</a><span>{esc(r["i18n"][lang]["desc"])}</span></li>' for r in mine]
+      if lang == "en": body += [tour_li(x) for x in tours[:60]]        # en yeniler; hepsi kendi şehir sayfasında
       body.append("</ul>")
       rel = "routes/index.html" if lang == "en" else f"{lang}/routes/index.html"
       write(os.path.join(root, rel), page(lang, t["routes_h1"], t["routes_d"], SITE + rpath(lang, "").replace("//", "/").rstrip("/") + "/",
@@ -603,7 +618,7 @@ def generate(cities, places_for, root=".", now=None, stories=None):
   # Admin panelindeki "şehir linki ve QR" aracı için şehir -> sayfa adresi listesi
   write(os.path.join(root, "cities.json"), json.dumps([{"id": c["id"], "name": cname(c, "en"), "slug": slug,
     "lat": round((c["min_lat"] + c["max_lat"]) / 2, 4), "lng": round((c["min_lng"] + c["max_lng"]) / 2, 4)} for c, slug, nt, npub in listed], ensure_ascii=False))
-  try: llms_txt(listed, story_list, routes, root)
+  try: llms_txt(listed, story_list, routes, root, tours)
   except Exception as ex: print("llms.txt failed:", ex)
   # sitemap.xml ve robots.txt
   urls = [f"{SITE}/"] + [SITE + "/" + rel[:-len("index.html")] for rel in sorted(made)]

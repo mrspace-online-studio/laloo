@@ -3,6 +3,7 @@ name: Update bathrooms
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - build.py
       - pages.py
@@ -23,12 +24,24 @@ jobs:
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
+      # Büyüme: yeni şehir açar, sıradakileri kontrol eder, yeni rota yazar (tools/grow). Hata verse de tuvalet güncellemesi sürer.
+      - name: Grow cities and routes
+        id: grow
+        continue-on-error: true
+        timeout-minutes: 30
+        run: python3 tools/grow/run.py
+        env:
+          SUPABASE_SECRET: ${{ secrets.SUPABASE_SECRET }}
+          PYTHONUNBUFFERED: "1"
+          GROW_CITIES: "2"
+          GROW_TOURS: "2"
+          MAX_CITIES: "900"
       - run: python3 build.py
         env:
           SUPABASE_SECRET: ${{ secrets.SUPABASE_SECRET }}
           PYTHONUNBUFFERED: "1"
           OSM_MINUTES: ${{ github.event_name == 'schedule' && '100' || '35' }}
-          CITIES_PER_RUN: ${{ github.event_name == 'schedule' && '60' || '30' }}
+          CITIES_PER_RUN: ${{ github.event_name == 'schedule' && '60' || '15' }}
       - if: always()
         run: |
           git config user.name "laloo-bot"
@@ -38,6 +51,18 @@ jobs:
           git commit -m "Update bathrooms and city pages"
           git pull --rebase -X theirs || true
           git push
+      - name: Report growth to Mr. Space
+        if: always()
+        env:
+          SUPABASE_SECRET: ${{ secrets.SUPABASE_SECRET }}
+          LALOO_LOG_KEY: ${{ secrets.LALOO_LOG_KEY }}
+          JOB_OK: ${{ steps.grow.outcome == 'success' && steps.grow.outputs.ok == 'true' }}
+          SUMMARY: ${{ steps.grow.outputs.summary || 'growth step did not finish' }}
+        run: |
+          [ -n "$LALOO_LOG_KEY" ] || { echo "LALOO_LOG_KEY secret missing, skipping"; exit 0; }
+          body=$(jq -nc --arg k "$LALOO_LOG_KEY" --argjson ok "$JOB_OK" --arg s "$SUMMARY" '{p_key:$k,p_job:"Grow cities and routes",p_ok:$ok,p_summary:$s}')
+          curl -sS -m 20 -X POST "https://tizfdnsjhhepxnqqrzuk.supabase.co/rest/v1/rpc/ms_job_ping" \
+            -H "apikey: $SUPABASE_SECRET" -H "Content-Type: application/json" -d "$body" || true
       - name: Report run to Mr. Space
         if: always()
         env:
