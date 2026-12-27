@@ -9,11 +9,11 @@ from .common import DATA, VOY, chunks, claim_ids, dist, entities, http, load, sa
 FOOT = "https://routing.openstreetmap.de/routed-foot/route/v1/driving/"
 NEAR = 300            # tuvalet/su yoldan en çok bu kadar uzak (metre); yakın olan tercih edilir
 MAX_GAP = 4500        # günde tuvaletsiz en uzun yürüyüş
-MAX_LEG = 2500        # iki durak arası en çok
+MAX_LEG = 3000        # iki durak arası en çok
 MAX_DAY = 9000        # günlük yürüyüş en çok
 MIN_DAY = 4           # günde en az durak
 MAX_STOPS = 6
-TITLES = {"nyc": "New York City", "la": "Los Angeles", "bay": "San Francisco", "bali": "Kuta (Bali)", "tenerife": "Puerto de la Cruz",
+TITLES = {"nyc": "Manhattan", "la": "Los Angeles", "bay": "San Francisco", "bali": "Kuta (Bali)", "tenerife": "Puerto de la Cruz",
           "quebec": "Quebec City", "washington": "Washington, D.C.", "st-petersburg": "Saint Petersburg", "krabi": "Ao Nang",
           "cappadocia": "Göreme", "phuket": "Patong", "penang": "George Town (Malaysia)", "rio": "Rio de Janeiro", "da-nang": "Hoi An",
           "sharm": "Sharm el-Sheikh", "palma": "Palma de Mallorca", "ibiza": "Ibiza (city)", "santorini": "Fira", "corfu": "Corfu (city)",
@@ -254,7 +254,7 @@ def build(city, theme, all_places, helpers, sponsors, used):
     words, slug, h1, what = THEMES[theme]
     ps = [dict(p, fame=p["fame"] * (0.3 if p["name"] in used["names"] else 1)) for p in all_places      # şehrin önceki turundaki yer geri plana
           if re.search(words, " | ".join(p["kinds"][:2] + [p["name"]]), re.I) and short(p["text"])]
-    if theme == "landmarks": ps = [p for p in ps if p["fame"] >= 12]
+    if theme == "landmarks": ps = [p for p in ps if p["fame"] >= 6]
     ps = sorted(ps, key=lambda p: -p["fame"])[:40]
     if len(ps) < 2 * MIN_DAY: return None, f"only {len(ps)} good places"
     days, drop = [], []

@@ -109,6 +109,9 @@ def pool(state):
     names |= set(extra)
     views.update(views60([t for t in names if not views.get(t)]))      # 3 ayın üçünde de listede olmayanın gerçek okunması
     rows, _ = describe(sorted(names), views)
+    score = {r["t"]: r["s"] for r in p.get("cities", []) if r.get("s") is not None}      # gezi yeri puanı ayda bir değişmez
+    for r in rows:
+        if r["t"] in score: r["s"] = score[r["t"]]
     rows.sort(key=lambda r: -r["v"])
     save("pool.json", {"built": date.today().isoformat(), "wide": wide, "cities": rows}, compact=True)
     print(f"Pool: {len(rows)} cities (wide={wide})")
