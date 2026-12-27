@@ -1,0 +1,6 @@
+los-angeles/hollywood-boulevard -> http://127.0.0.1:8099/routes/los-angeles/hollywood-boulevard/?v=one | width 390 errors [] | title Los Angeles walking route: Hollywood Boulevard · Laloo | canvas 1 cards 3
+rome/ancient-rome -> http://127.0.0.1:8099/routes/rome/ancient-rome/?v=one | width 390 errors [] | title Rome walking route: Ancient Rome · Laloo | canvas 1 cards 6
+london/tower-and-southwark -> http://127.0.0.1:8099/routes/london/tower-and-southwark/?v=one | width 390 errors [] | title London walking route: Tower and Southwark · Laloo | canvas 1 cards 6
+osaka/rota-1 -> http://127.0.0.1:8099/routes/osaka/rota-1/?v=one | width 390 errors [] | title Osaka walking route: Around Osaka Castle · Laloo | canvas 1 cards 3
+rome -> http://127.0.0.1:8099/routes/rome/?v=one | width 390 errors [] | title Rome walking routes · Laloo | canvas 0 cards 0
+barcelona -> http://127.0.0.1:8099/routes/barcelona/?v=one | width 390 errors [] | title Barcelona walking routes · Laloo | canvas 0 cards 0
