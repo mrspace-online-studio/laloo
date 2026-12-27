@@ -17,4 +17,4 @@ jobs:
           GROW_DRY: "1"
           PYTHONUNBUFFERED: "1"
       - continue-on-error: true
-        run: git config user.name "laloo-bot" && git config user.email "actions@github.com" && git add _oldcheck.json && git commit -qm "Old route check output" && git push
+        run: git config user.name "laloo-bot" && git config user.email "actions@github.com" && git add _oldcheck2.json && git commit -qm "Old route check output" && git push
