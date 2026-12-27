@@ -26,6 +26,7 @@ FITS = {
     "museums": re.compile(r"^(tourism=(museum|gallery)|museum=|amenity=arts_centre|building=museum)"),
     "old-city": re.compile(r"^(historic=(?!no$)|castle_type=|heritage=|building=(palace|castle)|ruins=yes)"),
     "sacred": re.compile(r"^(amenity=(place_of_worship|monastery)|historic=(church|cathedral|chapel|mosque|temple|monastery|shrine|synagogue)|building=(church|cathedral|chapel|mosque|temple|shrine|synagogue|monastery|basilica|pagoda))"),
+    "cafe": re.compile(r"^(amenity=(cafe|restaurant|bar|pub|ice_cream|biergarten)|shop=(pastry|confectionery|chocolate|bakery|coffee|tea))"),
     "green": re.compile(r"^(leisure=|natural=|place=|tourism=viewpoint|man_made=(bridge|pier)|bridge=|landuse=|highway=pedestrian|amenity=fountain|water=)"),
 }
 GONE = re.compile(r"^(disused|abandoned|demolished|razed|removed|destroyed)(:(tourism|historic|amenity|building|leisure|man_made))?=(?!no$)|^(access=(no|private)|building=construction|construction=)|^opening_hours=(\"?closed\"?|off)\b", re.I)
@@ -62,12 +63,12 @@ def place(p, theme, els):
     """Yer haritada gerçekten orada mı, açık mı, konuya uyuyor mu? Sorun yoksa boş metin."""
     wd = p.get("wd")
     if wd and dist(p["lat"], p["lng"], wd["latitude"], wd["longitude"]) > 2 * SAME_SPOT: return "Wikidata has it somewhere else"
-    hit = [e for e in els if (e.get("tags") or {}).get("wikidata") == p["q"] or any(same_name(p["name"], n) for n in names(e))]
+    hit = [e for e in els if (p.get("q") and (e.get("tags") or {}).get("wikidata") == p["q"]) or any(same_name(p["name"], n) for n in names(e))]
     if not hit: return "not on the map at this spot"
-    exact = [e for e in hit if e["tags"].get("wikidata") == p["q"]]
+    exact = [e for e in hit if p.get("q") and e["tags"].get("wikidata") == p["q"]]
     if any(GONE.match(t) for e in exact or hit for t in tags(e)): return "closed or gone on the map"
     seen = [t for e in hit for t in tags(e)]
-    if not any(VISIT.match(t) for t in seen): return "not a place to visit on the map"
+    if theme != "cafe" and not any(VISIT.match(t) for t in seen): return "not a place to visit on the map"
     want = FITS.get(theme)
     if want and not any(want.match(t) for t in seen): return f"map does not call it a {theme} place"
     return ""
@@ -75,7 +76,8 @@ def place(p, theme, els):
 
 def around(p):
     at = f"(around:{SAME_SPOT},{p['lat']},{p['lng']})"
-    return f"nwr{at}[\"wikidata\"=\"{p['q']}\"];nwr{at}[\"name\"][~\"^(tourism|historic|leisure|natural|man_made|heritage|building|amenity|place|bridge)$\"~\".\"];"
+    exact = f"nwr{at}[\"wikidata\"=\"{p['q']}\"];" if p.get("q") else ""
+    return exact + f"nwr{at}[\"name\"][~\"^(tourism|historic|leisure|natural|man_made|heritage|building|amenity|place|bridge|shop)$\"~\".\"];"
 
 
 def places(ps, theme):

@@ -37,7 +37,7 @@ SKIP_TEXT = re.compile(r"(permanently|temporarily) closed|closed (for|until|sinc
 SKIP_TYPE = re.compile(r"university|embassy|company|sport|stadium|event|festival|human|airline|hotel|cemetery|neighbo|quarter|municipal|district|borough|street|organi[sz]ation|theme park", re.I)
 SPORT = re.compile(r"stadium|sport|football|arena|soccer|baseball|racecourse|convention", re.I)
 SOUR = re.compile(r"tourist trap|overpriced|lacklustre|lackluster|mediocre|complain|disappoint|\bscam|\brude\b|not worth|avoid", re.I)   # tavsiye edilmeyen yer rotaya girmez
-OLD_CAFE = re.compile(r"\b(since|founded|established|opened|dating|dates|open(ed)? in)\b[^.]{0,40}\b(1[5-8]\d\d|19[0-5]\d)\b|\boldest\b|\bhistoric(al)? (caf|coffee|bar|pub)", re.I)
+OLD_CAFE = re.compile(r"\b(since|founded|established|opened|dating|dates|open(ed)? in)\b[^.]{0,40}\b(1[5-8]\d\d|19[0-5]\d)\b|\bhistoric(al)? (caf|coffee|bar|pub)", re.I)
 
 
 # ---------- Wikivoyage listeleri ----------
@@ -163,11 +163,14 @@ def twins(ps):
     return out
 
 
-def kind_label(kinds):
-    """Kartta görünen kısa tür adı; route_page.py simgeleri bu sözcüklerden seçer."""
+def kind_label(kinds, name=""):
+    """Kartta görünen kısa tür adı; route_page.py simgeleri bu sözcüklerden seçer. Yerin kendi adı önce gelir (Zeyrek Mosque kilise yazılmaz)."""
     words = ["museum", "gallery", "cathedral", "basilica", "church", "mosque", "synagogue", "shrine", "temple", "castle", "palace", "fort", "bridge",
              "garden", "park", "square", "fountain", "market", "tower", "beach", "monument", "memorial", "library", "theatre", "opera", "zoo", "aquarium",
-             "amphitheatre", "archaeological site", "city gate", "hill", "viewpoint", "tomb", "skyscraper"]
+             "amphitheatre", "archaeological site", "city gate", "hill", "viewpoint", "tomb", "skyscraper", "cistern", "pagoda", "monastery"]
+    own = re.findall(r"[a-z]+", name.lower().split(" of ")[0])
+    for w in reversed(own):
+        if w in words: return w
     for k in kinds:
         for w in words:
             if w != "archaeological site" and w in k.lower(): return w
@@ -275,14 +278,15 @@ def build(city, theme, all_places, helpers, sponsors, used):
         for p in [p for p in used["cafes"] if p["name"] not in had]:
             off, at = along(w["pts"], p["lat"], p["lng"])
             if off <= 200: cafes.append(dict(name=p["name"], lat=p["lat"], lng=p["lng"], text=short(p["text"], 60, 240), src=p["src"], off=round(off / 10) * 10, at=round(at)))
-        cafes = [c for c in cafes if c["text"]][:1]
+        cafes = [c for c in cafes if c["text"]][:3]
+        if cafes: cafes = gate.places(cafes, "cafe")[0][:1]          # kafe de haritada o noktada olmalı
         ads = []
         for b in sponsors:
             off, at = along(w["pts"], b["lat"], b["lng"])
             if off <= 250: ads.append({"name": b["name"], "lat": b["lat"], "lng": b["lng"], "text": plain(b.get("blurb") or ""), "url": b.get("website"), "off": round(off / 10) * 10, "at": round(at)})
         days.append({"km": round(m / 1000, 1), "min": sum(l["min"] for l in w["legs"]), "pts": w["pts"], "legs": w["legs"], "wc_total": n_wc, "gap": gap,
                      "breaks": [{k: p.get(k) for k in ("kind", "name", "info", "lat", "lng", "off", "at")} for p in wc], "cafes": cafes, "ads": ads[:2],
-                     "stops": [{"name": p["name"], "typ": kind_label(p["kinds"]), "lat": round(p["lat"], 6), "lng": round(p["lng"], 6), "text": short(p["text"]),
+                     "stops": [{"name": p["name"], "typ": kind_label(p["kinds"], p["name"]), "lat": round(p["lat"], 6), "lng": round(p["lng"], 6), "text": short(p["text"]),
                                 "address": p["address"][:80], "hours": p["hours"][:120] if recent(p["edit"]) else "", "price": p["price"][:80] if recent(p["edit"]) else "",
                                 "src": p["src"]} for p in stops]})
     if len(days) < 2: return None, f"only {len(days)} full day from {len(ps)} places ({', '.join(drop)})"

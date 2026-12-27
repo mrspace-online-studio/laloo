@@ -61,6 +61,12 @@ class Tours(unittest.TestCase):
         self.assertEqual(T.short("The Pantry on Figueroa Street boasts that it has never closed since it first opened in 1924 (want proof? There are no locks)."),
                          "The Pantry on Figueroa Street boasts that it has never closed since it first opened in 1924.")
 
+    def test_kind_on_the_card(self):
+        self.assertEqual(T.kind_label(["church building", "mosque"], "Molla Zeyrek Mosque"), "mosque")
+        self.assertEqual(T.kind_label(["palace"], "Basilica Cistern"), "cistern")
+        self.assertEqual(T.kind_label(["art museum"], "Galleria Borghese"), "museum")
+        self.assertEqual(T.kind_label(["museum"], "Museum of Innocence"), "museum")
+
     def test_same_place_twice(self):
         mk = lambda n, f: {"name": n, "fame": f, "lat": 41.893, "lng": 12.483}
         self.assertEqual([p["name"] for p in T.twins([mk("Museo Capitolino", 5), mk("Musei Capitolini", 60), mk("Vittoriano", 50)])], ["Musei Capitolini", "Vittoriano"])

@@ -38,6 +38,7 @@ jobs:
           MAX_CITIES: "900"
       - run: python3 build.py
         env:
+          CITIES_PER_RUN: ${{ github.event_name == 'push' && '15' || '30' }}     # kod değişince kısa koşu; yeni şehirler hep önce
           SUPABASE_SECRET: ${{ secrets.SUPABASE_SECRET }}
           PYTHONUNBUFFERED: "1"
           OSM_MINUTES: ${{ github.event_name == 'schedule' && '100' || '35' }}
