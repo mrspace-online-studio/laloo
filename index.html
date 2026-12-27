@@ -361,15 +361,25 @@ const map = L.map("map", { zoomControl:false }).setView([20, 10], 2);
 const MAP_ATTR = '© <a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>';
 function hasWebGL(){ try{ const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); }catch(e){ return false; } }
 const rasterBase = () => L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom:19, attribution:"© OpenStreetMap contributors" }).addTo(map);
+let glLayer = null;            // boy değişince elle büyütülür (fitGl)
 if (window.maplibregl && L.maplibreGL && hasWebGL()){
   try{
-    const gl = L.maplibreGL({ style:"https://tiles.openfreemap.org/styles/liberty", attribution:MAP_ATTR }).addTo(map);
+    const gl = glLayer = L.maplibreGL({ style:"https://tiles.openfreemap.org/styles/liberty", attribution:MAP_ATTR }).addTo(map);
     const mm = gl.getMaplibreMap();
     let styled = false;
     mm.once("styledata", () => { styled = true; });
-    mm.on("error", () => { if (!styled){ styled = true; map.removeLayer(gl); rasterBase(); } });   // stil yüklenemezse klasik harita
-  }catch(e){ rasterBase(); }
+    mm.on("error", () => { if (!styled){ styled = true; glLayer = null; map.removeLayer(gl); rasterBase(); } });   // stil yüklenemezse klasik harita
+  }catch(e){ glLayer = null; rasterBase(); }
 } else rasterBase();
+function fitGl(){
+  if (!glLayer) return;
+  try{
+    const size = glLayer.getSize(), box = glLayer.getContainer();
+    if (Math.abs(box.clientHeight - size.y) < 1 && Math.abs(box.clientWidth - size.x) < 1) return;
+    box.style.width = size.x + "px"; box.style.height = size.y + "px";
+    glLayer.getMaplibreMap().resize(); map.fire("move");
+  }catch(e){}
+}
 const layer = L.layerGroup().addTo(map);
 L.control.zoom({ position:"bottomright" }).addTo(map);
 map.attributionControl.setPrefix(false);
@@ -593,17 +603,18 @@ const calm = () => reduced.matches ? {animate:false} : {animate:true, duration:.
 function quiet(){ quietMove = true; clearTimeout(quietTimer); quietTimer = setTimeout(() => { quietMove = false; }, 900); }
 function showOnMap(p){
   const ll = L.latLng(p.lat, p.lng), size = map.getSize(), pt = map.latLngToContainerPoint(ll), ref = refPoint();
-  if (map.getZoom() >= 14 && pt.x > 36 && pt.x < size.x-36 && pt.y > 62 && pt.y < size.y-26){
-    // "Liste" düğmesinin altında kalmasın
-    if (mobile.matches && pt.x > size.x-160 && pt.y > size.y-78){ quiet(); map.panBy([0, pt.y-size.y+84], calm()); }
-    return;
-  }
+  if (map.getZoom() >= 14 && pt.x > 36 && pt.x < size.x-36 && pt.y > 62 && pt.y < size.y-26) return;
   quiet();
   if (map.distance(ref, ll) < 4000){
     const both = L.latLngBounds([ll, ref]), a = L.point(44,66), b = L.point(44,40);
     const zoom = Math.min(map.getBoundsZoom(both, false, a.add(b)), Math.max(16, map.getZoom()));
     map.fitBounds(both, {paddingTopLeft:a, paddingBottomRight:b, maxZoom:zoom, ...(zoom === map.getZoom() ? calm() : {animate:false})});
   } else map.setView(ll, Math.max(15, map.getZoom()), {animate:false});
+}
+// "Liste" düğmesi seçilen pini örtecekse sola geçer
+function placeListButton(){
+  const size = map.getSize(), pt = lead && map.latLngToContainerPoint([lead.p.lat, lead.p.lng]);
+  $("list-button").classList.toggle("left", !!pt && pt.x > size.x-165 && pt.x < size.x+20 && pt.y > size.y-85 && pt.y < size.y+50);
 }
 let storyLine = null;
 function drawStoryLine(){
@@ -807,16 +818,19 @@ function draw(){
   });
   const pin = (record, selected) => {
     const {p, shop} = record, label = `${plainName(record)} · ${shop ? tx("local") : kindLabel(p)}${p.status === "closed" ? " · " + tx("closed") : ""}`;
-    const marker = labelMarker(L.marker([p.lat,p.lng], {icon:mapIcon(shop ? shopSymbol(p) : symbolFor(p), shop ? "business" : p.kind, {selected, closed:p.status === "closed"}), autoPanOnFocus:false, zIndexOffset:selected ? 900 : p.kind === "tip" ? 500 : shop ? 200 : 0, title:label, alt:label}).addTo(layer), label, selected);
+    const marker = labelMarker(L.marker([p.lat,p.lng], {icon:mapIcon(shop ? shopSymbol(p) : symbolFor(p), shop ? "business" : p.kind, {selected, closed:p.status === "closed"}), autoPanOnFocus:false, zIndexOffset:selected ? 900 : shop ? 700 : p.kind === "tip" ? 500 : 0, title:label, alt:label}).addTo(layer), label, selected);
     marker.on("click", () => shop ? openShop(p) : focusPlace(p));
   };
-  groupMapPlaces(records.filter(r => !isLead(r))).forEach(group => {
+  // İşletmeler kırmızı ve hep tek başına görünür, kümeye girmez
+  records.filter(r => r.shop && !isLead(r)).forEach(r => pin(r, false));
+  groupMapPlaces(records.filter(r => !r.shop && !isLead(r))).forEach(group => {
     if (group.records.length === 1){ pin(group.records[0], false); return; }
     const main = group.records.find(r => !r.shop && r.p.kind === "public") || group.records[0], count = group.records.length, label = tx("group_places").replace("{n}", count), ll = map.containerPointToLatLng(group.point);
     labelMarker(L.marker(ll, {icon:mapIcon(main.shop ? shopSymbol(main.p) : symbolFor(main.p), main.shop ? "business" : main.p.kind, {count}), autoPanOnFocus:false, zIndexOffset:550, title:label, alt:label}).addTo(layer), label, false)
       .on("click", e => openMapGroup(group.records, ll, byKey(e)));
   });
   if (lead) pin(lead, true);
+  placeListButton();
   if (!routeLine) say(map.getZoom() < 13 && viewMode === "nearby" && lead ? tx("zoom") : "");
   if (wantFit && lead && dataReady && !areaLoading){ wantFit = false; showOnMap(lead.p); }
 }
@@ -1021,7 +1035,7 @@ function layout(){
     travel = Math.max(0, stage.clientHeight - document.querySelector(".lead").offsetHeight);
     mapStage.style.height = travel + "px";
   }
-  quietMove = true; map.invalidateSize({ pan:false }); quietMove = false;
+  quietMove = true; map.invalidateSize({ pan:false }); quietMove = false; fitGl();
   setOpen(opened, false); drawRuler();
 }
 function startDrag(target, x, y, time){

@@ -82,6 +82,7 @@ button:active,a:active{opacity:.72}
 .leaflet-popup-content{margin:6px 40px 6px 14px;font:500 15px/1.35 var(--font)}
 .leaflet-container a.leaflet-popup-close-button{width:36px;height:36px;color:var(--muted);font:600 20px/36px var(--font)}
 .choosing .list-button{display:none}
+.list-button.left{right:auto;left:15px}
 .pin-group-list button{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer}
 .pin-group-list button:last-child{border-bottom:0}
 .pin-group-list strong{display:block;font-weight:650}
@@ -254,7 +255,7 @@ dialog::backdrop{background:#2b152044}
   .lead-go{height:44px}
   .dd-strip{height:44px}
   .dd-strip-dd{width:46px}
-  .list-button{bottom:22px;right:8px}
+  .list-button{bottom:22px}
 }
 .embed .dd-strip,.embed .city-line{display:none}
 @media(min-width:900px){

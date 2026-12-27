@@ -55,11 +55,12 @@ async def home(pw):
     await c.close()
     # Yakınlaşınca harita ile pinler aynı yerde mi; işletme kartı
     c,p=await ctx(ch,390,664,{"latitude":33.9943,"longitude":-118.4788},tz="America/Los_Angeles"); await opened(p); await p.wait_for_timeout(8000); say("venice",await state(p)); await shot(p,"z1-ev")
-    await p.locator("#map").dblclick(position={"x":120,"y":90}); await p.wait_for_timeout(2500); await shot(p,"z2-yakin")
     n=await p.locator(".laloo-pin.business").count(); say("shop pins",n)
     if n:
         await p.evaluate("openShop(shops[0])"); await p.wait_for_timeout(2500); say("shop",await state(p)); await shot(p,"z3-dukkan")
         await p.locator("#handle").tap(); await p.wait_for_timeout(700); await shot(p,"z4-dukkan-acik")
+    await p.evaluate("setOpen(false)"); await p.locator("#map").dblclick(position={"x":120,"y":90}); await p.wait_for_timeout(2500); await shot(p,"z2-yakin")
+    await p.set_viewport_size({"width":390,"height":844}); await p.wait_for_timeout(2000); await shot(p,"z6-boy")
     await p.evaluate("setOpen(false);document.querySelector('.laloo-pin .pin-count')?.closest('.laloo-pin').click()"); await p.wait_for_timeout(1200); await shot(p,"z5-grup")
     await c.close()
     # Konum yok, Türkçe telefon, İstanbul saat dilimi
@@ -119,7 +120,7 @@ async def video(pw):
     y=await p.evaluate("document.querySelector('.lead-top').getBoundingClientRect().top")
     await drag(p,150,y,y-300,24); await p.wait_for_timeout(1300)
     await drag(p,150,600,330,24); await p.wait_for_timeout(1200)
-    await tap(".row:nth-of-type(6)",2200)
+    await tap(".row >> nth=2",2400)
     await tap("#next",1700); await tap("[data-f=water]",2000); await tap("[data-f=all]",1500)
     await tap("#city-line",1800); await tap("#phrase [data-shut]",700)
     await p.locator("#q").fill("Tokyo"); await p.wait_for_timeout(2200); await tap("#qres button",6000)
