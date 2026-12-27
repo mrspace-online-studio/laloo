@@ -1,0 +1,13 @@
+name: Grow dev
+on:
+  push:
+    branches: [claude/project-thread-9cmb52]
+permissions:
+  contents: read
+jobs:
+  dev:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/grow/probe.py
