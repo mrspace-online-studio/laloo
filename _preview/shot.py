@@ -4,7 +4,9 @@ B="http://localhost:8123"
 log=open("_preview/log.txt","w")
 def say(*a): print(*a); print(*a,file=log,flush=True)
 for f in glob.glob("_preview/*.jpg"): os.remove(f)
-srv=subprocess.Popen([sys.executable,"-m","http.server","8123"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); time.sleep(1)
+subprocess.run("rm -rf /tmp/_site; mkdir /tmp/_site; rsync -a --exclude='.git*' --exclude=tools --exclude=tests --exclude=_notes --exclude=_preview ./ /tmp/_site/; python tools/theme.py /tmp/_site",shell=True,check=True)
+ONLY=os.environ.get("ONLY","home,pages").split(",")
+srv=subprocess.Popen([sys.executable,"-m","http.server","8123","-d","/tmp/_site"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); time.sleep(1)
 DAM={"latitude":52.3731,"longitude":4.8926}
 async def ctx(b,w,h,loc=None,lang="en-US",tz="Europe/Amsterdam",mobile=True):
     k=dict(viewport={"width":w,"height":h},locale=lang,timezone_id=tz,device_scale_factor=2 if mobile else 1,has_touch=mobile,is_mobile=mobile,service_workers="block")
@@ -57,9 +59,21 @@ async def home(pw):
     c,p=await ctx(ch,1440,900,DAM,mobile=False); await opened(p); await p.wait_for_timeout(8000); say("desk",await state(p)); await shot(p,"d1-masa"); await c.close()
     c,p=await ctx(ch,394,846,None); await opened(p,"/?embed=1&at=41.0086,28.9760,15"); await p.wait_for_timeout(6000); say("embed",await state(p)); await shot(p,"e1-embed"); await c.close()
     return wk,ch
+PAGES=[l.split() for l in open("_preview/pages.txt") if l.strip()]
+async def pages(pw):
+    ch=await pw.chromium.launch(args=["--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"])
+    c,p=await ctx(ch,390,844,None)
+    for name,url,*o in PAGES:
+        try:
+            await p.goto(B+url,wait_until="domcontentloaded"); await p.wait_for_timeout(3500 if "map" in o else 900)
+            await p.screenshot(path=f"_preview/p-{name}.jpg",type="jpeg",quality=62,full_page="full" in o,clip={"x":0,"y":0,"width":390,"height":1700} if "full" in o else None)
+            say("page",name,await p.evaluate("document.documentElement.scrollWidth-innerWidth"))
+        except Exception as e: say("PAGEFAIL",name,str(e)[:200])
+    await c.close()
 async def main():
     async with async_playwright() as pw:
-        await home(pw)
+        if "home" in ONLY: await home(pw)
+        if "pages" in ONLY: await pages(pw)
 try: asyncio.run(main())
 except Exception as e: say("FAIL",repr(e)[:800])
 srv.terminate()
