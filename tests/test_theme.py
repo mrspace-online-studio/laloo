@@ -41,6 +41,13 @@ class Theme(unittest.TestCase):
         self.assertNotIn(T.MAPS, T.page(OLD))
         self.assertEqual(T.page(OLD.replace("x</body>", "<script>new maplibregl.Map({})</script></body>")).count(T.MAPS), 1)
 
+    def test_distances_are_rounded_and_convertible(self):
+        old = OLD.replace("x</body>", "<b>2.304 km</b> <b>1.56</b> km, 2.251 kilometers, 0.8 km, 24 min</body>")
+        new = T.page(old)
+        self.assertIn("<b>2.3 km</b> <b>1.6</b> km, 2.3 kilometers, 0.8 km, 24 min", new)
+        self.assertEqual(new.count(T.UNITS), 1); self.assertNotIn(T.UNITS, T.page(OLD))
+        self.assertEqual(T.page(new), new)
+
 
 if __name__ == "__main__":
     unittest.main()

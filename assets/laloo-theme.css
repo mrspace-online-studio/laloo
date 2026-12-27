@@ -22,6 +22,7 @@ input,select,textarea{max-width:100%}
 ul.cl{columns:2;list-style:none;padding:0}
 ul.cl li{break-inside:avoid}ul.cl a{display:block;padding:9px 0;font-weight:600;text-decoration:none}
 .rl a{text-decoration:none}
+.rl a+span{display:block;margin-top:2px;color:#6a5560;font-size:15px}
 
 /* Etiketler: ücretsiz mor, gerisi sakin */
 .t,.tag{background:#f4eff1;color:#6a5560}

@@ -11,8 +11,11 @@ import re
 import sys
 from pathlib import Path
 
-LINK = '<link rel="stylesheet" href="/assets/laloo-theme.css?v=2">'
+LINK = '<link rel="stylesheet" href="/assets/laloo-theme.css?v=3">'
 MAPS = '<script src="/assets/laloo-maps.js?v=1" defer></script>'      # folds the map credits on phones
+UNITS = '<script src="/assets/laloo-units.js?v=1" defer></script>'    # miles or kilometres, by phone or place
+DISTANCE = re.compile(r"\d(?:</b>|</strong>)?[ \u00a0-](?:km|kilomet(?:er|re)s?|met(?:er|re)s?|m|miles?|mi)\b")
+LONG_KM = re.compile(r"(?<![\d.,])(\d{1,3}\.\d{2,3})(?=(?:</b>|</strong>)?[ \u00a0-](?:km|kilomet))")
 SKIP = {"index.html", "admin.html", "explore.css"}            # already drawn in the new look
 SKIP_DIRS = ("no-scrape/", "assets/sponsor/", "assets/fonts/")
 
@@ -59,6 +62,8 @@ def page(text):
     if LINK in text or "</head>" not in text: return text
     extra = LINK if 'name="viewport"' in text else VIEWPORT + "\n" + LINK
     if "maplibregl.Map(" in text: extra += "\n" + MAPS
+    if DISTANCE.search(text): extra += "\n" + UNITS
+    text = LONG_KM.sub(lambda m: f"{float(m.group()):.1f}", text)         # 2.304 km reads as 2.3 km
     return recolor(text).replace("</head>", extra + "\n</head>", 1)
 
 
