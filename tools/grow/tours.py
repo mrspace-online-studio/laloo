@@ -4,6 +4,7 @@ yürüyüş yolu ve süresi FOSSGIS yaya yönlendiricisinden gelir. Kaynakta olm
 import difflib, html, itertools, json, math, os, re, time, urllib.parse
 from datetime import date, datetime, timedelta, timezone
 
+from . import gate
 from .common import DATA, VOY, chunks, claim_ids, dist, entities, http, load, save, sb_all, slugify, wiki
 
 FOOT = "https://routing.openstreetmap.de/routed-foot/route/v1/driving/"
@@ -147,6 +148,7 @@ def rate(places):
         if not e: continue
         if claim_ids(e, "P576") : continue                                           # yıkılmış / kapanmış
         p["fame"] = sum(1 for k in e.get("sitelinks", {}) if k.endswith("wiki") and k != "commonswiki")
+        p["wd"] = next((v for v in claim_ids(e, "P625") if isinstance(v, dict)), None)      # bağımsız konum: kapıda karşılaştırılır
         p["kinds"] = [lab(k) for k in claim_ids(e, "P31") if isinstance(k, str) and lab(k)]
         old = out.get(p["q"])
         if not old or len(p["text"]) > len(old["text"]): out[p["q"]] = p              # aynı yer iki sayfada: uzun anlatım kalsın
@@ -257,6 +259,9 @@ def build(city, theme, all_places, helpers, sponsors, used):
     if theme == "landmarks": ps = [p for p in ps if p["fame"] >= 6]
     ps = sorted(ps, key=lambda p: -p["fame"])[:40]
     if len(ps) < 2 * MIN_DAY: return None, f"only {len(ps)} good places"
+    ps, gone = gate.places(ps, theme)                     # haritada o noktada olmayan, kapalı ya da konuya uymayan yer rotaya hiç girmez
+    for name, why in gone: print(f"    left out {name}: {why}")
+    if len(ps) < 2 * MIN_DAY: return None, f"only {len(ps)} places passed the map check"
     days, drop = [], []
     for stops in split_days(ps, 7):                       # yedi aday günden kontrolü geçen ilk üçü
         if len(days) == 3: break
@@ -289,7 +294,7 @@ def build(city, theme, all_places, helpers, sponsors, used):
         h1 = "{c}'s " + what + " in {n} days"
     name = city["name"]
     return {"slug": f"{slug}-in-{n}-days", "city": city["id"], "cityName": name, "citySlug": city["slug"], "theme": theme, "what": what, "h1": h1.format(c=name, n=n),
-            "date": date.today().isoformat(), "days": days, "sources": sorted({s["src"] for d in days for s in d["stops"] + d["cafes"]})}, ""
+            "date": date.today().isoformat(), "gate": {"date": date.today().isoformat(), "stops": sum(len(d["stops"]) for d in days), "left_out": len(gone)}, "days": days, "sources": sorted({s["src"] for d in days for s in d["stops"] + d["cafes"]})}, ""
 
 
 def city_titles(state, cities):
@@ -336,6 +341,8 @@ def grow(state, cities, slug_of, n):
             prev = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((DATA / "tours").glob(f"{c['id']}--*.json"))]
             names = {s["name"] for t in prev if t["theme"] != theme for d in t["days"] for s in d["stops"]}
             tour, why = build(dict(c, slug=slug_of(c)), theme, sights, helpers, ads, {"cafes": cafes, "names": names})
+            bad = gate.tour(tour, c) if tour else []
+            if bad: tour, why = None, "gate: " + "; ".join(bad[:3])
         except Exception as e:
             print(f"  ! {c['id']}/{theme}: {type(e).__name__} {e}"); continue        # ağ hatası: sonraki koşuda yeniden
         done[f"{c['id']}/{theme}"] = date.today().isoformat() + ("" if tour else " " + why)

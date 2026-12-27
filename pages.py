@@ -520,9 +520,8 @@ def generate(cities, places_for, root=".", now=None, stories=None):
   rpath = lambda l, slug: f"/routes/{slug}/" if l == "en" else f"/{l}/routes/{slug}/"
   # Büyüme işçisinin yazdığı 2-3 günlük turlar (tools/grow). Yalnız açık şehirlerinki yayınlanır.
   try:
-    from tools.grow import render as tour_page
-    live = {c["id"] for c in cities if c.get("active", True)}
-    tours = [t for t in tour_page.load_tours(root) if t["city"] in live]
+    from tools.grow import gate, render as tour_page
+    tours = gate.published(tour_page.load_tours(root), cities)          # son kapı: ölçüsü tutmayan tur sayfaya çıkmaz
   except Exception as ex:
     tours = []; print("tours failed:", ex)
   tour_li = lambda t: f'<li><a href="{tour_page.path(t)}">{esc(t["h1"])}</a><span>{esc(tour_page.summary(t))}</span></li>'

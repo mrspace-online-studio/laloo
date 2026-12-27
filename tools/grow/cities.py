@@ -5,6 +5,7 @@ Aday havuzu bitmez: önce ~1.000 iyi yazılmış turistik şehir, sonra 8.500 ş
 import math, os, re, time, urllib.parse
 from datetime import date, datetime, timedelta, timezone
 
+from . import gate
 from .common import (DRY, ROOT, VOY, WD, chunks, claim_ids, dist, entities, http, load, overpass, save, sb, sb_all, slugify, wiki)
 
 HALF = 0.11                 # kutu yarısı (derece enlem, ~12 km); eski 186 şehirle aynı ölçü
@@ -254,13 +255,20 @@ def open_cities(state, cities, n):
     state["queue"] = [x for x in state.get("queue", []) if x["id"] not in have]      # önceki koşu yarıda kaldıysa iki kez sayma
     room = MAX_CITIES - len(cities)
     if room <= 0: raise RuntimeError(f"city limit reached ({MAX_CITIES}); check the database size, then raise MAX_CITIES")
-    opened = []
-    for x in state.get("queue", [])[:min(n, room)]:
+    opened, left, unsure = [], [], 0
+    for x in state.get("queue", []):
+        if len(opened) >= min(n, room) or unsure >= 2: left.append(x); continue           # harita servisi kapalıysa uğraşma, sonraki koşu
+        try: bad = gate.city(x, cities + opened)
+        except Exception as e: print(f"  ! {x['name']} could not be checked, not opened: {e}"); left.append(x); unsure += 1; continue     # denetlenemeyen açılmaz
+        if bad:
+            print(f"  x {x['name']} kept off the site: {'; '.join(bad)}")
+            state.setdefault("rejected", {})[x["t"]] = [date.today().isoformat(), "gate: " + "; ".join(bad)]
+            continue
         row = {k: x[k] for k in ("id", "name", "country", "min_lat", "min_lng", "max_lat", "max_lng")}
         if not DRY: sb("cities?on_conflict=id", "POST", [dict(row, active=True)], "resolution=ignore-duplicates,return=minimal")
         opened.append(x)
         print(f"  opened {x['name']} ({x['country']})")
     if not DRY:
-        state["queue"] = state["queue"][len(opened):]
+        state["queue"] = left
         state.setdefault("opened", []).extend({"id": x["id"], "name": x["name"], "country": x["country"], "date": date.today().isoformat()} for x in opened)
     return opened

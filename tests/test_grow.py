@@ -1,8 +1,9 @@
-import sys, unittest
+import copy, io, sys, unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from tools.grow import cities as C, render, tours as T
+from tools.grow import cities as C, gate, render, tours as T
 from tools.grow.common import claim_ids, dist, slugify
 
 BOX = {"id": "old", "name": "Old", "country": "XX", "min_lat": 50.0, "max_lat": 50.22, "min_lng": 10.0, "max_lng": 10.34}
@@ -83,6 +84,91 @@ class Tours(unittest.TestCase):
     def test_ended_country_is_not_used(self):
         v = lambda i, **k: {"rank": "normal", "mainsnak": {"snaktype": "value", "datavalue": {"value": {"id": i}}}, **k}
         self.assertEqual(claim_ids({"claims": {"P17": [v("Q15180", qualifiers={"P582": []}), v("Q159")]}}, "P17"), ["Q159"])
+
+
+def sound_tour():
+    """Kapıdan geçen küçük örnek tur: günde 4 durak, ~3 km."""
+    days = []
+    for g in range(2):
+        lat = 41.90 + g * 0.02
+        ss = [{"name": f"Museum {g}{i}", "typ": "museum", "lat": lat, "lng": 12.45 + i * 0.012, "text": "A museum with a long and well known collection of paintings.", "address": "", "hours": "", "price": "", "src": "Rome"} for i in range(4)]
+        pts = [[lat, round(12.45 + k * 0.0012, 5)] for k in range(31)]
+        days.append({"km": 3.0, "min": 39, "pts": pts, "legs": [{"m": 995, "min": 13}] * 3, "wc_total": 1, "gap": 2000, "cafes": [], "ads": [], "stops": ss,
+                     "breaks": [{"kind": "public", "name": "Public restroom", "info": "Free", "lat": lat + 0.001, "lng": 12.465, "off": 110, "at": 1200}]})
+    return {"slug": "museums-in-2-days", "city": "rome", "cityName": "Rome", "citySlug": "rome", "theme": "museums", "what": "museums", "h1": "Rome's museums in 2 days", "date": "2026-12-27",
+            "gate": {"stops": 8}, "days": days, "sources": ["Rome"]}
+
+
+ROME = {"id": "rome", "name": "Rome", "country": "IT", "active": True, "min_lat": 41.79, "max_lat": 42.01, "min_lng": 12.34, "max_lng": 12.64}
+
+
+class Gate(unittest.TestCase):
+    """Bozuk tur, uydurma yer ve yanlış şehir siteye çıkamaz."""
+    def broken(self, change):
+        t = copy.deepcopy(sound_tour()); change(t)
+        bad = gate.tour(t, ROME)
+        with redirect_stdout(io.StringIO()): self.assertEqual(gate.published([t], [ROME]), [] if bad else [t])
+        return " | ".join(bad)
+
+    def test_sound_tour_passes(self):
+        self.assertEqual(gate.tour(sound_tour(), ROME), [])
+        self.assertEqual(len(gate.published([sound_tour()], [ROME])), 1)
+
+    def test_200_km_walk(self):
+        def far(t): t["days"][0]["pts"] = [[41.90 + k * 0.012, 12.45 + k * 0.012] for k in range(120)]
+        self.assertIn("too long to walk", self.broken(far))
+        self.assertIn("too long to walk", self.broken(lambda t: t["days"][1]["pts"].extend([[41.92, 12.45 + (k % 2) * 0.012] for k in range(12)])))
+
+    def test_false_numbers(self):
+        self.assertIn("the line is", self.broken(lambda t: t["days"][0].update(km=1.2)))
+        self.assertIn("between two stops", self.broken(lambda t: t["days"][0].update(legs=[{"m": 5200, "min": 65}] + t["days"][0]["legs"][1:])))
+        self.assertIn("walking time", self.broken(lambda t: t["days"][0].update(legs=[{"m": 995, "min": 1}] * 3)))
+
+    def test_stop_in_another_place(self):
+        self.assertIn("outside the city", self.broken(lambda t: t["days"][0]["stops"][2].update(lat=48.858, lng=2.294)))
+        self.assertIn("off the walk", self.broken(lambda t: t["days"][0]["stops"][2].update(lat=41.906)))
+        self.assertIn("comes twice", self.broken(lambda t: t["days"][1]["stops"][0].update(name="Museum 00")))
+
+    def test_toilet_far_from_walk(self):
+        self.assertIn("far from the walk", self.broken(lambda t: t["days"][0]["breaks"][0].update(lat=41.92)))
+        self.assertIn("no public toilet", self.broken(lambda t: t["days"][0].update(breaks=[])))
+
+    def test_unchecked_or_foreign_tour(self):
+        self.assertIn("never checked", self.broken(lambda t: t.pop("gate")))
+        self.assertIn("another city", self.broken(lambda t: t.update(city="rome2")))
+        self.assertEqual(gate.published([sound_tour()], [dict(ROME, active=False)]), [])
+
+    def test_places(self):
+        p = {"name": "Musei Capitolini", "q": "Q333906", "lat": 41.893, "lng": 12.483, "wd": {"latitude": 41.8929, "longitude": 12.4826}}
+        el = lambda **t: [{"type": "way", "center": {"lat": 41.893, "lon": 12.483}, "tags": t}]
+        self.assertEqual(gate.place(p, "museums", el(wikidata="Q333906", tourism="museum")), "")
+        self.assertEqual(gate.place(p, "museums", el(name="Capitoline Museum", **{"name:it": "Musei Capitolini"}, tourism="museum")), "")
+        self.assertIn("not on the map", gate.place(p, "museums", el(name="Bar Roma", amenity="cafe")))
+        self.assertIn("not a place to visit", gate.place(p, "museums", el(name="Musei Capitolini", shop="gift")))
+        self.assertIn("does not call it", gate.place(p, "sacred", el(wikidata="Q333906", tourism="museum")))
+        self.assertIn("closed or gone", gate.place(p, "museums", el(wikidata="Q333906", **{"disused:tourism": "museum"})))
+        self.assertIn("somewhere else", gate.place(dict(p, wd={"latitude": 45.46, "longitude": 9.19}), "museums", el(wikidata="Q333906", tourism="museum")))
+
+    def test_city(self):
+        x = {"id": "turin", "t": "Turin", "name": "Turin", "country": "IT", "min_lat": 44.96, "max_lat": 45.18, "min_lng": 7.53, "max_lng": 7.84, "toilets": 216, "center": 42}
+        ent = {"id": "Q495", "claims": {"P625": [{"rank": "normal", "mainsnak": {"snaktype": "value", "datavalue": {"value": {"latitude": 45.079, "longitude": 7.676}}}}]}}
+        node = [{"type": "node", "tags": {"place": "city", "name": "Torino", "name:en": "Turin"}}]
+        check = lambda x=x, voy=(45.07, 7.69), iso={"IT"}, nodes=node, have=[ROME]: " | ".join(gate.city_problems(x, voy, ent, iso, nodes, have))
+        self.assertEqual(check(), "")
+        self.assertIn("country", check(iso={"FR"}))
+        self.assertIn("somewhere else", check(voy=(45.9, 7.69)))
+        self.assertIn("no city with this name", check(nodes=[{"type": "node", "tags": {"place": "city", "name": "Milano"}}]))
+        self.assertIn("not enough toilets", check(x=dict(x, toilets=3)))
+        self.assertIn("already on the site", check(have=[dict(ROME, id="turin")]))
+        self.assertIn("overlaps", check(have=[dict(ROME, min_lat=45.0, max_lat=45.2, min_lng=7.6, max_lng=7.9)]))
+
+    def test_silent_map_opens_nothing(self):
+        real, C.gate.city = C.gate.city, lambda x, c: (_ for _ in ()).throw(gate.Down("no answer"))
+        state = {"queue": [{"id": str(i), "t": str(i), "name": str(i), "country": "XX"} for i in range(5)]}
+        try:
+            with redirect_stdout(io.StringIO()): self.assertEqual(C.open_cities(state, [], 5), [])
+        finally: C.gate.city = real
+        self.assertEqual(len(state["queue"]), 5)
 
 
 class Page(unittest.TestCase):
