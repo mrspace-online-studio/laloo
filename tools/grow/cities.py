@@ -244,6 +244,8 @@ def refill(state, cities):
 
 def open_cities(state, cities, n):
     """Kuyruğun başındaki n şehri açar. build.py aynı koşuda tuvaletlerini çeker ve sayfalarını yazar."""
+    have = {c["id"] for c in cities}
+    state["queue"] = [x for x in state.get("queue", []) if x["id"] not in have]      # önceki koşu yarıda kaldıysa iki kez sayma
     room = MAX_CITIES - len(cities)
     if room <= 0: raise RuntimeError(f"city limit reached ({MAX_CITIES}); check the database size, then raise MAX_CITIES")
     opened = []
