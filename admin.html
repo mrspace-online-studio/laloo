@@ -135,6 +135,8 @@
     .tbl:has(td .b) tr{padding:14px 0;border-bottom:1px solid var(--line)}
     .tbl:has(td .b) tr:has(th){display:none}
     .tbl:has(td .b) td+td{margin-top:8px}
+    .tbl:has(td .b) td[data-h]::before{content:attr(data-h) ": ";color:var(--muted)}
+    .tbl:has(td .b) td:first-child .hint{font-size:15px}
   }
   @media(prefers-reduced-motion:reduce){#rail{transition:none!important}}
 </style>
@@ -321,6 +323,11 @@ $("#openMenu").onclick = () => { $("#app").classList.add("menu"); $("#closeMenu"
 $("#closeMenu").onclick = () => { $("#app").classList.remove("menu"); $("#openMenu").focus(); };
 $("#app").addEventListener("click", e => { if (e.target === $("#app")) $("#app").classList.remove("menu"); });
 addEventListener("keydown", e => { if (e.key === "Escape") $("#app").classList.remove("menu"); });
+// Telefonda tablo alt alta durur: her sayının başına sütun adı gelsin
+new MutationObserver(() => document.querySelectorAll("#main .tbl table").forEach(t => {
+  const heads = [...t.querySelectorAll("th")].map(h => h.textContent.trim());
+  t.querySelectorAll("tr").forEach(r => [...r.children].forEach((c, i) => { if (i && c.tagName === "TD" && heads[i] && !c.dataset.h) c.dataset.h = heads[i]; }));
+})).observe($("#main"), { childList:true, subtree:true });
 const mark = t => { tabNow = t; document.querySelectorAll("nav button").forEach(b => { const on = b.dataset.t === t; b.classList.toggle("on", on); on ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"); }); };
 async function tab(t){
   mark(t);
@@ -399,7 +406,7 @@ async function stats(){
     </div>
     <h2>İşletmeler</h2>
     <div class="tbl"><table><tr><th>İşletme</th><th>Şehir</th><th>Gördü</th><th>Tıkladı</th><th>Oran</th><th>Rota</th><th>Kod</th></tr>
-      ${bizs.map(b => `<tr><td>${esc(b.name)}</td><td>${esc(b.city)}</td><td>${b.views}</td><td>${b.clicks}</td><td>${b.click_pct ?? 0}%</td><td>${b.routes}</td><td>${b.codes}</td></tr>`).join("") || `<tr><td colspan="7">Henüz veri yok</td></tr>`}
+      ${bizs.map(b => `<tr><td>${esc(b.name)}</td><td>${esc(cityName(b.city))}</td><td>${b.views}</td><td>${b.clicks}</td><td>${b.click_pct ?? 0}%</td><td>${b.routes}</td><td>${b.codes}</td></tr>`).join("") || `<tr><td colspan="7">Henüz veri yok</td></tr>`}
     </table></div>
     <h2>Nereden geliyorlar</h2>
     <div class="tbl"><table><tr><th>Kaynak</th><th>Ziyaretçi</th><th>Ziyaret</th></tr>
@@ -408,7 +415,7 @@ async function stats(){
     <p class="hint">İpucu: afiş ve sticker'lardaki QR'ı laloo.org/?ref=qr, Instagram linkini laloo.org/?ref=instagram yaparsan burada ayrı görünür.</p>
     <h2>Şehirler</h2>
     <div class="tbl"><table><tr><th>Şehir</th><th>Ziyaretçi</th><th>İşletme tıklaması</th></tr>
-      ${cs.map(x => `<tr><td>${esc(x.city || "diğer")}</td><td>${x.visitors}</td><td>${x.business_clicks}</td></tr>`).join("") || `<tr><td colspan="3">Henüz veri yok</td></tr>`}
+      ${cs.map(x => `<tr><td>${esc(x.city ? cityName(x.city) : "diğer")}</td><td>${x.visitors}</td><td>${x.business_clicks}</td></tr>`).join("") || `<tr><td colspan="3">Henüz veri yok</td></tr>`}
     </table></div>
     <h2>Günlük</h2>
     <div class="tbl"><table><tr><th>Gün</th><th>Ziyaretçi</th><th>Ziyaret</th><th>İşletme tıklaması</th></tr>
@@ -443,7 +450,7 @@ async function tips(edit){
     </form>` : ""}
     <p class="hint">${list.length} yer</p>
     <div class="tbl" style="margin-top:10px"><table><tr><th>Ad</th><th>Şehir</th><th>Ücret</th><th>Durum</th><th></th></tr>
-      ${list.map(t => `<tr class="${t.active ? "" : "off"}"><td><b>${esc(t.name)}</b><br><span class="hint">${esc(t.area)}</span></td><td>${esc(t.city)}</td><td>${esc(t.fee)}</td>
+      ${list.map(t => `<tr class="${t.active ? "" : "off"}"><td><b>${esc(t.name)}</b><br><span class="hint">${esc(t.area)}</span></td><td>${esc(cityName(t.city))}</td><td>${esc(t.fee)}</td>
         <td>${t.active ? `<span class="pill ok">Yayında</span>` : t.lat == null ? `<span class="pill">Koordinat bekliyor</span>` : `<span class="pill bad">Gizli</span>`}</td>
         <td class="row"><button class="b" data-ed="${t.id}">Düzenle</button>
           ${t.lat != null ? `<button class="b" data-tg="${t.id}">${t.active ? "Gizle" : "Yayına al"}</button>` : ""}
@@ -529,7 +536,7 @@ async function biz(edit){
       <p class="hint w">Kurallar: bedava paket 60 günde, ücretli paket 180 günde bir sticker fotoğrafıyla onaylanmazsa haritadan kendiliğinden düşer. Fotoğraf gelince "Sticker onaylandı"ya bas.</p>
     </form>` : ""}
     <div class="tbl"><table><tr><th>İşletme</th><th>Paket</th><th>Sticker</th><th></th></tr>
-      ${rows.map(b => `<tr class="${b.active ? "" : "off"}"><td><b>${esc(b.name)}</b><br><span class="hint">${CATS[b.category] ? CATS[b.category] + " · " : ""}${esc(b.city)} · ${esc(b.address)}</span></td>
+      ${rows.map(b => `<tr class="${b.active ? "" : "off"}"><td><b>${esc(b.name)}</b><br><span class="hint">${CATS[b.category] ? CATS[b.category] + " · " : ""}${esc(cityName(b.city))} · ${esc(b.address)}</span></td>
         <td>${esc(b.plan)}${b.plan_price_usd ? ` · $${b.plan_price_usd}` : ""}${b.paid_until ? `<br><span class="hint">bitiş ${b.paid_until}</span>` : ""}</td>
         <td>${stickerInfo(b)}${b.last_verified ? `<br><span class="hint">son ${b.last_verified}</span>` : ""}</td>
         <td class="row"><button class="b" data-ok="${b.id}">Sticker onaylandı</button><button class="b" data-ed="${b.id}">Düzenle</button>
@@ -594,7 +601,7 @@ async function sugg(){
     <h2>Ziyaretçi önerileri</h2>
     <p class="hint">Sitedeki "Tuvalet ekle" formundan gelenler. Onayla'ya basarsan yıldızlı yer formu dolu gelir, son kontrolü sen yaparsın.</p>
     <div class="tbl"><table><tr><th>Öneri</th><th></th></tr>
-      ${list.map(s => `<tr><td><b>${esc(s.name)}</b><br><span class="hint">${esc(s.city)} · ${esc(s.address)}${s.lat != null ? ` · <a href="https://www.openstreetmap.org/?mlat=${s.lat}&mlon=${s.lng}#map=18/${s.lat}/${s.lng}" target="_blank" rel="noopener">haritada gör</a>` : ""}</span><br>${esc(s.note)}<br><span class="hint">${s.created_at.slice(0, 10)}</span>
+      ${list.map(s => `<tr><td><b>${esc(s.name)}</b><br><span class="hint">${esc(cityName(s.city))} · ${esc(s.address)}${s.lat != null ? ` · <a href="https://www.openstreetmap.org/?mlat=${s.lat}&mlon=${s.lng}#map=18/${s.lat}/${s.lng}" target="_blank" rel="noopener">haritada gör</a>` : ""}</span><br>${esc(s.note)}<br><span class="hint">${s.created_at.slice(0, 10)}</span>
         ${(s.photos || []).length ? `<div class="row" style="margin-top:6px">${s.photos.map(ph => `<a href="${phUrl(ph.path)}" target="_blank" rel="noopener"><img src="${phUrl(ph.path)}" style="width:84px;height:84px;object-fit:cover;border-radius:8px;display:block" loading="lazy"></a>`).join("")}</div>` : `<br><span class="pill bad">fotoğraf yok</span>`}</td>
         <td class="row"><button class="b p" data-ap="${s.id}">Onayla</button><button class="b r" data-rj="${s.id}">Reddet</button></td></tr>`).join("") || `<tr><td colspan="2">Bekleyen öneri yok</td></tr>`}
     </table></div>`;
@@ -627,7 +634,7 @@ async function reddit(){
     <p class="hint">Her sabah şehir subreddit'lerinden toplanır. Gönderiyi aç, gerçekten yardımcı bir cevap yaz, Laloo'yu "kendi yaptığım ücretsiz harita" diye açıkça belirt, reklam gibi durmasın. Sonra "Cevapladım" de.</p>
     <p class="hint">${list.length} gönderi</p>
     <div class="tbl" style="margin-top:10px"><table><tr><th>Gönderi</th><th></th></tr>
-      ${list.map(s => `<tr><td><b>${esc(s.name)}</b><br><span class="hint">${esc(s.note)} · ${esc(s.city)} · ${s.created_at.slice(0, 10)}</span></td>
+      ${list.map(s => `<tr><td><b>${esc(s.name)}</b><br><span class="hint">${esc(s.note)} · ${esc(cityName(s.city))} · ${s.created_at.slice(0, 10)}</span></td>
         <td class="row"><a class="b p" href="${esc(s.url)}" target="_blank" rel="noopener">Aç</a><button class="b" data-done="${s.id}">Cevapladım</button><button class="b r" data-rj="${s.id}">Geç</button></td></tr>`).join("") || `<tr><td colspan="2">Bekleyen gönderi yok</td></tr>`}
     </table></div>`;
   document.querySelectorAll("[data-done]").forEach(b => b.onclick = async () => { await db(`suggestions?id=eq.${b.dataset.done}`, "PATCH", { status:"approved" }); toast("Güzel, işaretlendi"); reddit(); });
@@ -776,7 +783,7 @@ async function muni(){
       <div class="row w"><button class="b p">Profil oluştur</button></div>
     </form>
     <div class="tbl"><table><tr><th>Profil</th><th>Tuvalet</th><th>Durum</th><th></th></tr>
-      ${list.map(m => `<tr><td><b>${esc(m.name)}</b><br><span class="hint">${esc(m.city)} · @${esc(m.email_domain)}</span></td>
+      ${list.map(m => `<tr><td><b>${esc(m.name)}</b><br><span class="hint">${esc(cityName(m.city))} · @${esc(m.email_domain)}</span></td>
         <td>${n[m.id] || 0}</td>
         <td>${m.status === "claimed" ? `<span class="pill ok">Sahiplenildi</span><br><span class="hint">${(m.claimed_at || "").slice(0, 10)}</span>` : m.status === "closed" ? `<span class="pill bad">Kapalı</span>` : `<span class="pill">Bekliyor</span>`}</td>
         <td><div class="row">
