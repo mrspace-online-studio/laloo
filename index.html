@@ -11,7 +11,7 @@ if (/access_token=|error_description=/.test(location.hash)) location.replace("/a
 <title>LALOO · Find a bathroom anywhere</title>
 <meta name="description" content="Find the nearest bathroom anywhere: public restrooms, cafés and local tips on one map. No app to download.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#fefef8">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Laloo">
@@ -21,148 +21,13 @@ if (/access_token=|error_description=/.test(location.hash)) location.replace("/a
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css">
-<style>
-  html,body{margin:0;height:100%}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
-  header{
-    background:#fefef8;color:#10223d;border-bottom:1px solid #e6e1d4;
-    padding:calc(env(safe-area-inset-top,0px) + 8px) 14px 8px;
-    display:flex;align-items:center;justify-content:space-between;gap:10px;
-  }
-  header h1{margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px;line-height:1}
-  header h1 img{height:34px;width:auto;display:block}
-  header h1 span{font-size:11.5px;font-weight:600;letter-spacing:.02em;color:#10223d;opacity:.75;padding-left:2px;max-width:58vw;line-height:1.2}
-  #locate{
-    flex:none;background:#1c4fa0;color:#fff;border:0;border-radius:8px;
-    font:inherit;font-weight:700;font-size:14px;padding:9px 12px;cursor:pointer;
-  }
-  .bar{display:flex;gap:6px;padding:8px 10px;background:#eef3fa;border-bottom:1px solid #d3dae3;overflow-x:auto;scrollbar-width:none}
-  .bar::-webkit-scrollbar{display:none}
-  .bar button{
-    flex:1 0 auto;white-space:nowrap;border:1px solid #c5d0de;background:#fff;color:#10223d;border-radius:18px;
-    font:inherit;font-size:13px;padding:6px 8px;cursor:pointer;
-  }
-  .bar button.on{background:#1c4fa0;color:#fff;border-color:#1c4fa0}
-  #map{flex:1;min-height:0}
-  #msg{
-    position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 200px);transform:translateX(-50%);
-    background:#fff;color:#10223d;padding:8px 14px;border-radius:20px;font-size:14px;cursor:pointer;
-    box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:1000;white-space:nowrap;display:none;
-  }
-  #contact{
-    position:absolute;left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);z-index:1000;
-    background:#1c4fa0;color:#fff;text-decoration:none;font-size:13px;font-weight:700;
-    padding:9px 12px;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.3);
-  }
-  #install{
-    position:absolute;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 74px);z-index:1100;
-    background:#fff;color:#10223d;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.28);
-    padding:12px 14px;display:none;align-items:center;gap:10px;max-width:460px;margin:0 auto;font-size:14px;
-  }
-  #install img{width:40px;height:40px;border-radius:9px;flex:none}
-  #install div{flex:1;line-height:1.35}
-  #install b{display:block}
-  #install button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:8px 12px;cursor:pointer}
-  #install .add{background:#1c4fa0;color:#fff}
-  #install .x{background:none;color:#6b7688;padding:6px}
-  .search{position:relative;padding:6px 10px 2px;background:#eef3fa}
-  .search input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;border:1px solid #c5d0de;border-radius:20px;padding:8px 14px;background:#fff;color:#10223d;outline:none}
-  .search input:focus{border-color:#1c4fa0;box-shadow:0 0 0 3px rgba(28,79,160,.15)}
-  #qres{position:absolute;left:10px;right:10px;top:calc(100% + 2px);z-index:1500;background:#fff;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.2);overflow:hidden}
-  #qres button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #eef1f5;background:#fff;padding:10px 14px;font:inherit;color:#10223d;cursor:pointer}
-  #qres button:last-child{border-bottom:0}
-  #qres button:active,#qres button:hover{background:#f3f6fb}
-  #qres small{display:block;color:#6b7688;font-size:12px}
-  #qres .none{padding:12px 14px;color:#6b7688}
-  .sheet{position:fixed;inset:0;background:rgba(16,34,61,.45);z-index:2000;display:none;align-items:flex-end;justify-content:center}
-  .sheet.on{display:flex}
-  .sheet .card{background:#fff;width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom,0px) + 16px);max-height:88vh;overflow:auto;color:#10223d}
-  .sheet h3{margin:0 0 12px;font-size:18px}
-  .sheet p{margin:0 0 14px;line-height:1.5;font-size:14px}
-  .sheet label{display:block;font-size:13px;font-weight:600;margin-bottom:10px}
-  .sheet input[type=text],.sheet textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:inherit;font-size:16px;border:1px solid #c5d0de;border-radius:10px;padding:9px}
-  .sheet textarea{min-height:70px;resize:vertical}
-  .sheet .chk{display:flex;align-items:center;gap:8px;font-weight:500}
-  .sheet .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-  .sheet .btns{display:flex;gap:8px;margin-top:6px}
-  .sheet .btns button{font:inherit;font-weight:700;border-radius:10px;padding:10px 14px;cursor:pointer;border:1px solid #c5d0de;background:#fff;color:#10223d}
-  .sheet .btns .go{background:#1c4fa0;border-color:#1c4fa0;color:#fff;flex:1}
-  .sheet .adlink{display:block;margin-top:14px;font-size:13px;color:#1c4fa0}
-  .sheet .done{font-weight:600;color:#1b7a3a}
-  .tip b{display:block;margin-bottom:2px}
-  .tip .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 6px;border-radius:8px;margin:2px 4px 4px 0;background:#e8f0fb;color:#1c4fa0}
-  .tip .tag.free{background:#e3f6e8;color:#1b7a3a}
-  .tip .tag.cust{background:#fff4df;color:#8a5a00}
-  .tag.shut{display:inline-block;font-size:11px;font-weight:700;padding:2px 6px;border-radius:8px;margin:2px 4px 4px 0;background:#fde8e8;color:#b3261e}
-  .tag.verif{display:inline-block;font-size:11px;font-weight:700;padding:2px 6px;border-radius:8px;margin:2px 4px 4px 0;background:#e3f6e8;color:#1b7a3a}
-  .shutnote{margin:2px 0 6px;font-size:12px;color:#b3261e}
-  .loo.shut{opacity:.45;filter:grayscale(1)}
-  .tip p{margin:4px 0 6px}
-  .ad b{display:block;margin-bottom:2px}
-  .ad .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 6px;border-radius:8px;margin:2px 4px 4px 0;background:#fde8e8;color:#b01c1c}
-  .ad p{margin:4px 0 6px}
-  .ad .code{display:block;width:100%;text-align:left;font:inherit;font-size:13px;cursor:pointer;background:#fff;margin:6px 0;padding:6px 8px;border:1px dashed #e02424;border-radius:6px;font-weight:700;color:#b01c1c}
-  .ad a{margin-right:10px}
-  .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-  .acts button,.acts a{font:inherit;font-size:12px;font-weight:700;border-radius:14px;padding:5px 9px;cursor:pointer;text-decoration:none;border:1px solid #c5d0de;background:#fff;color:#10223d}
-  .acts .go{background:#1c4fa0;color:#fff;border-color:#1c4fa0}
-  .loo.water{font-size:15px;line-height:20px;opacity:.9}
-  .loo{font-size:22px;line-height:26px;text-align:center;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
-  .rv{margin:6px 0 2px;font-size:13px}
-  .rv .avg{font-weight:700;color:#10223d}
-  .rv .avg i{font-style:normal;color:#f39a1e}
-  .rv q{display:block;margin:4px 0 0;color:#10223d;quotes:"“" "”"}
-  .rv small{color:#6b7688}
-  .rv .fl{border:0;background:none;color:#6b7688;font:inherit;font-size:11px;padding:0 0 0 4px;cursor:pointer;text-decoration:underline}
-  .st small{display:block;color:#6b7688;font-size:12px;margin:1px 0 4px}
-  .st i{display:block;margin:4px 0 6px}
-  a.early{
-    display:block;background:#fff;color:#10223d;text-decoration:none;font:700 12px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    padding:7px 10px;border-radius:14px;box-shadow:0 1px 5px rgba(0,0,0,.3);max-width:62vw;
-  }
-  .phs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
-  .phs div{position:relative;width:64px;height:64px;border-radius:8px;overflow:hidden;background:#eef3fa}
-  .phs img{width:100%;height:100%;object-fit:cover;display:block}
-  .phs button{position:absolute;top:2px;right:2px;border:0;border-radius:50%;width:20px;height:20px;background:rgba(16,34,61,.75);color:#fff;font-size:11px;cursor:pointer;padding:0}
-  .sheet .phadd{display:inline-block;font-size:13px;font-weight:700;border:1px dashed #1c4fa0;color:#1c4fa0;border-radius:10px;padding:8px 12px;cursor:pointer;margin-top:4px}
-  .sheet .phadd input{display:none}
-  .sheet .hint{display:block;font-weight:400;color:#6b7688;font-size:12px;margin-top:2px}
-</style>
-<link rel="stylesheet" href="explore.css?v=8">
+<link rel="stylesheet" href="explore.css?v=9">
 <style id="dd-sponsor-css">
-  /* Damn Denim sponsorship: açılış/geçiş ekranı, kayan üst şerit, liste kartı. Hepsi bu blokta; kaldırmak için bu blok + body'deki dd- parçaları silinir. */
+  /* Damn Denim sponsorship: açılış/geçiş ekranı. Kayan alt yazı ve liste satırı explore.css içindeki .dd-strip ve .dd-card. */
   @font-face{font-family:"DD Slab";src:url("assets/sponsor/fonts/arvo-denim.woff2") format("woff2");font-weight:700;font-display:swap}
   .dd-cal{font-style:italic;color:#F2C14E;background:linear-gradient(180deg,#FFE7A3 0%,#F2C14E 55%,#D99A2B 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-right:.1em}
   .dd-dn{display:inline-block;font-family:"DD Slab",Rockwell,"Roboto Slab",Georgia,serif;font-weight:700;font-style:normal;letter-spacing:.02em;color:#F4EEE2;line-height:1.05;padding:0 .12em;border-top:1.5px dashed #D64A28;border-bottom:1.5px dashed #D64A28;text-shadow:0 0 8px rgba(255,170,110,.55)}
-  .dd-strip{position:relative;z-index:1090;flex:0 0 auto;display:block;height:54px;overflow:hidden;background:#1B2B45 linear-gradient(90deg,#16233a 0%,#24395C 50%,#16233a 100%);color:#F4EEE2;text-decoration:none;font:750 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.06em}
-  .dd-strip::before,.dd-strip::after{content:"";position:absolute;z-index:2;left:8px;right:8px;height:2px;background:repeating-linear-gradient(90deg,#D64A28 0 9px,transparent 9px 15px);pointer-events:none}
-  .dd-strip::before{top:4px}.dd-strip::after{bottom:4px}
-  .dd-strip-track{display:flex;width:max-content;height:100%;align-items:center;animation:dd-marquee 30s linear infinite;will-change:transform}
-  .dd-strip:hover .dd-strip-track,.dd-strip:focus-visible .dd-strip-track{animation-play-state:paused}
-  .dd-strip-set{display:flex;flex:none;align-items:center;gap:18px;padding-right:18px;white-space:nowrap}
-  .dd-strip-set i{font-style:normal;color:#D64A28;font-size:18px}
-  .dd-strip-set b{font-weight:800}
-  .dd-strip-laloo{display:block;height:30px;width:auto;padding:3px 8px;border-radius:9px;background:#fefef8}
-  .dd-strip-dd{display:block;height:42px;width:auto;filter:drop-shadow(0 0 7px rgba(255,170,110,.45))}
-  .dd-strip-cta{padding:7px 12px;border-radius:999px;background:#D64A28;color:#fff;font-weight:750}
-  .dd-strip:focus-visible{outline:3px solid #F4EEE2;outline-offset:-5px}
-  @keyframes dd-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
-  @media (max-width:767px){.dd-strip{height:50px;font-size:13.5px}.dd-strip-dd{height:38px}.dd-strip-laloo{height:28px}.dd-strip-track{animation-duration:26s}}
 
-  .dd-card{position:relative;display:flex;align-items:center;gap:10px;min-height:118px;margin:0 0 10px;padding:14px 14px 14px 16px;border-radius:15px;background:#16233a;color:#F4EEE2;text-decoration:none;overflow:hidden;isolation:isolate;contain:content}
-  .dd-card-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:30% 40%}
-  .dd-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,22,38,.95) 0%,rgba(18,30,52,.88) 55%,rgba(18,30,52,.55) 100%)}
-  .dd-card::after{content:"";position:absolute;inset:5px;border:1.5px dashed rgba(214,74,40,.8);border-radius:11px;pointer-events:none}
-  .dd-card-body{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:7px}
-  .dd-card-label{font:700 10.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.16em;opacity:.8}
-  .dd-rot{display:grid;width:100%}
-  .dd-rot>span{grid-area:1/1;opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s ease;font:800 16px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.03em}
-  html:not([data-dd-rot]) .dd-rot>span:nth-child(1),html[data-dd-rot="0"] .dd-rot>span:nth-child(1),html[data-dd-rot="1"] .dd-rot>span:nth-child(2),html[data-dd-rot="2"] .dd-rot>span:nth-child(3),html[data-dd-rot="3"] .dd-rot>span:nth-child(4){opacity:1;transform:none;transition-delay:.3s}
-  .dd-card-link{display:inline-flex;letter-spacing:.05em;padding:7px 11px;border-radius:999px;background:#D64A28;color:#fff;font:700 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  .dd-card-logo{flex:none;display:block;width:auto;height:84px;filter:drop-shadow(0 0 10px rgba(255,170,110,.5))}
-  .dd-card:hover .dd-card-link{background:#b93b1d}
-  .dd-card:focus-visible{outline:3px solid var(--blue,#1c4fa0);outline-offset:2px}
-  @media (max-width:359px){.dd-card-logo{height:64px}.dd-rot>span{font-size:14px}}
 
   .dd-splash{position:fixed;inset:0;z-index:5000;background:#fefef8;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .38s ease}
   .dd-splash.is-out{opacity:0;pointer-events:none}
@@ -232,7 +97,7 @@ if (/access_token=|error_description=/.test(location.hash)) location.replace("/a
   @keyframes dd-pop{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:none}}
   @keyframes dd-zoomin{0%{opacity:0;transform:scale(3.2)}55%{opacity:1}100%{opacity:1;transform:none}}
   @keyframes dd-shine{to{left:130%}}
-  @media (prefers-reduced-motion:reduce){.dd-scene,.dd-splash{transition:opacity .2s linear}.dd-scene-denim,.dd-splash.is-denim .dd-scene-laloo{transform:none}.dd-scene-laloo img,.dd-scene-laloo p{animation:none}.dd-aura,.dd-aura::before,.dd-aura::after,.dd-scene-laloo::before{animation:none}.dd-strip-track{animation:none}.dd-rot>span{transform:none;transition:opacity .2s linear}}
+  @media (prefers-reduced-motion:reduce){.dd-scene,.dd-splash{transition:opacity .2s linear}.dd-scene-denim,.dd-splash.is-denim .dd-scene-laloo{transform:none}.dd-scene-laloo img,.dd-scene-laloo p{animation:none}.dd-aura,.dd-aura::before,.dd-aura::after,.dd-scene-laloo::before{animation:none}}
 </style>
 </head>
 <body>
@@ -277,42 +142,73 @@ if (/access_token=|error_description=/.test(location.hash)) location.replace("/a
 </script>
 <a class="skip-link" href="#place-list" data-i="skip_results">Skip to places</a>
 <header class="app-header">
-  <h1><img src="logo-header.png" alt="LALOO"><span data-i="tag">Find a bathroom anywhere</span></h1>
-  <nav class="header-nav" aria-label="Laloo"><a href="/cities/" data-i="nav_cities">Cities</a><a href="/routes/" data-i="nav_routes">Loo Routes</a><a href="/stories/" data-i="nav_stories">Stories</a><a href="/about/" data-i="nav_about">About</a></nav>
-  <a class="account-link" href="/account.html" data-i="my_laloo">My Laloo</a>
+  <h1><img src="logo-header.png" alt="LALOO" width="434" height="120"><span class="vh" data-i="tag">Find a bathroom anywhere</span></h1>
+  <button id="locate" type="button" data-ic="loc"><span data-i="find_near_short">Near me</span></button>
+  <button id="saved-button" type="button" aria-pressed="false" data-ic="save" data-l="view_saved" aria-label="Saved"></button>
+  <button id="menu-button" type="button" aria-haspopup="dialog" data-ic="menu" data-l="menu_btn" aria-label="Menu"></button>
 </header>
-<a class="dd-strip" lang="en" href="https://damndenim.us/" target="_blank" rel="sponsored noopener" aria-label="Sponsored by Damn Denim, the California jeans house shipping worldwide. Opens damndenim.us in a new tab"><span class="dd-strip-track" aria-hidden="true"><span class="dd-strip-set"><img class="dd-strip-laloo" src="logo-header.png" alt="" width="434" height="120" decoding="async"><span>FINDING BATHROOMS IN <b>180+ CITIES</b> WORLDWIDE</span><i>✦</i><span>SPONSORED BY</span><img class="dd-strip-dd" src="assets/sponsor/damn-denim-logo.webp" alt="" width="360" height="234" decoding="async"><span><span class="dd-cal">CALIFORNIA'S</span> JEANS HOUSE, <b>SHIPPING WORLDWIDE</b></span><i>✦</i><span>LOOKING FOR JEANS? GREAT PRICES AT</span><span class="dd-strip-cta">DAMNDENIM.US ↗</span><i>✦</i></span><span class="dd-strip-set"><img class="dd-strip-laloo" src="logo-header.png" alt="" width="434" height="120" decoding="async"><span>FINDING BATHROOMS IN <b>180+ CITIES</b> WORLDWIDE</span><i>✦</i><span>SPONSORED BY</span><img class="dd-strip-dd" src="assets/sponsor/damn-denim-logo.webp" alt="" width="360" height="234" decoding="async"><span><span class="dd-cal">CALIFORNIA'S</span> JEANS HOUSE, <b>SHIPPING WORLDWIDE</b></span><i>✦</i><span>LOOKING FOR JEANS? GREAT PRICES AT</span><span class="dd-strip-cta">DAMNDENIM.US ↗</span><i>✦</i></span></span></a>
+<div class="tools">
+  <div class="search" data-ic="search"><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" data-ph="search_ph" aria-label="Search a city or place" aria-controls="qres"><button id="q-clear" type="button" data-ic="x" data-l="close" aria-label="Close" hidden></button></div>
+  <nav class="bar" aria-label="Place types">
+    <button type="button" data-f="all" class="on" aria-pressed="true" data-i="all">All</button>
+    <button type="button" data-f="public" aria-pressed="false" data-i="pub">Public</button>
+    <button type="button" data-f="cafe" aria-pressed="false" data-i="cafe">Cafés</button>
+    <button type="button" data-f="tip" aria-pressed="false" data-i="tips">Tips</button>
+    <button type="button" data-f="water" aria-pressed="false" data-i="water_short">Water</button>
+  </nav>
+  <div class="mode-line" hidden><strong id="mode-title"></strong><button id="surprise" type="button" data-i="surprise">Surprise me</button><button id="mode-close" type="button" data-ic="x" data-l="close" aria-label="Close"></button></div>
+  <div id="qres" hidden></div>
+</div>
 <main class="workspace">
-  <aside class="explorer is-collapsed" aria-label="Places">
-    <button id="panel-handle" class="panel-handle" type="button" aria-expanded="false" aria-controls="place-list" aria-label="Expand places"><span class="handle-grip" aria-hidden="true"></span><span class="handle-label">Drag up</span><span class="handle-chevron" aria-hidden="true">⌃</span></button>
-    <div class="explorer-top">
-      <div class="search"><span class="search-symbol" aria-hidden="true">⌕</span><input id="q" type="search" enterkeyhint="search" autocomplete="off" data-ph="search_ph" aria-label="Search a city or place"><div id="qres" hidden></div></div>
-      <button id="locate"><span class="locate-symbol" aria-hidden="true">◎</span><span class="locate-long" data-i="find_near">Find a bathroom near me</span><span class="locate-short" data-i="find_near_short">Near me</span></button>
-    </div>
-    <div class="view-tabs" role="tablist" aria-label="Places">
-      <button id="tab-nearby" type="button" role="tab" aria-selected="true" aria-controls="place-list" data-view="nearby" class="active" data-i="view_nearby">Nearby</button>
-      <button id="tab-discover" type="button" role="tab" aria-selected="false" aria-controls="place-list" tabindex="-1" data-view="discover" data-i="view_discover">Explore</button>
-      <button id="tab-saved" type="button" role="tab" aria-selected="false" aria-controls="place-list" tabindex="-1" data-view="saved"><span data-i="view_saved">Saved</span><span id="saved-count">0</span></button>
-    </div>
-    <div class="bar" aria-label="Place types">
-      <button type="button" data-f="all" class="on" aria-pressed="true" data-i="all">All</button>
-      <button type="button" data-f="public" aria-pressed="false" data-i="pub">Public</button>
-      <button type="button" data-f="cafe" aria-pressed="false" data-i="cafe">Cafés</button>
-      <button type="button" data-f="tip" aria-pressed="false" data-i="tips">Tips</button>
-      <button type="button" data-f="water" aria-pressed="false" data-i="water_short">Water</button>
-    </div>
-    <div class="list-heading"><div><h3 id="list-title" data-i="stops_title">Stops around you</h3><p id="list-caption"></p></div><button id="panel-toggle" type="button" aria-expanded="true" aria-controls="place-list" aria-label="Collapse places">⌄</button></div>
-    <div id="place-list" class="place-list" role="tabpanel" aria-labelledby="tab-nearby" tabindex="0"><div class="list-loading" data-i="loading">Loading…</div></div>
-    <div class="explorer-footer"><a id="contact" href="#" data-i="contact">Add a bathroom</a><a href="/stories/" data-i="share_short">Share a story</a></div>
-  </aside>
   <section class="map-stage" aria-label="Map">
     <div id="map"></div>
-    <div class="map-context"><span class="context-symbol" aria-hidden="true">◎</span><div><strong id="area-label" data-i="map_area">Around the map center</strong><span id="area-caption" data-i="map_hint">Move the map. Find your next stop.</span></div></div>
-    <div class="map-actions"><button id="surprise" type="button" hidden><span aria-hidden="true">✦</span> <span data-i="surprise">Surprise me</span></button><button id="map-locate" type="button" aria-label="Go to my location">◎</button></div>
     <div id="msg" role="status" aria-live="polite"></div>
-    <div class="map-legend"><span><i class="legend-dot" data-map-icon="toilet" aria-hidden="true"></i><span data-i="legend_bath">Bathrooms</span></span><span><i class="legend-dot water" data-map-icon="drop" aria-hidden="true"></i><span data-i="water_short">Water</span></span><span><i class="legend-dot story" data-map-icon="sparkle" aria-hidden="true"></i><span data-i="legend_tips">Tips & stories</span></span></div>
+    <button id="list-button" class="list-button" type="button" data-ic="list"><span data-i="list_btn">List</span></button>
+  </section>
+  <section class="explorer" aria-label="Places">
+    <div id="scroller">
+      <div class="lead">
+        <div class="lead-bar">
+          <button id="handle" type="button" aria-expanded="false" aria-controls="place-list"><span></span></button>
+          <button id="prev" type="button" data-ic="left" data-l="prev_btn" aria-label="Previous"></button>
+          <button id="next" type="button" data-ic="right" data-l="next_btn" aria-label="Next"></button>
+          <button id="bookmark" type="button" data-ic="save" aria-pressed="false" aria-label="Save place"></button>
+        </div>
+        <div class="lead-top" aria-live="polite"><h2 id="lead-name"></h2><b id="distance"></b></div>
+        <svg id="ruler" aria-hidden="true"></svg>
+        <div class="lead-details" id="lead-details"></div>
+        <p class="lead-note" id="lead-note"></p>
+        <div class="lead-go"><a id="go" target="_blank" rel="noopener" data-ic="go"><span></span></a><button id="lead-code" type="button" hidden><span></span></button><button id="lead-reset" type="button" hidden></button></div>
+      </div>
+      <div class="lead-more" id="lead-more"></div>
+      <div id="place-list" class="place-list" tabindex="-1"></div>
+    </div>
+    <button id="map-button" class="map-button" type="button" data-ic="map"><span data-i="map_btn">Map</span></button>
   </section>
 </main>
+<button id="city-line" class="city-line" type="button" data-ic="translate"><b></b><span></span></button>
+<a class="dd-strip" lang="en" href="https://damndenim.us/" target="_blank" rel="sponsored noopener" aria-label="Sponsored by Damn Denim, the California jeans house shipping worldwide. Opens damndenim.us in a new tab"><span class="dd-strip-track" aria-hidden="true"><span class="dd-strip-set"><span>Bathrooms in 180+ cities</span><i></i><span>Sponsored by</span><img class="dd-strip-dd" src="assets/sponsor/damn-denim-logo.webp" alt="" width="360" height="234" decoding="async"><span>California's jeans house</span><i></i><span>Shipping worldwide</span><i></i><span>damndenim.us</span><i></i></span><span class="dd-strip-set"><span>Bathrooms in 180+ cities</span><i></i><span>Sponsored by</span><img class="dd-strip-dd" src="assets/sponsor/damn-denim-logo.webp" alt="" width="360" height="234" decoding="async"><span>California's jeans house</span><i></i><span>Shipping worldwide</span><i></i><span>damndenim.us</span><i></i></span></span></a>
+<dialog id="menu" aria-labelledby="menu-title">
+  <div class="modal-head"><h2 id="menu-title" data-i="menu_btn">Menu</h2><button type="button" data-ic="x" data-l="close" data-shut aria-label="Close"></button></div>
+  <ul class="menu-list">
+    <li><button type="button" id="menu-explore" data-i="view_discover">Explore</button></li>
+    <li><a href="/cities/" data-i="nav_cities">Cities</a></li>
+    <li><a href="/routes/" data-i="nav_routes">Loo Routes</a></li>
+    <li><a href="/stories/" data-i="nav_stories">Stories</a></li>
+    <li class="sep"><button type="button" id="contact" data-i="contact">Add a bathroom</button></li>
+    <li><a href="/stories/" data-i="share_short">Share a story</a></li>
+    <li><a href="/account.html" data-i="my_laloo">My Laloo</a></li>
+    <li id="menu-early" hidden><a data-i="early"></a></li>
+    <li class="sep quiet"><a href="/about/" data-i="nav_about">About</a></li>
+    <li class="quiet"><a href="/business.html" data-i="ad">Own a business nearby? Advertise on Laloo</a></li>
+    <li class="quiet"><a href="https://www.trustpilot.com/review/laloo.org" target="_blank" rel="noopener" onclick="track('review_click')" data-i="rev">Reviews</a></li>
+    <li class="quiet"><button type="button" id="menu-privacy" data-i="privacy">Privacy</button></li>
+  </ul>
+</dialog>
+<dialog id="phrase" aria-labelledby="phrase-title">
+  <div class="modal-head"><h2 id="phrase-title"></h2><button type="button" data-ic="x" data-l="close" data-shut aria-label="Close"></button></div>
+  <p class="phrase"></p><p class="phrase-own"></p>
+</dialog>
 <div id="install"><img src="icon-192.png" alt=""><div><b data-i="inst_t">Add Laloo to your home screen</b><span id="insttxt" data-i="inst_s">One tap to the nearest bathroom. No app store.</span></div><button class="add" id="instbtn" data-i="inst_add">Add</button><button class="x" id="instx" aria-label="Close">✕</button></div>
 <div class="sheet" id="addsheet"><div class="card">
   <h3 data-i="add_t">Add a bathroom</h3>
@@ -378,13 +274,31 @@ const EXPLORE_TEXT = {
 Object.assign(EXPLORE_TEXT.en,{sheet_up:"Drag up",sheet_down:"Drag down",group_places:"{n} nearby places",open_group:"Choose a place"});
 Object.assign(EXPLORE_TEXT.tr,{sheet_up:"Yukarı çek",sheet_down:"Aşağı çek",group_places:"{n} yakın yer",open_group:"Bir yer seç"});
 Object.entries(EXPLORE_TEXT).forEach(([lang, words]) => Object.assign(TXT[lang], words));
+// Ana sayfadaki kısa yazılar, her dilde. Eksik olan İngilizceye düşer.
+const HOME_TEXT = {
+ en:{list_btn:"List",map_btn:"Map",menu_btn:"Menu",prev_btn:"Previous",next_btn:"Next",near_free:"Nearest free restroom",near_first:"Nearest",near_next:"Next nearest",near_center:"Nearest to the map center",ask_loo:"Where is the restroom?"},
+ tr:{list_btn:"Liste",map_btn:"Harita",menu_btn:"Menü",prev_btn:"Önceki",next_btn:"Sonraki",near_free:"En yakın ücretsiz tuvalet",near_first:"En yakın",near_next:"Sıradaki en yakın",near_center:"Harita ortasına en yakın",ask_loo:"Tuvalet nerede?"},
+ es:{list_btn:"Lista",map_btn:"Mapa",menu_btn:"Menú",prev_btn:"Anterior",next_btn:"Siguiente",near_free:"Baño gratis más cercano",near_first:"El más cercano",near_next:"El siguiente",near_center:"Más cerca del centro del mapa",ask_loo:"¿Dónde está el baño?",walk_place:"Cómo llegar",view_saved:"Guardados",view_discover:"Explorar",water_short:"Agua",nav_cities:"Ciudades",nav_routes:"Rutas",nav_stories:"Historias",nav_about:"Acerca de",my_laloo:"Mi Laloo",share_short:"Comparte una historia",save_place:"Guardar",unsave_place:"Quitar de guardados",more_places:"Ver más",all_places:"Ver todos",from_you:"desde ti, en línea recta",from_center:"desde el centro del mapa, en línea recta",empty_near:"No hay nada en esta zona del mapa.",empty_near_body:"Mueve el mapa o elige otro tipo de lugar.",access_unknown:"Acceso sin confirmar",check_access:"Comprueba el acceso y el horario antes de ir.",group_places:"{n} lugares cerca",open_group:"Elige un lugar"},
+ fr:{list_btn:"Liste",map_btn:"Carte",menu_btn:"Menu",prev_btn:"Précédent",next_btn:"Suivant",near_free:"Toilettes gratuites les plus proches",near_first:"Le plus proche",near_next:"Le suivant",near_center:"Le plus proche du centre de la carte",ask_loo:"Où sont les toilettes ?",walk_place:"Itinéraire",view_saved:"Enregistrés",view_discover:"Explorer",water_short:"Eau",nav_cities:"Villes",nav_routes:"Itinéraires",nav_stories:"Histoires",nav_about:"À propos",my_laloo:"Mon Laloo",share_short:"Partager une histoire",save_place:"Enregistrer",unsave_place:"Retirer",more_places:"Voir plus",all_places:"Tout afficher",from_you:"depuis vous, à vol d'oiseau",from_center:"depuis le centre de la carte, à vol d'oiseau",empty_near:"Rien sur cette partie de la carte.",empty_near_body:"Déplacez la carte ou choisissez un autre type de lieu.",access_unknown:"Accès non confirmé",check_access:"Vérifiez l'accès et les horaires avant d'y aller.",group_places:"{n} lieux à côté",open_group:"Choisissez un lieu"},
+ de:{list_btn:"Liste",map_btn:"Karte",menu_btn:"Menü",prev_btn:"Zurück",next_btn:"Weiter",near_free:"Nächste kostenlose Toilette",near_first:"Am nächsten",near_next:"Die nächste danach",near_center:"Am nächsten zur Kartenmitte",ask_loo:"Wo ist die Toilette?",walk_place:"Route",view_saved:"Gespeichert",view_discover:"Entdecken",water_short:"Wasser",nav_cities:"Städte",nav_routes:"Routen",nav_stories:"Geschichten",nav_about:"Über uns",my_laloo:"Mein Laloo",share_short:"Geschichte teilen",save_place:"Speichern",unsave_place:"Entfernen",more_places:"Mehr anzeigen",all_places:"Alle anzeigen",from_you:"von dir, Luftlinie",from_center:"von der Kartenmitte, Luftlinie",empty_near:"Hier ist auf der Karte nichts eingetragen.",empty_near_body:"Verschiebe die Karte oder wähle eine andere Art.",access_unknown:"Zugang nicht bestätigt",check_access:"Prüfe Zugang und Öffnungszeiten, bevor du losgehst.",group_places:"{n} Orte in der Nähe",open_group:"Ort auswählen"},
+ it:{list_btn:"Elenco",map_btn:"Mappa",menu_btn:"Menu",prev_btn:"Precedente",next_btn:"Successivo",near_free:"Bagno gratuito più vicino",near_first:"Il più vicino",near_next:"Il successivo",near_center:"Più vicino al centro della mappa",ask_loo:"Dov'è il bagno?",walk_place:"Indicazioni",view_saved:"Salvati",view_discover:"Esplora",water_short:"Acqua",nav_cities:"Città",nav_routes:"Percorsi",nav_stories:"Storie",nav_about:"Chi siamo",my_laloo:"Il mio Laloo",share_short:"Racconta una storia",save_place:"Salva",unsave_place:"Rimuovi",more_places:"Mostra altri",all_places:"Mostra tutti",from_you:"da te, in linea d'aria",from_center:"dal centro della mappa, in linea d'aria",empty_near:"Niente in questa parte della mappa.",empty_near_body:"Sposta la mappa o scegli un altro tipo di posto.",access_unknown:"Accesso da verificare",check_access:"Controlla accesso e orari prima di andare.",group_places:"{n} posti vicini",open_group:"Scegli un posto"},
+ pt:{list_btn:"Lista",map_btn:"Mapa",menu_btn:"Menu",prev_btn:"Anterior",next_btn:"Próximo",near_free:"Banheiro grátis mais perto",near_first:"O mais perto",near_next:"O seguinte",near_center:"Mais perto do centro do mapa",ask_loo:"Onde fica o banheiro?",walk_place:"Como chegar",view_saved:"Salvos",view_discover:"Explorar",water_short:"Água",nav_cities:"Cidades",nav_routes:"Roteiros",nav_stories:"Histórias",nav_about:"Sobre",my_laloo:"Meu Laloo",share_short:"Compartilhe uma história",save_place:"Salvar",unsave_place:"Remover",more_places:"Mostrar mais",all_places:"Mostrar todos",from_you:"de você, em linha reta",from_center:"do centro do mapa, em linha reta",empty_near:"Nada nesta parte do mapa.",empty_near_body:"Mova o mapa ou escolha outro tipo de lugar.",access_unknown:"Acesso não confirmado",check_access:"Confira o acesso e o horário antes de ir.",group_places:"{n} lugares por perto",open_group:"Escolha um lugar"},
+ nl:{list_btn:"Lijst",map_btn:"Kaart",menu_btn:"Menu",prev_btn:"Vorige",next_btn:"Volgende",near_free:"Dichtstbijzijnde gratis wc",near_first:"Dichtstbij",near_next:"Daarna het dichtst",near_center:"Dichtst bij het midden van de kaart",ask_loo:"Waar is het toilet?",walk_place:"Route",view_saved:"Bewaard",view_discover:"Ontdekken",water_short:"Water",nav_cities:"Steden",nav_routes:"Routes",nav_stories:"Verhalen",nav_about:"Over ons",my_laloo:"Mijn Laloo",share_short:"Deel een verhaal",save_place:"Bewaren",unsave_place:"Verwijderen",more_places:"Meer tonen",all_places:"Alles tonen",from_you:"vanaf jou, hemelsbreed",from_center:"vanaf het midden van de kaart, hemelsbreed",empty_near:"Niets op dit deel van de kaart.",empty_near_body:"Verschuif de kaart of kies een ander soort plek.",access_unknown:"Toegang niet bevestigd",check_access:"Controleer toegang en openingstijden voor je gaat.",group_places:"{n} plekken dichtbij",open_group:"Kies een plek"},
+ pl:{list_btn:"Lista",map_btn:"Mapa",menu_btn:"Menu",prev_btn:"Poprzednie",next_btn:"Następne",near_free:"Najbliższa darmowa toaleta",near_first:"Najbliżej",near_next:"Następne najbliżej",near_center:"Najbliżej środka mapy",ask_loo:"Gdzie jest toaleta?",walk_place:"Trasa",view_saved:"Zapisane",view_discover:"Odkrywaj",water_short:"Woda",nav_cities:"Miasta",nav_routes:"Trasy",nav_stories:"Historie",nav_about:"O nas",my_laloo:"Mój Laloo",share_short:"Podziel się historią",save_place:"Zapisz",unsave_place:"Usuń z zapisanych",more_places:"Pokaż więcej",all_places:"Pokaż wszystkie",from_you:"od ciebie, w linii prostej",from_center:"od środka mapy, w linii prostej",empty_near:"Nic na tej części mapy.",empty_near_body:"Przesuń mapę albo wybierz inny rodzaj miejsca.",access_unknown:"Dostęp niepotwierdzony",check_access:"Sprawdź dostęp i godziny przed wyjściem.",group_places:"Miejsca w pobliżu: {n}",open_group:"Wybierz miejsce"},
+ ru:{list_btn:"Список",map_btn:"Карта",menu_btn:"Меню",prev_btn:"Назад",next_btn:"Далее",near_free:"Ближайший бесплатный туалет",near_first:"Ближе всего",near_next:"Следующий",near_center:"Ближе всего к центру карты",ask_loo:"Где туалет?",walk_place:"Маршрут",view_saved:"Сохранённые",view_discover:"Обзор",water_short:"Вода",nav_cities:"Города",nav_routes:"Маршруты",nav_stories:"Истории",nav_about:"О нас",my_laloo:"Мой Laloo",share_short:"Поделиться историей",save_place:"Сохранить",unsave_place:"Убрать",more_places:"Показать ещё",all_places:"Показать все",from_you:"от вас, по прямой",from_center:"от центра карты, по прямой",empty_near:"В этой части карты ничего нет.",empty_near_body:"Сдвиньте карту или выберите другой тип мест.",access_unknown:"Доступ не подтверждён",check_access:"Перед выходом проверьте доступ и часы работы.",group_places:"Мест рядом: {n}",open_group:"Выберите место"},
+ zh:{list_btn:"列表",map_btn:"地图",menu_btn:"菜单",prev_btn:"上一个",next_btn:"下一个",near_free:"最近的免费厕所",near_first:"最近",near_next:"下一个最近",near_center:"离地图中心最近",ask_loo:"洗手间在哪里？",walk_place:"路线",view_saved:"已保存",view_discover:"探索",water_short:"饮水",nav_cities:"城市",nav_routes:"路线",nav_stories:"故事",nav_about:"关于",my_laloo:"我的 Laloo",share_short:"分享故事",save_place:"保存",unsave_place:"取消保存",more_places:"显示更多",all_places:"显示全部",from_you:"距你的直线距离",from_center:"距地图中心的直线距离",empty_near:"地图这一带没有地点。",empty_near_body:"移动地图，或选择其他类型。",access_unknown:"开放情况未确认",check_access:"出发前请确认是否开放及开放时间。",group_places:"附近 {n} 个地点",open_group:"选择一个地点"},
+ ja:{list_btn:"リスト",map_btn:"地図",menu_btn:"メニュー",prev_btn:"前へ",next_btn:"次へ",near_free:"いちばん近い無料トイレ",near_first:"いちばん近い",near_next:"次に近い",near_center:"地図の中心にいちばん近い",ask_loo:"トイレはどこですか？",walk_place:"行き方",view_saved:"保存済み",view_discover:"見つける",water_short:"水",nav_cities:"都市",nav_routes:"ルート",nav_stories:"ストーリー",nav_about:"Laloo について",my_laloo:"マイ Laloo",share_short:"ストーリーを投稿",save_place:"保存する",unsave_place:"保存を解除",more_places:"もっと見る",all_places:"すべて表示",from_you:"現在地からの直線距離",from_center:"地図の中心からの直線距離",empty_near:"この範囲には見つかりません。",empty_near_body:"地図を動かすか、別の種類を選んでください。",access_unknown:"利用条件は未確認",check_access:"行く前に利用条件と時間を確認してください。",group_places:"近くに {n} か所",open_group:"場所を選ぶ"}
+};
+Object.entries(HOME_TEXT).forEach(([lang, words]) => Object.assign(TXT[lang], words));
 const LANG = ((navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"])
   .map(l => String(l).toLowerCase().split("-")[0]).find(l => TXT[l])) || "en";
 const tx = k => (TXT[LANG][k] ?? TXT.en[k] ?? k);
+// Yazının başındaki emojiyi atar: yeni görünümde simgeler çizgi, yazılar sade
+const tp = k => tx(k).replace(/^[^\p{L}\p{N}¿¡«"]+/u, "");
+Object.values(TXT).forEach(w => { w.find_near_short ??= String(w.near).replace(/^[^\p{L}]+/u, ""); });
 document.documentElement.lang = LANG;
-document.querySelectorAll("[data-i]").forEach(el => el.textContent = tx(el.dataset.i));
-document.querySelectorAll("[data-ph]").forEach(el => el.placeholder = tx(el.dataset.ph));
-document.querySelectorAll(".bar button").forEach(el => el.textContent = el.textContent.replace(/^(?:🚻|☕|⭐)\s*/u,""));
+document.querySelectorAll("[data-i]").forEach(el => el.textContent = tp(el.dataset.i));
+document.querySelectorAll("[data-ph]").forEach(el => el.placeholder = tp(el.dataset.ph));
 // OSM'den gelen İngilizce bilgi parçalarını çevir (saatler olduğu gibi kalır)
 const trInfo = s => String(s || "").split(", ").map(p =>
   p === "Free" ? tx("Free") : p === "Paid" ? tx("Paid") : p === "Customers only" ? tx("custOnly") : p === "Bottle refill" ? tx("refill") : p === "Seasonal" ? tx("seasonal") : p).join(", ")
@@ -422,13 +336,26 @@ const MAP_ICONS = {"toilet":"<svg class=\"laloo-symbol\" aria-hidden=\"true\" fo
 const iconSvg = name => MAP_ICONS[name] || MAP_ICONS.storefront;
 const SHOP_ICONS = { vintage:"dress", clothing:"t-shirt", tailor:"scissors", market:"basket", fruit:"carrot", cafe:"coffee", food:"fork-knife", beauty:"hair-dryer", art:"palette" };
 const shopSymbol = shop => iconSvg(SHOP_ICONS[shop.category] || "storefront");
-document.querySelectorAll("[data-map-icon]").forEach(el => el.innerHTML = iconSvg(el.dataset.mapIcon));
+// ================= SİMGELER =================
+const LINES = {
+  loc:"M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 2v3m0 14v3M2 12h3m14 0h3M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
+  save:"M5.5 21V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v16L12 16.5Z", menu:"M3 6h18M3 12h18M3 18h18",
+  search:"M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0ZM15.5 15.5 21 21", x:"M6 6l12 12M6 18 18 6",
+  list:"M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1", go:"M3 10 21 3l-7 18-3-8Z", left:"m15 6-6 6 6 6", right:"m9 6 6 6-6 6",
+  clock:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2", free:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6",
+  map:"m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15M15 6v15", translate:"M2 5h12M8 2v3M12 5Q11 14 3 17M5 9q2 4 6 6M12 21l5-12 5 12M14 17h6",
+  book:"M4 5q4-2 8 1 4-3 8-1v14q-4-2-8 1-4-3-8-1ZM12 6v14",
+  wc:"M6 4a1 1 0 1 1-2 0 1 1 0 1 1 2 0M2 13V9a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4M4 12v9m2-9v9M12 3v18M20 4a1 1 0 1 1-2 0 1 1 0 1 1 2 0M18 8h2l2.5 8h-7ZM18.3 16v5m1.4-5v5"
+};
+const line = (name, size = 21) => `<svg class="ic" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${LINES[name]}"/></svg>`;
+document.querySelectorAll("[data-ic]").forEach(el => el.insertAdjacentHTML("afterbegin", line(el.dataset.ic)));
+document.querySelectorAll("[data-l]").forEach(el => el.setAttribute("aria-label", tp(el.dataset.l)));
 
 const msg = document.getElementById("msg");
 function say(t){ msg.textContent = t; msg.style.display = t ? "block" : "none"; }
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 
-const map = L.map("map", { zoomControl:false }).setView([33.9850, -118.4695], 15);
+const map = L.map("map", { zoomControl:false }).setView([20, 10], 2);
 // Harita görünümü: OpenFreeMap vektör haritası (ücretsiz, anahtarsız). WebGL yoksa klasik OSM.
 const MAP_ATTR = '© <a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>';
 function hasWebGL(){ try{ const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); }catch(e){ return false; } }
@@ -444,7 +371,7 @@ if (window.maplibregl && L.maplibreGL && hasWebGL()){
 } else rasterBase();
 const layer = L.layerGroup().addTo(map);
 L.control.zoom({ position:"bottomright" }).addTo(map);
-// The mobile sheet controller keeps attribution above the visible part of the panel.
+map.attributionControl.setPrefix(false);
 
 let cities = [], tips = [], shops = [], toilets = [], storyPins = [];
 let filter = "all", me = null, myLL = null, centered = false;
@@ -455,19 +382,26 @@ const tiles = new Set(), seenShops = new Set();
 // Device-local collections and a shared card/pin model.
 let viewMode = "nearby", selectedKey = null, dataReady = false, listLimit = 40, areaLoading = 0, lastSurprise = null, walkingGuides = [], locationWatch = null, pendingRoute = null;
 let selectedShopId = null;
-let savedPlaces = [], storageAvailable = true, activePlaces = [], markerIndex = new Map();
+let savedPlaces = [], storageAvailable = true, activePlaces = [];
 try { savedPlaces = JSON.parse(localStorage.getItem("laloo_saved_places") || "[]").filter(p => p && Number.isFinite(p.lat) && Number.isFinite(p.lng)).slice(0, 100); }
 catch (e) { savedPlaces = []; storageAvailable = false; }
 const placeKey = p => `${p.kind || "tip"}:${p.lat.toFixed(6)}:${p.lng.toFixed(6)}:${p.sid || ""}`;
 const isSaved = p => savedPlaces.some(s => placeKey(s) === placeKey(p));
-const symbolFor = p => iconSvg(({public:"toilet", cafe:"coffee", water:"drop", story:"book-open", tip:"sparkle"})[p.kind] || "sparkle");
-// The Leaflet root owns geographic positioning; only the inner face changes size.
+const symbolFor = p => p.kind === "public" ? line("wc", 19) : iconSvg(({cafe:"coffee", water:"drop", story:"book-open", tip:"sparkle"})[p.kind] || "sparkle");
+// Pinler: her türün kendi biçimi var, renk sakin gri, seçilen mor. Hepsinin ucu aşağıda.
+const PIN_SHAPE = {
+  public:"M8 1H34Q41 1 41 8V32Q41 39 34 39H28L21 48 14 39H8Q1 39 1 32V8Q1 1 8 1Z",
+  tip:"M21 48C17 42 1 30 1 20a20 19 0 0 1 40 0C41 30 25 42 21 48Z",
+  water:"M21 48 3 24Q-1 19 4 14L16 3Q21-1 26 3L38 14Q43 19 39 24Z",
+  cafe:"M21 48 2 31V12L13 2H29L40 12V31Z"
+};
 function mapIcon(symbol, kind, {selected=false, closed=false, count=0}={}){
-  const clustered=count>1, width=clustered ? 56 : 44;
+  const w=selected ? 46 : 36, h=selected ? 54 : 42;
+  const shape=selected && kind !== "water" ? PIN_SHAPE.public : PIN_SHAPE[kind] || (kind === "story" ? PIN_SHAPE.tip : PIN_SHAPE.public);
   return L.divIcon({
-    html:`<span class="pin-stem" aria-hidden="true"></span><span class="pin-face"><span class="pin-symbol">${symbol}${clustered ? `<span class="pin-count">${count>99 ? "99+" : count}</span>` : ""}</span>${closed ? `<span class="pin-status">${iconSvg("prohibit")}</span>` : ""}</span><span class="pin-foot" aria-hidden="true"></span>`,
-    className:`laloo-pin ${kind}${clustered ? " cluster" : ""}${selected ? " selected" : ""}${closed ? " is-closed" : ""}`,
-    iconSize:[width,48], iconAnchor:[width/2,43], popupAnchor:[0,-38], tooltipAnchor:[0,-38]
+    html:`<svg class="pin-body" viewBox="-1 -1 44 51" aria-hidden="true"><path fill="currentColor" stroke="#fff" stroke-width="2.7" d="${shape}"/></svg><span class="pin-symbol">${symbol}</span>${count>1 ? `<span class="pin-count">${count>99 ? "99+" : count}</span>` : ""}`,
+    className:`laloo-pin ${kind}${selected ? " selected" : ""}${closed ? " is-closed" : ""}`,
+    iconSize:[w,h], iconAnchor:[w/2,h-2], popupAnchor:[0,-h+4], tooltipAnchor:[0,-h+4]
   });
 }
 function labelMarker(marker, label, selected=false){
@@ -483,7 +417,7 @@ function labelMarker(marker, label, selected=false){
   marker.bindTooltip(esc(label),{direction:"top",className:"pin-tooltip",opacity:1});
   return marker;
 }
-const kindLabel = p => p.kind === "public" ? tx("pubRest") : p.kind === "cafe" ? tx("cafe").replace(/^☕\s*/, "") : p.kind === "water" ? tx("water") : p.kind === "story" ? tx("story_label") : tx("tips").replace(/^⭐\s*/, "");
+const kindLabel = p => p.kind === "public" ? tp("pubRest") : p.kind === "cafe" ? tp("cafe") : p.kind === "water" ? tp("water") : p.kind === "story" ? tp("story_label") : tp("tips");
 function allKnownPlaces(){
   const byKey = new Map();
   [...savedPlaces, ...toilets, ...tips.map(p => ({...p, kind:"tip"})), ...storyPins.map(p => ({...p, kind:"story"}))].forEach(p => {
@@ -491,16 +425,21 @@ function allKnownPlaces(){
   });
   return [...byKey.values()];
 }
-function placesInView(){
-  const bounds = map.getBounds(), origin = myLL || map.getCenter();
+// Mesafe nereden ölçülür: kişi bu şehirdeyse kendisinden, değilse haritanın ortasından.
+let origin = map.getCenter(), quietMove = false, quietTimer = 0;
+const isHere = () => !!myLL && map.distance(myLL, map.getCenter()) < 30000;
+const refPoint = () => isHere() ? L.latLng(myLL) : origin;
+const metersTo = p => map.distance(refPoint(), [p.lat, p.lng]);
+const distText = m => m < 1000 ? `${Math.max(10, Math.round(m/10)*10)} m` : `${(m/1000).toFixed(m < 10000 ? 1 : 0)} km`;
+function placesAround(){
+  const bounds = map.getBounds().pad(1);
   return allKnownPlaces().filter(p => {
     if (viewMode === "saved") { if (!isSaved(p)) return false; }
     else if (!bounds.contains([p.lat, p.lng])) return false;
     if (viewMode === "nearby" && p.kind === "story") return false;
     if (viewMode === "discover" && !["story","tip","water","cafe"].includes(p.kind)) return false;
-    if (filter !== "all" && p.kind !== filter) return false;
-    return true;
-  }).sort((a,b) => (a.status === "closed") - (b.status === "closed") || (viewMode === "nearby" && filter === "all" ? (a.kind === "water") - (b.kind === "water") : 0) || map.distance(origin,[a.lat,a.lng]) - map.distance(origin,[b.lat,b.lng]));
+    return filter === "all" || p.kind === filter;
+  }).map(p => ({p, m:metersTo(p)})).sort((a,b) => (a.p.status === "closed") - (b.p.status === "closed") || a.m - b.m).map(x => x.p);
 }
 function accessTag(p){
   if (p.fee) return tx(p.fee);
@@ -508,109 +447,189 @@ function accessTag(p){
   if (/Customers only|Ask inside/i.test(info)) return tx("custOnly");
   if (/(?:^|, )Free(?:,|$)/.test(info)) return tx("Free");
   if (/(?:^|, )Paid(?:,|$)/.test(info)) return tx("Paid");
-  return p.kind === "story" ? "" : tx("access_unknown");
+  return p.kind === "story" || p.kind === "water" ? "" : tx("access_unknown");
 }
-function popupFor(p){
-  if (p.kind === "tip") return tipPopup(p);
-  if (p.kind === "story") return storyPopup(p);
-  return `<div class="tip"><b>${esc(trName(p.name))}</b>${stateTags(p)}<p>${esc(trInfo(p.info))}</p>${rvHtml(p)}${actsHtml(p.lat,p.lng,p.id,null,rateBtn(p))}</div>`;
+const own = p => (p.i18n && p.i18n[LANG]) || {};
+const hoursOf = p => p.kind === "tip" ? own(p).hours || p.hours || "" :
+  trInfo(String(p.info || "").split(", ").filter(x => x && !/^(Free|Paid|Customers only|Ask inside|usually for customers)$/.test(x)).join(", "));
+const isFree = p => ["public","tip"].includes(p.kind) && p.status !== "closed" && accessTag(p) === tx("Free");
+// Kartta duran yer: en yakın ücretsiz tuvalet. Ücretsiz olan epey uzaksa en yakındaki.
+function firstPlace(){
+  const near = activePlaces.find(p => filter !== "all" || p.kind !== "water") || activePlaces[0];
+  const free = viewMode === "nearby" && activePlaces.find(isFree);
+  return free && metersTo(free) <= metersTo(near) + 300 ? free : near;
 }
-function mapPadding(){
-  const mobile=matchMedia("(max-width: 767px)").matches;
-  const bottom=mobile ? Math.ceil(targetPanelHeight())+18 : 24;
-  return {paddingTopLeft:mobile ? [16,16] : [24,88],paddingBottomRight:[mobile ? 16 : 24,bottom]};
+let lead = null;               // {p, shop, index}: kartta görünen yer
+function findLead(){
+  const s = selectedShopId && shops.findIndex(x => x.id === selectedShopId);
+  if (selectedShopId && s >= 0) return {p:shops[s], shop:true, index:s};
+  const p = activePlaces.find(x => placeKey(x) === selectedKey) || firstPlace();
+  return p ? {p, shop:false} : null;
 }
-function popupOptions(maxWidth=300){
-  const padding=mapPadding();
-  return {maxWidth:Math.max(200,Math.min(maxWidth,map.getSize().x-88)),lalooMaxWidth:maxWidth,offset:[0,-38],maxHeight:Math.min(360,Math.max(90,map.getSize().y-padding.paddingTopLeft[1]-padding.paddingBottomRight[1]-70)),autoPanPaddingTopLeft:padding.paddingTopLeft,autoPanPaddingBottomRight:padding.paddingBottomRight};
+const isLead = r => !!lead && lead.shop === r.shop && (r.shop ? lead.p.id === r.p.id : placeKey(lead.p) === placeKey(r.p));
+
+const $ = id => document.getElementById(id);
+const stage = document.querySelector(".workspace"), mapStage = document.querySelector(".map-stage"), sheet = document.querySelector(".explorer");
+const scroller = $("scroller"), handle = $("handle"), listBox = $("place-list"), moreBox = $("lead-more");
+const mobile = matchMedia("(max-width: 899px)"), reduced = matchMedia("(prefers-reduced-motion: reduce)");
+
+function drawRuler(){
+  const ruler = $("ruler"), w = ruler.clientWidth, mid = ruler.clientHeight/2;
+  if (!lead || !w){ ruler.innerHTML = ""; return; }
+  const m = metersTo(lead.p), near = activePlaces.filter(p => !isLead({p, shop:false})).slice(0,9).map(metersTo), max = Math.max(m, ...near, 1);
+  const x = v => (5 + v*(w-12)/max).toFixed(1);
+  ruler.innerHTML = `<path stroke="#f7bd87" stroke-width="1.5" d="M5 ${mid}H${w-7}"/><path stroke="currentColor" stroke-width="2" d="M5 ${mid-4}v8"/>` +
+    near.map(v => `<circle cx="${x(v)}" cy="${mid}" r="3.5" fill="#fff" stroke="currentColor" stroke-width="1.7"/>`).join("") +
+    `<circle cx="${x(m)}" cy="${mid}" r="5.5" fill="currentColor" stroke="#fff" stroke-width="1.5"/>`;
 }
-let activeMapPopup=null;
-map.on("popupopen",e=>{activeMapPopup=e.popup;});
-map.on("popupclose",e=>{if(activeMapPopup === e.popup)activeMapPopup=null;});
-map.on("resize",()=>requestAnimationFrame(()=>{
-  if(!activeMapPopup?.isOpen())return;
-  Object.assign(activeMapPopup.options,popupOptions(activeMapPopup.options.lalooMaxWidth || activeMapPopup.options.maxWidth));
-  activeMapPopup.update();
-}));
-function focusPlace(p, keyboard = false){
-  if (matchMedia("(max-width: 767px)").matches) setPanelCollapsed(true);
-  selectedShopId = null;
-  selectedKey = placeKey(p);
-  const index=activePlaces.findIndex(x=>placeKey(x)===selectedKey);if(index>=listLimit)listLimit=Math.ceil((index+1)/40)*40;
-  if (!map.getBounds().contains([p.lat,p.lng]) || map.getZoom() < 14) map.setView([p.lat,p.lng], Math.max(15,map.getZoom()), { animate:!keyboard && !matchMedia("(prefers-reduced-motion: reduce)").matches });
-  draw();
-  placeClick(p);
-  const popup=L.popup(popupOptions()).setLatLng([p.lat,p.lng]).setContent(popupFor(p)).openOn(map);
-  if (keyboard) popup.getElement()?.querySelector(".leaflet-popup-close-button")?.focus();
-  document.querySelectorAll(".place-card").forEach(c => c.classList.toggle("selected", c.dataset.key === selectedKey));
+function setName(text){
+  const el = $("lead-name");
+  el.textContent = text; el.className = text.length > 26 ? "xlong" : text.length > 16 ? "long" : "";
+}
+function drawLead(){
+  const label = handle.querySelector("span"), go = $("go"), code = $("lead-code"), reset = $("lead-reset");
+  $("prev").disabled = $("next").disabled = activePlaces.length < 2;
+  $("bookmark").disabled = !lead || lead.shop;
+  if (!lead){
+    const loading = (!dataReady || areaLoading > 0) && viewMode !== "saved", far = map.getZoom() < 13 && viewMode !== "saved";
+    const k = viewMode === "saved" ? "empty_saved" : viewMode === "discover" ? "empty_discover" : "empty_near";
+    label.textContent = loading ? tp("loading") : "";
+    setName(loading ? tp("loadingB") : far ? tp("zoom") : tp(k)); $("distance").textContent = "";
+    $("lead-details").innerHTML = ""; $("lead-note").textContent = loading || far ? "" : tp(k + "_body"); $("ruler").innerHTML = "";
+    go.hidden = code.hidden = true; reset.hidden = loading; reset.textContent = far ? tp("find_near") : tp("all_places");
+    reset.onclick = far ? nearMe : () => { setViewMode("nearby"); };
+    moreBox.innerHTML = ""; moreBox.dataset.key = "";
+    $("bookmark").setAttribute("aria-pressed","false");
+    return;
+  }
+  const {p, shop, index} = lead, story = p.kind === "story" && !shop, first = !shop && placeKey(p) === placeKey(firstPlace());
+  label.textContent = shop ? tp("local") : viewMode === "saved" ? tp("view_saved") : story ? tp("story_label") :
+    !first ? tp("near_next") : !isHere() ? tp("near_center") : isFree(p) ? tp("near_free") : tp("near_first");
+  setName(shop ? p.name : trName(p.name)); $("distance").textContent = distText(metersTo(p));
+  const access = shop ? "" : accessTag(p), hours = shop ? p.hours : story ? "" : hoursOf(p), closed = p.status === "closed";
+  $("lead-details").innerHTML = (closed ? `<span class="access shut">${esc(tx("closed"))}</span>` :
+      access ? `<span class="access${isFree(p) ? " free" : ""}">${isFree(p) ? line("free",19) : ""}${esc(access)}</span>` : `<span class="access">${esc(shop ? tp("local") : kindLabel(p))}</span>`) +
+    (hours ? `<span>${line("clock",18)} ${esc(hours)}</span>` : "");
+  const note = shop ? p.blurb || "" : story ? p.title : closed && p.status_note ? p.status_note : p.kind === "tip" ? own(p).info || p.info || "" :
+    /Ask inside/.test(p.info || "") ? tx("askInside") : "";
+  const where = isHere() ? tx("from_you") : tx("from_center");
+  $("lead-note").textContent = note || (kindLabel(p) === $("lead-name").textContent ? "" : kindLabel(p) + " · ") + where;
+  go.hidden = false; reset.hidden = true;
+  go.querySelector("span").textContent = story ? tp("readStory") : tp("walk_place");
+  go.querySelector("path").setAttribute("d", LINES[story ? "book" : "go"]);
+  go.querySelector(".ic").style.fill = story ? "none" : "";
+  if (story){ go.href = `/stories/?s=${encodeURIComponent(p.sid)}&ref=map`; go.removeAttribute("target"); go.onclick = null; }
+  else { go.href = dirLink(p.lat, p.lng); go.target = "_blank"; go.onclick = () => { track("route", { target:shop ? null : p.id, biz:shop ? p.id : null }); setTimeout(nudge, 8000); }; }
+  code.hidden = !(shop && p.promo_code);
+  if (!code.hidden){ code.querySelector("span").textContent = p.promo_code; code.setAttribute("aria-label", `${tp("code")} ${p.promo_code}`); code.onclick = () => copyCode(index); }
+  const on = !shop && isSaved(p);
+  $("bookmark").setAttribute("aria-pressed", on); $("bookmark").setAttribute("aria-label", tp(on ? "unsave_place" : "save_place"));
+  drawRuler(); drawMore(note, hours, where);
+}
+// Kart yukarı çekilince görünen ikinci satırlar: uzun not, puanlar, haritada yol, web sitesi
+function drawMore(note, hours, where){
+  const {p, shop} = lead, key = shop ? "shop:" + p.id : placeKey(p), web = shop && /^https?:\/\//.test(p.website || "") ? p.website : "";
+  if (moreBox.dataset.key === key) return;
+  moreBox.dataset.key = key;
+  moreBox.innerHTML = (note && note.length > 80 ? `<p>${esc(note)}</p>` : "") + (hours && hours.length > 22 ? `<p>${esc(hours)}</p>` : "") +
+    (p.verified ? `<p class="verif">${esc(tx("verif"))}</p>` : "") + (shop && p.address ? `<p>${esc(p.address)}</p>` : "") +
+    (typeof p.id === "number" && !shop ? `<div class="rv" data-rv="${p.id}"></div>` : "") +
+    `<div class="acts"><button type="button" data-route>${esc(tp("route"))}</button>` +
+    (typeof p.id === "number" && !shop ? `<a href="/rate/?p=${p.id}&ref=map" data-rate>${esc(tp("rate"))}</a>` : "") +
+    (web ? `<a href="${esc(web)}" target="_blank" rel="noopener" data-web>${esc(tp("web"))}</a>` : "") + `</div>`;
+  moreBox.querySelector("[data-route]").onclick = () => route(p.lat, p.lng, shop ? null : p.id ?? null, shop ? p.id : null);
+  const rate = moreBox.querySelector("[data-rate]"), site = moreBox.querySelector("[data-web]");
+  if (rate) rate.onclick = () => track("rate_click", { place:p.id });
+  if (site) site.onclick = () => track("website", { biz:p.id });
+  moreBox.querySelectorAll("[data-rv]").forEach(fillReviews);
+}
+// Damn Denim sponsor satırı: listede 3. yerden sonra, sonra her 20 yerde bir.
+const DD_CARD = `<a class="dd-card" lang="en" href="https://damndenim.us/" target="_blank" rel="sponsored noopener"><img src="assets/sponsor/damn-denim-logo.webp" alt="Damn Denim" width="360" height="234" loading="lazy" decoding="async"><span>California's jeans house, shipping worldwide<small>Sponsored · damndenim.us</small></span></a>`;
+function drawRows(){
+  const others = activePlaces.filter(p => !isLead({p, shop:false})), limit = viewMode === "saved" ? 100 : listLimit;
+  const focused = listBox.contains(document.activeElement) ? document.activeElement.dataset.key : null;
+  let guide = "";
+  if (viewMode === "discover" && walkingGuides.length){
+    const c = map.getCenter(), nearest = [...walkingGuides].sort((a,b) => map.distance(c,[a.lat,a.lng]) - map.distance(c,[b.lat,b.lng]))[0];
+    if (map.distance(c,[nearest.lat,nearest.lng]) < 80000){
+      const text = nearest.i18n[LANG] || nearest.i18n.en;
+      guide = `<article class="guide-card"><small>${esc(tx("guide_label"))}</small><h3>${esc(text.title)}</h3><p>${esc(text.desc)}</p><a href="/routes/${encodeURIComponent(nearest.slug)}/">${esc(tx("browse_routes"))}</a></article>`;
+    }
+  }
+  listBox.innerHTML = guide + others.slice(0, limit).map((p, i) => {
+    const small = p.kind === "story" ? p.title : [p.status === "closed" ? tx("closed") : accessTag(p) || kindLabel(p), hoursOf(p)].filter(Boolean).join(" · ");
+    return `<button class="row${p.status === "closed" ? " is-closed" : ""}" type="button" data-key="${esc(placeKey(p))}"><b>${distText(metersTo(p))}</b><span>${esc(trName(p.name))}<small>${esc(small)}</small></span>${line("right",18)}</button>` +
+      (viewMode !== "saved" && (i === 2 || (i > 2 && (i - 2) % 20 === 0)) ? DD_CARD : "");
+  }).join("") + (others.length > limit ? `<button class="load-more" type="button">${esc(tp("more_places"))}</button>` : "") +
+    `<p class="list-note">${esc(viewMode === "saved" ? tx(storageAvailable ? "saved_local" : "saved_session") : tx("check_access"))}</p>` +
+    `<div class="list-links"><button type="button" data-add>${esc(tp("contact"))}</button><a href="/stories/">${esc(tp("share_short"))}</a></div>`;
+  listBox.querySelectorAll(".row").forEach(b => b.onclick = e => {
+    const p = activePlaces.find(x => placeKey(x) === b.dataset.key);
+    if (p) { focusPlace(p); if (mobile.matches && e.detail === 0) handle.focus({preventScroll:true}); }
+  });
+  const more = listBox.querySelector(".load-more");
+  if (more) more.onclick = () => { listLimit += 40; drawRows(); };
+  listBox.querySelector("[data-add]").onclick = openAdd;
+  if (focused) [...listBox.querySelectorAll(".row")].find(r => r.dataset.key === focused)?.focus({preventScroll:true});
+}
+function drawCityLine(){
+  const c = map.getCenter(), at = map.getZoom() < 9 ? null : cities.find(x => c.lat >= x.min_lat && c.lat <= x.max_lat && c.lng >= x.min_lng && c.lng <= x.max_lng);
+  const ask = at && (ASK_LOO[at.id] || ASK_LOO[at.country]), box = $("city-line");
+  box.querySelector("b").textContent = at ? String(at.name || "").replace(/\s*\(.*\)/, "") : "Laloo";
+  box.querySelector("span").textContent = ask || tp("tag");
+  box.disabled = !ask; box.querySelector(".ic").style.display = ask ? "" : "none";
+}
+function renderPlaces(){
+  activePlaces = placesAround(); lead = findLead();
+  drawLead(); drawRows(); drawCityLine();
+  const mode = document.querySelector(".mode-line");
+  mode.hidden = viewMode === "nearby"; document.querySelector(".bar").hidden = viewMode !== "nearby";
+  $("mode-title").textContent = viewMode === "saved" ? `${tp("view_saved")} (${savedPlaces.length})` : tp("view_discover");
+  $("surprise").hidden = viewMode !== "discover"; $("saved-button").setAttribute("aria-pressed", viewMode === "saved");
+}
+
+// Seçilen yeri haritada görünür tutar. Bu hareket mesafe noktasını değiştirmez.
+const calm = () => reduced.matches ? {animate:false} : {animate:true, duration:.35};
+function quiet(){ quietMove = true; clearTimeout(quietTimer); quietTimer = setTimeout(() => { quietMove = false; }, 900); }
+function showOnMap(p){
+  const ll = L.latLng(p.lat, p.lng), size = map.getSize(), pt = map.latLngToContainerPoint(ll), ref = refPoint();
+  if (map.getZoom() >= 14 && pt.x > 36 && pt.x < size.x-36 && pt.y > 62 && pt.y < size.y-26) return;
+  quiet();
+  if (map.distance(ref, ll) < 4000) map.fitBounds(L.latLngBounds([ll, ref]), {paddingTopLeft:[44,66], paddingBottomRight:[44,40], maxZoom:Math.max(16, map.getZoom()), ...calm()});
+  else map.setView(ll, Math.max(15, map.getZoom()), calm());
+}
+let storyLine = null;
+function drawStoryLine(){
+  if (storyLine){ map.removeLayer(storyLine); storyLine = null; }
+  const way = lead && !lead.shop && lead.p.kind === "story" && storyPins.find(x => x.lat === lead.p.lat && x.lng === lead.p.lng)?.route;
+  if (way && way.length > 1 && placeKey(lead.p) === selectedKey) storyLine = L.polyline(way, { color:"#f07a12", weight:4, opacity:.9, dashArray:"1 9", lineCap:"round" }).addTo(map);
+}
+function focusPlace(p){
+  selectedShopId = null; selectedKey = placeKey(p);
+  map.closePopup(); setOpen(false); draw(); showOnMap(p);
+  if (typeof p.id === "number") track("place_click", { place:p.id });
+  if (p.kind === "story") track("story_pin", { target:p.sid });
+}
+function step(dir){
+  if (activePlaces.length < 2) return;
+  const first = firstPlace(), order = [first, ...activePlaces.filter(p => p !== first)];
+  const at = lead && !lead.shop ? order.findIndex(p => placeKey(p) === placeKey(lead.p)) : 0;
+  focusPlace(order[(at + dir + order.length) % order.length]);
 }
 function savePlace(p){
   if (isSaved(p)) savedPlaces = savedPlaces.filter(s => placeKey(s) !== placeKey(p));
   else if (savedPlaces.length < 100) savedPlaces.push({...p});
   try { localStorage.setItem("laloo_saved_places", JSON.stringify(savedPlaces)); storageAvailable = true; }
   catch(e) { storageAvailable = false; }
-  renderPlaces();
-  if (viewMode === "saved") draw();
-}
-// Damn Denim sponsor kartı: listede 3. yerden sonra, sonra her 20 yerde bir. Satırlar 3,2 sn'de bir değişir (tek zamanlayıcı, sekme gizliyken durur).
-const DD_CARD = `<a class="dd-card" lang="en" href="https://damndenim.us/" target="_blank" rel="sponsored noopener" aria-label="Sponsored: Damn Denim, the California jeans house shipping worldwide. Opens damndenim.us in a new tab"><img class="dd-card-bg" src="assets/sponsor/damn-denim-card.webp" alt="" width="640" height="320" loading="lazy" decoding="async"><span class="dd-card-body"><span class="dd-card-label">SPONSORED</span><span class="dd-rot"><span>THE <span class="dd-cal">CALIFORNIA</span> JEANS HOUSE, SHIPPING WORLDWIDE.</span><span>LOOKING FOR JEANS? GREAT PRICES HERE.</span><span>NEW AND PRE-LOVED <span class="dd-dn">DENIM</span>, SENT ACROSS THE US.</span><span>YOUR NEXT PAIR SHIPS ANYWHERE IN THE WORLD.</span></span><span class="dd-card-link">SHOP DAMNDENIM.US ↗</span></span><img class="dd-card-logo" src="assets/sponsor/damn-denim-logo.webp" alt="" width="360" height="234" loading="lazy" decoding="async"></a>`;
-{ let ddRot = 0; setInterval(() => { if (!document.hidden && document.querySelector(".dd-card")) { ddRot = (ddRot + 1) % 4; document.documentElement.dataset.ddRot = ddRot; } }, 3200); }
-function renderPlaces(){
-  activePlaces = placesInView();
-  document.getElementById("saved-count").textContent = savedPlaces.length;
-  const panel = document.getElementById("place-list");
-  const oldFocus = panel.contains(document.activeElement) ? document.activeElement : null;
-  const focusedKey = oldFocus && oldFocus.closest(".place-card")?.dataset.key;
-  const focusedAction = oldFocus && ["data-save","data-open","data-walk"].find(a=>oldFocus.hasAttribute(a));
-  const oldScroll = panel.scrollTop;
-  panel.setAttribute("aria-labelledby", `tab-${viewMode}`);
-  document.getElementById("list-title").textContent = tx(viewMode === "saved" ? "saved_title" : viewMode === "discover" ? "discover_title" : "stops_title");
-  document.getElementById("list-caption").textContent = tx(viewMode === "saved" ? "saved_count_text" : "places_count").replace("{n}", viewMode === "saved" ? savedPlaces.length : activePlaces.length);
-  document.getElementById("area-label").textContent = tx(myLL ? "near_area" : "map_area");
-  document.getElementById("area-caption").textContent = tx(myLL ? "from_you" : "from_center");
-  document.getElementById("surprise").hidden = viewMode !== "discover";
-  if ((!dataReady || areaLoading > 0) && viewMode !== "saved" && !activePlaces.length) { panel.innerHTML = `<div class="list-loading">${esc(tx("loadingB"))}</div>`; return; }
-  let content = "";
-  if (!activePlaces.length){
-    const k = viewMode === "saved" ? "empty_saved" : viewMode === "discover" ? "empty_discover" : "empty_near";
-    content = `<div class="empty-state"><span class="empty-symbol" aria-hidden="true">${viewMode === "saved" ? "♡" : "◎"}</span><strong>${esc(tx(k))}</strong><p>${esc(tx(k+"_body"))}</p>${viewMode === "discover" ? `<a href="/routes/">${esc(tx("browse_routes"))}</a>` : `<button type="button" data-reset>${esc(tx("all_places"))}</button>`}</div>`;
-  } else content = activePlaces.slice(0,viewMode === "saved" ? 100 : listLimit).map((p,i) => {
-    const meters = map.distance(myLL || map.getCenter(),[p.lat,p.lng]), distance = meters < 1000 ? `${Math.round(meters/10)*10} m` : `${(meters/1000).toFixed(1)} km`;
-    const loc = (p.i18n && p.i18n[LANG]) || {}, note = p.kind === "story" ? p.title : /^(Free|Paid)$/.test(p.info || "") ? "" : trInfo(loc.info || p.info), access = accessTag(p);
-    return `<article class="place-card${placeKey(p) === selectedKey ? " selected" : ""}" data-key="${esc(placeKey(p))}"><div class="place-card-top"><span class="place-kind-icon ${esc(p.kind)}" aria-hidden="true">${symbolFor(p)}</span><div class="place-card-heading"><button class="place-open" type="button" data-open="${i}"><h4>${esc(trName(p.name))}</h4></button><div class="place-meta">${esc(kindLabel(p))} <span aria-hidden="true">·</span> <span class="place-distance" title="${esc(tx(myLL ? "from_you" : "from_center"))}">${distance}</span></div></div><button class="save-place" type="button" data-save="${i}" aria-pressed="${isSaved(p)}" aria-label="${esc(tx(isSaved(p) ? "unsave_place" : "save_place"))}" title="${esc(tx(isSaved(p) ? "unsave_place" : "save_place"))}">${iconSvg(isSaved(p) ? "bookmark-simple-fill" : "bookmark-simple")}</button></div><div class="place-tags">${p.status === "closed" ? `<span class="closed">${esc(tx("closed"))}</span>` : ""}${access ? `<span class="tag">${esc(access)}</span>` : ""}${p.verified ? `<span class="tag">${esc(tx("verif"))}</span>` : ""}${p.hours ? `<span class="tag">${esc(p.hours)}</span>` : ""}</div>${note ? `<p class="place-note">${esc(note)}</p>` : ""}<div class="place-card-actions"><button class="show-place" type="button" data-open="${i}">${esc(tx("show_place"))}</button>${p.kind === "story" ? `<a class="walk-place" href="/stories/?s=${encodeURIComponent(p.sid)}&ref=map">${esc(tx("readStory"))}</a>` : `<button class="walk-place" type="button" data-walk="${i}">${esc(tx("walk_place"))}</button>`}</div></article>`;
-  }).map((html,i) => viewMode !== "saved" && (i === 2 || (i > 2 && (i - 2) % 20 === 0)) ? html + DD_CARD : html).join("");
-  let guide = "";
-  if (viewMode === "discover" && walkingGuides.length){
-    const origin=myLL || map.getCenter(), nearest=[...walkingGuides].sort((a,b)=>map.distance(origin,[a.lat,a.lng])-map.distance(origin,[b.lat,b.lng]))[0];
-    if (map.distance(origin,[nearest.lat,nearest.lng]) < 80000){
-      const text=nearest.i18n[LANG] || nearest.i18n.en;
-      guide=`<article class="guide-card"><span class="guide-label">${esc(tx("guide_label"))}</span><h4>${esc(text.title)}</h4><p>${esc(text.desc)}</p><a href="/routes/${encodeURIComponent(nearest.slug)}/">${esc(tx("browse_routes"))}</a></article>`;
-    }
-  }
-  panel.innerHTML = guide + content + (viewMode !== "saved" && activePlaces.length > listLimit ? `<button class="load-more" type="button" data-more>${esc(tx("more_places"))}</button>` : "") + (viewMode === "saved" ? `<p class="collection-note">${esc(tx(storageAvailable ? "saved_local" : "saved_session"))}</p>` : `<p class="collection-note">${esc(tx("check_access"))}<br>${esc(tx(myLL ? "from_you" : "from_center"))}</p>`);
-  panel.scrollTop = oldScroll;
-  if (oldFocus && focusedAction){
-    const card=[...panel.querySelectorAll(".place-card")].find(c=>c.dataset.key===focusedKey);
-    const target=card?.querySelector(`[${focusedAction}]`) || panel.querySelector(`[${focusedAction}]`) || panel;
-    target.focus({preventScroll:true});
-  }
-  panel.querySelectorAll("[data-open]").forEach(b => b.onclick = e => focusPlace(activePlaces[+b.dataset.open],e.detail === 0));
-  panel.querySelectorAll("[data-save]").forEach(b => b.onclick = () => savePlace(activePlaces[+b.dataset.save]));
-  panel.querySelectorAll("[data-walk]").forEach(b => b.onclick = () => { const p=activePlaces[+b.dataset.walk]; if(matchMedia("(max-width: 767px)").matches)setPanelCollapsed(true);route(p.lat,p.lng,p.id,null); });
-  panel.querySelectorAll("[data-more]").forEach(b => b.onclick = () => {listLimit+=40;renderPlaces();panel.querySelector("[data-more]")?.focus({preventScroll:true});});
-  panel.querySelectorAll("[data-reset]").forEach(b => b.onclick = () => { setViewMode("nearby"); setFilter("all"); });
+  if (viewMode === "saved") draw(); else renderPlaces();
 }
 function setFilter(next){
-  filter = next;listLimit=40;
-  document.querySelectorAll(".bar [data-f]").forEach(b => { b.classList.toggle("on",b.dataset.f === next); b.setAttribute("aria-pressed",b.dataset.f === next); });
-  draw();
+  filter = next; listLimit = 40; selectedKey = selectedShopId = null;
+  document.querySelectorAll(".bar [data-f]").forEach(b => { b.classList.toggle("on", b.dataset.f === next); b.setAttribute("aria-pressed", b.dataset.f === next); });
+  scroller.scrollTop = 0; map.closePopup(); draw();
+  if (lead && !isOpen()) showOnMap(lead.p);
 }
-function setViewMode(next){
-  if(matchMedia("(max-width: 767px)").matches)setPanelCollapsed(false);
-  viewMode = next; filter = "all";document.getElementById("place-list").scrollTop=0;
-  document.querySelectorAll("[data-view]").forEach(b => { const on=b.dataset.view === next; b.classList.toggle("active",on); b.setAttribute("aria-selected",on); b.tabIndex=on ? 0 : -1; });
-  setFilter("all");
-}
+function setViewMode(next){ viewMode = next; setFilter("all"); }
 
 const dirLink = (lat,lng) => `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=walking`;
 
@@ -649,6 +668,7 @@ function cityAt(lat, lng){
 }
 // Tanıtım sayfasındaki telefon önizlemesi: laloo.org/?embed=1 ölçüme sayılmaz, konum istemez
 const EMBED = new URLSearchParams(location.search).has("embed");
+if (EMBED) document.documentElement.classList.add("embed");
 function track(type, o = {}){
   if (EMBED) return;
   try{ if (localStorage.getItem("laloo_notrack")) return; }catch(e){}   // yönetici cihazları sayılmaz
@@ -669,6 +689,7 @@ let routeLine = null;
 function clearRoute(){ if (routeLine){ map.removeLayer(routeLine); routeLine = null; } say(""); }
 window.route = async (lat, lng, target, biz) => {
   track("route", { target, biz }); setTimeout(nudge, 8000);
+  setOpen(false);
   if (!myLL){ pendingRoute = [lat,lng,target,biz]; say(tx("allowRoute")); locate(); return; }
   map.closePopup(); say(tx("finding"));
   try{
@@ -676,17 +697,12 @@ window.route = async (lat, lng, target, biz) => {
     const d = await (await fetch(u)).json();
     const r = d.routes[0];
     clearRoute();
-    routeLine = L.geoJSON(r.geometry, { style:{ color:"#1c4fa0", weight:6, opacity:.85, dashArray:"1 10", lineCap:"round" } }).addTo(map);
-    map.fitBounds(routeLine.getBounds(), mapPadding());
-    const min = Math.max(1, Math.round(r.duration/60)), m = Math.round(r.distance);
-    say(`🚶 ${min} ${tx("min")} · ${m < 1000 ? m+" m" : (m/1000).toFixed(1)+" km"}  ✕`);
+    routeLine = L.geoJSON(r.geometry, { style:{ color:"#7a1257", weight:6, opacity:.9, dashArray:"1 10", lineCap:"round" } }).addTo(map);
+    quiet(); map.fitBounds(routeLine.getBounds(), { paddingTopLeft:[40,66], paddingBottomRight:[40,40] });
+    const min = Math.max(1, Math.round(r.duration/60));
+    say(`${min} ${tx("min")} · ${distText(r.distance)}  ✕`);
   }catch(e){ say(""); window.open(dirLink(lat,lng), "_blank"); }
 };
-function actsHtml(lat, lng, target, biz, extra = ""){
-  const t = target != null ? `'${esc(target)}'` : "null", b = biz ? `'${esc(biz)}'` : "null";
-  return `<div class="acts"><button class="go" onclick="route(${lat},${lng},${t},${b})">${tx("route")}</button>
-    <a href="${dirLink(lat,lng)}" target="_blank" rel="noopener" onclick="track('route',{target:${t},biz:${b}})">${tx("gmaps")}</a>${extra}</div>`;
-}
 window.copyCode = (i) => {
   const s = shops[i]; if (!s) return;
   try{ navigator.clipboard.writeText(s.promo_code); }catch(e){}
@@ -694,17 +710,8 @@ window.copyCode = (i) => {
   say(tx("copied")); setTimeout(() => { if (!routeLine) say(""); }, 2500);
 };
 
-// ================= POPUP'LAR =================
-// Sahibinin (belediye / işletme) girdiği durum: geçici kapalı, belediye onaylı
-function stateTags(p){
-  return (p.status === "closed" ? `<span class="tag shut">${esc(tx("closed"))}</span>` : "") +
-         (p.verified ? `<span class="tag verif">${esc(tx("verif"))}</span>` : "") +
-         (p.status === "closed" && p.status_note ? `<p class="shutnote">${esc(p.status_note)}</p>` : "");
-}
-const placeClick = p => { if (typeof p.id === "number") track("place_click", { place:p.id }); };
-// Puanlar: pencere açılınca yüklenir (sadece veritabanındaki yerler)
-const rvHtml = p => typeof p.id === "number" ? `<div class="rv" data-rv="${p.id}"></div>` : "";
-const rateBtn = p => typeof p.id === "number" ? `<a href="/rate/?p=${p.id}&ref=map" onclick="track('rate_click',{place:${p.id}})">${esc(tx("rate"))}</a>` : "";
+// ================= PUANLAR =================
+// Kart açılınca yüklenir (sadece veritabanındaki yerler)
 async function fillReviews(el){
   try{
     const r = await fetch(SB_URL + "/rest/v1/rpc/place_reviews", { method:"POST",
@@ -722,46 +729,9 @@ async function fillReviews(el){
     });
   }catch(e){}
 }
-map.on("popupopen", e => {
-  const el = e.popup.getElement(); if (!el) return;
-  el.querySelectorAll("[data-rv]").forEach(fillReviews);
-});
-function tipPopup(t){
-  const loc = (t.i18n && t.i18n[LANG]) || {}, info = loc.info || t.info, hours = loc.hours || t.hours;
-  const cls = t.fee === "Free" ? "free" : t.fee === "Customers" ? "cust" : "";
-  return `<div class="tip"><b class="popup-title">${iconSvg("sparkle")} ${esc(t.name)}</b>${stateTags(t)}
-    ${t.fee ? `<span class="tag ${cls}">${esc(tx(t.fee))}</span>` : ""}${hours ? `<span class="tag">${esc(hours)}</span>` : ""}${t.area ? `<span class="tag">${esc(t.area)}</span>` : ""}
-    <p>${esc(info)}</p>${rvHtml(t)}${actsHtml(t.lat, t.lng, t.id, null, rateBtn(t))}</div>`;
-}
-function shopPopup(s, i){
-  const web = /^https?:\/\//.test(s.website || "") ? s.website : "";
-  return `<div class="ad"><b class="popup-title">${shopSymbol(s)} ${esc(s.name)}</b>
-    <span class="tag">${tx("local")}</span>${s.hours ? `<span class="tag">${esc(s.hours)}</span>` : ""}
-    <p>${esc(s.blurb)}${s.address ? "<br><small>" + esc(s.address) + "</small>" : ""}</p>
-    ${s.promo_code ? `<button class="code" onclick="copyCode(${i})">${tx("code")} ${esc(s.promo_code)}</button>` : ""}
-    ${actsHtml(s.lat, s.lng, null, s.id)}
-    ${web ? `<div class="acts"><a href="${esc(web)}" target="_blank" rel="noopener" onclick="track('website',{biz:'${esc(s.id)}'})">${tx("web")}</a></div>` : ""}</div>`;
-}
-
-function storyPopup(sp){
-  return `<div class="tip st"><b class="popup-title">${iconSvg("book-open")} ${esc(sp.name)}</b><small>${esc(tx("storyFrom"))}</small><i>${esc(sp.title)}</i>
-    <div class="acts"><a class="go" href="/stories/?s=${encodeURIComponent(sp.sid)}&ref=map">${esc(tx("readStory"))}</a>
-    <button onclick="route(${sp.lat},${sp.lng},null,null)">${tx("route")}</button></div></div>`;
-}
-// Rota hikayesinde pin açılınca bütün rota çizilir
-let storyLine = null;
-map.on("popupopen", e => {
-  const ll = e.popup.getLatLng && e.popup.getLatLng();
-  const sp = ll && storyPins.find(x => x.lat === ll.lat && x.lng === ll.lng);
-  if (storyLine){ map.removeLayer(storyLine); storyLine = null; }
-  if (sp && sp.route && sp.route.length > 1)
-    storyLine = L.polyline(sp.route, { color:"#e0453a", weight:4, opacity:.8, dashArray:"1 9", lineCap:"round" }).addTo(map);
-});
-map.on("popupclose", () => { if (storyLine){ map.removeLayer(storyLine); storyLine = null; } });
-
 // ================= ÇİZİM =================
 // Group by screen distance, so neighboring controls never hide one another.
-// A selected member highlights its group; all members stay reachable at identical coordinates.
+// The place on the card is drawn on its own, above the groups.
 function groupMapPlaces(records){
   const cellSize=64,bins=new Map(),groups=new Set(),order=new Map();
   const cell=point=>[Math.floor(point.x/cellSize),Math.floor(point.y/cellSize)];
@@ -774,15 +744,15 @@ function groupMapPlaces(records){
     order.set(record,index);
     const group={point:map.latLngToContainerPoint([record.p.lat,record.p.lng]),selected:record.shop ? record.p.id===selectedShopId : placeKey(record.p)===selectedKey,records:[record]};
     // Existing groups are disjoint. Recheck only the moved group's neighboring cells
-    // after every merge; their 64px cells exceed the largest 60px collision reach.
+    // after every merge; their 64px cells exceed the largest 48px collision reach.
     while(true){
-      const [x,y]=cell(group.point),width=group.records.length>1 ? 56 : 44;
+      const [x,y]=cell(group.point),width=group.records.length>1 ? 44 : 36;
       let neighbor=null;
       search:for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){
         const bucket=bins.get(key(x+dx,y+dy));if(!bucket)continue;
         for(const candidate of bucket){
-          const candidateWidth=candidate.records.length>1 ? 56 : 44;
-          if(Math.abs(group.point.x-candidate.point.x)<(width+candidateWidth)/2+4 && Math.abs(group.point.y-candidate.point.y)<52){neighbor=candidate;break search;}
+          const candidateWidth=candidate.records.length>1 ? 44 : 36;
+          if(Math.abs(group.point.x-candidate.point.x)<(width+candidateWidth)/2+4 && Math.abs(group.point.y-candidate.point.y)<44){neighbor=candidate;break search;}
         }
       }
       if(!neighbor)break;
@@ -801,71 +771,46 @@ function groupMapPlaces(records){
   result.forEach(group=>group.records.sort((a,b)=>order.get(a)-order.get(b)));
   return result.sort((a,b)=>order.get(a.records[0])-order.get(b.records[0]));
 }
-function openShop(sp,index,keyboard=false){
-  if (matchMedia("(max-width: 767px)").matches) setPanelCollapsed(true);
-  selectedKey=null;selectedShopId=sp.id;draw();
-  track("pin_click",{biz:sp.id});
-  const popup=L.popup(popupOptions())
-    .setLatLng([sp.lat,sp.lng]).setContent(shopPopup(sp,index)).openOn(map);
-  if (keyboard) popup.getElement()?.querySelector(".leaflet-popup-close-button")?.focus();
+const plainName = record => record.shop ? record.p.name : trName(record.p.name);
+function openShop(sp){
+  selectedKey = null; selectedShopId = sp.id;
+  map.closePopup(); setOpen(false); draw(); showOnMap(sp);
+  track("pin_click", { biz:sp.id });
 }
-function openMapGroup(records,ll,keyboard=false){
-  if (matchMedia("(max-width: 767px)").matches) setPanelCollapsed(true);
-  const options=popupOptions(310);
-  const content=`<div class="pin-group"><b>${esc(tx("open_group"))}</b><div class="pin-group-list">${records.map((record,i)=>`<button type="button" data-group-place="${i}"><span class="place-kind-icon ${record.shop ? "business" : esc(record.p.kind)}" aria-hidden="true">${record.shop ? shopSymbol(record.p) : symbolFor(record.p)}</span><span><strong>${esc(trName(record.p.name))}</strong><small>${esc(record.shop ? tx("local") : kindLabel(record.p))}${record.p.status === "closed" ? " · " + esc(tx("closed")) : ""}</small></span></button>`).join("")}</div></div>`;
-  const popup=L.popup({...options,minWidth:220,maxHeight:Math.min(260,options.maxHeight)}).setLatLng(ll).setContent(content);
-  popup.on("add",()=>{
-    popup.getElement().querySelectorAll("[data-group-place]").forEach(button=>button.onclick=e=>{
-      const record=records[+button.dataset.groupPlace];
-      if(record.shop) openShop(record.p,record.index,e.detail===0);
-      else {focusPlace(record.p,e.detail===0);if(record.p.kind === "story")track("story_pin",{target:record.p.sid});}
-    });
+function openMapGroup(records, ll, keyboard = false){
+  const popup = L.popup({maxWidth:Math.min(300, map.getSize().x-60), minWidth:210, maxHeight:Math.max(120, map.getSize().y-90), offset:[0,-30]}).setLatLng(ll)
+    .setContent(`<div class="pin-group"><b>${esc(tx("open_group"))}</b><div class="pin-group-list">${records.map((r,i) => `<button type="button" data-group-place="${i}"><span class="place-kind-icon" aria-hidden="true">${r.shop ? shopSymbol(r.p) : symbolFor(r.p)}</span><span><strong>${esc(plainName(r))}</strong><small>${esc([distText(metersTo(r.p)), r.shop ? tx("local") : r.p.status === "closed" ? tx("closed") : accessTag(r.p) || kindLabel(r.p)].join(" · "))}</small></span></button>`).join("")}</div></div>`);
+  popup.on("add", () => {
+    popup.getElement().querySelectorAll("[data-group-place]").forEach(b => b.onclick = () => { const r = records[+b.dataset.groupPlace]; if (r.shop) openShop(r.p); else focusPlace(r.p); });
     if (keyboard) popup.getElement().querySelector("[data-group-place]")?.focus();
   });
-  popup.openOn(map);
+  quiet(); popup.openOn(map);
 }
+let wantFit = false;           // ilk açılışta ve "Yakınımda"da kart ile kişi aynı ekrana sığsın
 function draw(){
-  layer.clearLayers(); markerIndex.clear();
-  renderPlaces();
-  const b=map.getBounds().pad(0.2),visible=new Set(activePlaces.map(placeKey));
-  const records=allKnownPlaces().filter(p=>{
-    if(!b.contains([p.lat,p.lng]))return false;
-    if(viewMode === "saved" ? !isSaved(p) : !visible.has(placeKey(p)))return false;
-    if(filter !== "all" && p.kind !== filter)return false;
-    return map.getZoom()>=13 || ["tip","story"].includes(p.kind);
-  }).map(p=>({p,shop:false}));
-  if(viewMode === "nearby" && filter === "all")shops.forEach((sp,index)=>{
-    if(!b.contains([sp.lat,sp.lng]))return;
-    if(map.getBounds().contains([sp.lat,sp.lng]) && !seenShops.has(sp.id)){seenShops.add(sp.id);track("pin_view",{biz:sp.id});}
-    records.push({p:sp,shop:true,index});
+  layer.clearLayers();
+  renderPlaces(); drawStoryLine();
+  const b = map.getBounds().pad(0.2), active = new Set(activePlaces.map(placeKey)), byKey = e => ["keydown","keypress"].includes(e.originalEvent?.type);
+  const records = allKnownPlaces().filter(p => b.contains([p.lat,p.lng]) && active.has(placeKey(p)) && (map.getZoom() >= 13 || viewMode === "saved" || ["tip","story"].includes(p.kind))).map(p => ({p, shop:false}));
+  if (viewMode === "nearby" && filter === "all") shops.forEach((sp, index) => {
+    if (!b.contains([sp.lat,sp.lng])) return;
+    if (map.getBounds().contains([sp.lat,sp.lng]) && !seenShops.has(sp.id)){ seenShops.add(sp.id); track("pin_view", { biz:sp.id }); }
+    records.push({p:sp, shop:true, index});
   });
-  groupMapPlaces(records).forEach(group=>{
-    if(group.records.length>1){
-      const primary=group.records.find(r=>r.shop ? r.p.id===selectedShopId : placeKey(r.p)===selectedKey) || group.records.find(r=>!r.shop && r.p.kind === "public") || group.records[0];
-      const count=group.records.length,label=tx("group_places").replace("{n}",count);
-      const ll=map.containerPointToLatLng(group.point);
-      const marker=labelMarker(L.marker(ll,{icon:mapIcon(primary.shop ? shopSymbol(primary.p) : symbolFor(primary.p),primary.shop ? "business" : primary.p.kind,{count,selected:group.selected}),autoPanOnFocus:false,zIndexOffset:group.selected ? 900 : 550,title:label,alt:label}).addTo(layer),label,group.selected);
-      marker.on("click",e=>openMapGroup(group.records,ll,["keydown","keypress"].includes(e.originalEvent?.type)));
-      return;
-    }
-    const {p,shop,index}=group.records[0];
-    if(shop){
-      const label=`${p.name} · ${tx("local")}`;
-      const marker=labelMarker(L.marker([p.lat,p.lng],{icon:mapIcon(shopSymbol(p),"business",{selected:group.selected}),autoPanOnFocus:false,zIndexOffset:group.selected ? 900 : 200,title:label,alt:label}).addTo(layer),label,group.selected);
-      marker.on("click",e=>openShop(p,index,["keydown","keypress"].includes(e.originalEvent?.type)));
-      return;
-    }
-    const label=`${trName(p.name)} · ${kindLabel(p)}${p.status === "closed" ? " · " + tx("closed") : ""}`;
-    const marker=labelMarker(L.marker([p.lat,p.lng],{icon:mapIcon(symbolFor(p),p.kind,{selected:group.selected,closed:p.status === "closed"}),autoPanOnFocus:false,lalooZ:p.kind === "tip" ? 500 : 0,zIndexOffset:group.selected ? 900 : p.kind === "tip" ? 500 : 0,title:label,alt:label}).addTo(layer),label,group.selected);
-    marker.on("click",e=>{
-      focusPlace(p,["keydown","keypress"].includes(e.originalEvent?.type));
-      if(p.kind === "story")track("story_pin",{target:p.sid});
-      const card=[...document.querySelectorAll(".place-card")].find(c=>c.dataset.key===selectedKey);
-      card?.scrollIntoView({block:"nearest",behavior:"instant"});
-    });
-    markerIndex.set(placeKey(p),marker);
+  const pin = (record, selected) => {
+    const {p, shop} = record, label = `${plainName(record)} · ${shop ? tx("local") : kindLabel(p)}${p.status === "closed" ? " · " + tx("closed") : ""}`;
+    const marker = labelMarker(L.marker([p.lat,p.lng], {icon:mapIcon(shop ? shopSymbol(p) : symbolFor(p), shop ? "business" : p.kind, {selected, closed:p.status === "closed"}), autoPanOnFocus:false, zIndexOffset:selected ? 900 : p.kind === "tip" ? 500 : shop ? 200 : 0, title:label, alt:label}).addTo(layer), label, selected);
+    marker.on("click", () => shop ? openShop(p) : focusPlace(p));
+  };
+  groupMapPlaces(records.filter(r => !isLead(r))).forEach(group => {
+    if (group.records.length === 1){ pin(group.records[0], false); return; }
+    const main = group.records.find(r => !r.shop && r.p.kind === "public") || group.records[0], count = group.records.length, label = tx("group_places").replace("{n}", count), ll = map.containerPointToLatLng(group.point);
+    labelMarker(L.marker(ll, {icon:mapIcon(main.shop ? shopSymbol(main.p) : symbolFor(main.p), main.shop ? "business" : main.p.kind, {count}), autoPanOnFocus:false, zIndexOffset:550, title:label, alt:label}).addTo(layer), label, false)
+      .on("click", e => openMapGroup(group.records, ll, byKey(e)));
   });
-  if(!routeLine)say(map.getZoom()<13 && viewMode !== "saved" ? tx("zoom") : "");
+  if (lead) pin(lead, true);
+  if (!routeLine) say(map.getZoom() < 13 && viewMode === "nearby" && lead ? tx("zoom") : "");
+  if (wantFit && lead && dataReady && !areaLoading){ wantFit = false; showOnMap(lead.p); }
 }
 
 // ================= VERİ =================
@@ -873,7 +818,7 @@ function draw(){
 const T = 0.1;
 async function loadArea(){
   if (mode !== "sb" || map.getZoom() < 13) return;
-  const b = map.getBounds(), need = [];
+  const b = map.getBounds().pad(.5), need = [];
   for (let y = Math.floor(b.getSouth()/T); y <= Math.floor(b.getNorth()/T); y++)
     for (let x = Math.floor(b.getWest()/T); x <= Math.floor(b.getEast()/T); x++){
       const k = y + ":" + x;
@@ -938,23 +883,17 @@ async function loadStories(){
     if (storyPins.length) draw();
   }catch(e){}
 }
-// Erken üye sayacı (sağ alt)
+// İlk üyeler: menüde bir satır (sayı gösterilmez, Uzay, 20 Ara)
 async function loadEarly(){
   if (EMBED) return;
   try{
     const r = await fetch(SB_URL + "/rest/v1/rpc/member_counter", { method:"POST", headers:{ apikey:SB_KEY, "Content-Type":"application/json" }, body:"{}" });
     const c = await r.json();
     if (!c || !c.tier || c.left == null) return;
-    const ctl = L.control({ position:"topright" });
-    ctl.onAdd = () => {
-      const el = L.DomUtil.create("a", "early");
-      el.textContent = tx("early"); // sayı gösterilmez (Uzay, 20 Ara)
-      el.href = "/join/" + (INVITE ? "?i=" + INVITE : "");
-      el.onclick = () => track("early_click");
-      L.DomEvent.disableClickPropagation(el);
-      return el;
-    };
-    ctl.addTo(map);
+    const el = document.querySelector("#menu-early a");
+    el.href = "/join/" + (INVITE ? "?i=" + INVITE : "");
+    el.onclick = () => track("early_click");
+    document.getElementById("menu-early").hidden = false;
   }catch(e){}
 }
 
@@ -971,10 +910,10 @@ async function loadJson(){
 }
 
 async function init(){
-  say(tx("loading"));
+  if (!toilets.length && !centered) startCity();
   try{
     const [c, t, s, osm] = await Promise.all([
-      sb("cities?select=id,min_lat,min_lng,max_lat,max_lng"),
+      sb("cities?select=id,name,country,min_lat,min_lng,max_lat,max_lng"),
       sb("places?select=id,name,info,area,fee,hours,lat,lng,i18n,status,status_note,verified&kind=eq.tip"),
       sb("businesses_public?select=*"),
       sb("places?select=id&source=eq.osm&limit=1"),
@@ -992,170 +931,172 @@ async function init(){
   if (myLL) visit(); else { window._visit = visit; setTimeout(visit, 4000); }
 }
 
-// ================= KONUM =================
+// Şehre özel küçük dokunuş: "Tuvalet nerede?" sorusu, haritadaki ülkenin dilinde. Ülke listede yoksa satırda yalnız şehir adı kalır.
+const ASK_LOO = (() => {
+  const say = {}, put = (text, codes) => codes.split(" ").forEach(c => say[c] = text);
+  put("Where is the restroom?", "US CA"); put("Where is the toilet?", "GB IE AU NZ SG MT ZA JM BB BS NA ZW ZM BW GH NG UG RW FJ MU SC");
+  put("¿Dónde está el baño?", "ES MX CO PE AR CL PA CU DO PR UY PY BO EC VE CR GT SV HN NI AD");
+  put("Où sont les toilettes ?", "FR MC LU SN CI"); put("Wo ist die Toilette?", "DE AT CH LI"); put("Dov'è il bagno?", "IT SM VA");
+  put("Onde é a casa de banho?", "PT CV MZ AO"); put("Onde fica o banheiro?", "BR"); put("Waar is het toilet?", "NL BE SR AW CW");
+  put("Πού είναι η τουαλέτα;", "GR CY"); put("Tuvalet nerede?", "TR"); put("トイレはどこですか？", "JP"); put("화장실이 어디예요?", "KR");
+  put("洗手间在哪里？", "CN"); put("洗手間喺邊度？", "HK MO"); put("洗手間在哪裡？", "TW"); put("ห้องน้ำอยู่ที่ไหน", "TH"); put("Nhà vệ sinh ở đâu?", "VN");
+  put("Di mana toiletnya?", "ID"); put("Di mana tandas?", "MY BN"); put("Nasaan ang banyo?", "PH"); put("បង្គន់នៅឯណា?", "KH"); put("ຫ້ອງນ້ຳຢູ່ໃສ?", "LA");
+  put("शौचालय कहाँ है?", "IN"); put("शौचालय कहाँ छ?", "NP"); put("වැසිකිළිය කොහෙද?", "LK"); put("টয়লেট কোথায়?", "BD"); put("ٹوائلٹ کہاں ہے؟", "PK");
+  put("أين الحمام؟", "AE SA QA OM BH KW JO LB IQ EG MA TN DZ LY"); put("איפה השירותים?", "IL"); put("دستشویی کجاست؟", "IR");
+  put("Gdzie jest toaleta?", "PL"); put("Kde je toaleta?", "CZ SK"); put("Hol van a mosdó?", "HU"); put("Unde este toaleta?", "RO MD"); put("Къде е тоалетната?", "BG");
+  put("Gdje je WC?", "HR BA ME"); put("Gde je toalet?", "RS"); put("Kje je stranišče?", "SI"); put("Каде е тоалетот?", "MK"); put("Ku është banjo?", "AL XK");
+  put("Где туалет?", "RU BY KZ KG"); put("Де туалет?", "UA"); put("Kur ir tualete?", "LV"); put("Kur yra tualetas?", "LT"); put("Kus on tualett?", "EE");
+  put("Missä on vessa?", "FI"); put("Var är toaletten?", "SE"); put("Hvor er toalettet?", "NO"); put("Hvor er toilettet?", "DK GL FO"); put("Hvar er klósettið?", "IS");
+  put("სად არის ტუალეტი?", "GE"); put("Որտե՞ղ է զուգարանը", "AM"); put("Tualet haradadır?", "AZ"); put("Hojatxona qayerda?", "UZ"); put("Choo kiko wapi?", "KE TZ");
+  // Ülkenin genel dilinden farklı konuşulan şehirler
+  Object.assign(say, { geneva:say.FR, lausanne:say.FR, montreal:say.FR, quebec:say.FR, "quebec-city":say.FR, brussels:say.FR, lugano:say.IT });
+  return say;
+})();
+
+// ================= KONUM VE BAŞLANGIÇ =================
+let drawnAt = null;
 function showMe(p){
   myLL = [p.coords.latitude, p.coords.longitude];
   if (!me) me = L.marker(myLL, { icon:L.divIcon({className:"laloo-location",html:'<span class="location-halo" aria-hidden="true"></span><span class="location-core" aria-hidden="true"></span>',iconSize:[36,36],iconAnchor:[18,18]}),interactive:false,keyboard:false,zIndexOffset:1000 }).addTo(map);
   else me.setLatLng(myLL);
   if (window._visit){ window._visit(); window._visit = null; }
-  if (!centered){ centered = true; if (!pendingRoute) map.setView(myLL, 16); }
-  renderPlaces();
-  if (pendingRoute){ const destination=pendingRoute;pendingRoute=null;route(...destination); }
+  if (!centered){ centered = true; if (!pendingRoute){ wantFit = true; quietMove = false; map.setView(myLL, 16); } }
+  if (!drawnAt || map.distance(drawnAt, myLL) > 12){ drawnAt = myLL; if (!gesture) draw(); }
+  if (pendingRoute){ const destination = pendingRoute; pendingRoute = null; route(...destination); }
 }
 function locate(){
   if (!navigator.geolocation){ say(tx("noLoc")); return; }
-  if (myLL){ map.setView(myLL, 16); return; }
+  if (myLL){ wantFit = true; quietMove = false; map.setView(myLL, 16); draw(); return; }
   if (locationWatch !== null) return;
   locationWatch = navigator.geolocation.watchPosition(showMe,
-    () => { pendingRoute=null;if(locationWatch !== null)navigator.geolocation.clearWatch(locationWatch);locationWatch=null;say(tx("allowLoc")); },
+    () => { pendingRoute = null; if (locationWatch !== null) navigator.geolocation.clearWatch(locationWatch); locationWatch = null; say(tx("allowLoc")); },
     { enableHighAccuracy:true, timeout:15000, maximumAge:30000 });
 }
+function nearMe(){ if (viewMode !== "nearby") setViewMode("nearby"); selectedKey = selectedShopId = null; setOpen(false); if (!myLL) centered = false; track("near_me"); locate(); }
+// Konum bilinmeden önce harita, telefonun saat dilimindeki şehirde açılır (kayıt tutulmaz, izin istenmez).
+const REGION_CITY = { Europe:"paris", America:"nyc", Asia:"tokyo", Australia:"sydney", Africa:"cairo", Pacific:"auckland", Atlantic:"lisbon", Indian:"dubai" };
+const ZONE_CITY = { "Asia/Calcutta":"mumbai", "Asia/Kolkata":"mumbai", "Asia/Saigon":"ho-chi-minh", "Asia/Ho_Chi_Minh":"ho-chi-minh", "Asia/Katmandu":"kathmandu", "America/New_York":"nyc", "America/Los_Angeles":"la", "Asia/Riyadh":"mecca", "Africa/Johannesburg":"cape-town", "Asia/Shanghai":"shanghai" };
+async function startCity(){
+  // İzin zaten verilmişse sormadan yakınına git
+  if (!EMBED && !centered && navigator.permissions) navigator.permissions.query({ name:"geolocation" }).then(x => { if (x.state === "granted" && !myLL && !centered) locate(); }).catch(() => {});
+  let list = [];
+  try{ list = await (await fetch("cities.json")).json(); }catch(e){}
+  if (centered) return;
+  let zone = ""; try{ zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; }catch(e){}
+  const plain = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), last = plain(zone.split("/").pop().replace(/_/g, " "));
+  const start = list.find(c => c.id === ZONE_CITY[zone]) || list.find(c => plain(c.name) === last) || list.find(c => c.id === REGION_CITY[zone.split("/")[0]]) || list.find(c => c.id === "amsterdam") || { lat:52.3731, lng:4.8926 };
+  quietMove = false; wantFit = true; map.setView([start.lat, start.lng], 15, { animate:false });
+}
 
-document.querySelectorAll(".bar button").forEach(btn => btn.onclick = () => {if(sheetMobile.matches)setPanelCollapsed(false);setFilter(btn.dataset.f);});
-document.querySelectorAll("[data-view]").forEach(btn => btn.onclick = () => setViewMode(btn.dataset.view));
-document.querySelector(".view-tabs").onkeydown = e => {
-  if (!["ArrowLeft","ArrowRight","Home","End"].includes(e.key)) return;
-  e.preventDefault(); const tabs=[...document.querySelectorAll("[data-view]")],index=tabs.indexOf(document.activeElement);
-  const next=e.key === "Home" ? 0 : e.key === "End" ? tabs.length-1 : (index+(e.key === "ArrowRight" ? 1 : -1)+tabs.length)%tabs.length;
-  setViewMode(tabs[next].dataset.view); tabs[next].focus();
-};
-document.getElementById("locate").setAttribute("aria-label",tx("find_near"));
-document.getElementById("locate").onclick = document.getElementById("map-locate").onclick = () => { setViewMode("nearby");if(sheetMobile.matches)setPanelCollapsed(true);track("near_me");locate(); };
-document.getElementById("surprise").onclick = e => {
-  const candidates=activePlaces.filter(p=>p.status!=="closed" && placeKey(p)!==lastSurprise);
-  if (!candidates.length) { say(tx("no_surprise")); return; }
-  const p=candidates[Math.floor(Math.random()*candidates.length)];lastSurprise=placeKey(p);focusPlace(p,e.detail===0);
-};
-// A fixed-size sheet moves with transforms; its list keeps native scrolling.
-const sheetPanel=document.querySelector(".explorer"),sheetHandle=document.getElementById("panel-handle"),sheetWorkspace=document.querySelector(".workspace");
-const sheetMobile=matchMedia("(max-width: 767px)"),sheetReduced=matchMedia("(prefers-reduced-motion: reduce)");
-let sheetSnap=0,sheetGeometry={peek:0,full:0,bottom:0},sheetDrag=null,sheetSuppressClickUntil=0,sheetFrame=0,sheetTrackUntil=0,sheetLayoutFrame=0;
-function visiblePanelHeight(){
-  if(!sheetMobile.matches)return 0;
-  const area=sheetWorkspace.getBoundingClientRect(),panel=sheetPanel.getBoundingClientRect();
-  return Math.max(0,Math.min(area.height,area.bottom-panel.top));
+// ================= KART: YUKARI ÇEK, LİSTE AÇILSIN =================
+let travel = 0, offset = 0, opened = false, gesture = null, blockTap = false;
+const isOpen = () => !mobile.matches || opened;
+function slide(y, animate){
+  offset = Math.min(Math.max(y, 0), travel);
+  sheet.style.transition = animate ? "transform var(--slide)" : "none";
+  sheet.style.transform = `translate3d(0,${offset}px,0)`;
 }
-function targetPanelHeight(){
-  if(sheetDrag)return visiblePanelHeight();
-  const rect=sheetWorkspace.getBoundingClientRect();
-  return Math.max(0,rect.bottom-sheetGeometry.bottom)+(sheetSnap ? sheetGeometry.full : sheetGeometry.peek);
+function setOpen(open, animate = true){
+  opened = open && mobile.matches;
+  const on = isOpen();
+  sheet.classList.toggle("open", on);
+  handle.setAttribute("aria-expanded", on); handle.disabled = !mobile.matches;
+  listBox.inert = moreBox.inert = $("map-button").inert = !on; mapStage.inert = mobile.matches && on;
+  if (!on) scroller.scrollTop = 0;
+  slide(on ? 0 : travel, animate);
 }
-function syncSheetMetrics(){
-  const corner=document.querySelector(".map-stage .leaflet-bottom.leaflet-right");
-  if(corner)corner.style.bottom=sheetMobile.matches ? `${Math.ceil(visiblePanelHeight())}px` : "";
-}
-function settleSheetPopup(){
-  if(!activeMapPopup?.isOpen())return;
-  Object.assign(activeMapPopup.options,popupOptions(activeMapPopup.options.lalooMaxWidth || activeMapPopup.options.maxWidth));
-  activeMapPopup.update();
-}
-function trackSheetMotion(){
-  syncSheetMetrics();
-  if(performance.now()<sheetTrackUntil)sheetFrame=requestAnimationFrame(trackSheetMotion);
-  else {sheetFrame=0;settleSheetPopup();}
-}
-function followSheetMotion(animate){
-  sheetTrackUntil=performance.now()+(animate && !sheetReduced.matches ? 250 : 0);
-  if(!sheetFrame)sheetFrame=requestAnimationFrame(trackSheetMotion);
-}
-function syncSheetControls(){
-  const collapsed=sheetMobile.matches && sheetSnap===0;
-  const hiddenFocus=collapsed && document.activeElement?.closest(".place-list,.explorer-footer");
-  sheetPanel.classList.toggle("is-collapsed",collapsed);
-  sheetPanel.classList.toggle("is-tight",sheetGeometry.peek<220);
-  sheetPanel.classList.toggle("is-minimal",sheetGeometry.peek<150);
-  sheetPanel.classList.toggle("is-short",sheetMobile.matches && sheetGeometry.full<430);
-  sheetPanel.dataset.sheetState=collapsed ? "peek" : "open";
-  [sheetHandle,document.getElementById("panel-toggle")].forEach(button=>{
-    button.setAttribute("aria-expanded",String(!collapsed));
-    button.setAttribute("aria-label",tx(collapsed ? "collapsed_label" : "expanded_label"));
-  });
-  document.getElementById("panel-toggle").textContent=collapsed ? "⌃" : "⌄";
-  sheetHandle.querySelector(".handle-label").textContent=tx(collapsed ? "sheet_up" : "sheet_down");
-  sheetHandle.querySelector(".handle-chevron").textContent=collapsed ? "⌃" : "⌄";
-  document.querySelector(".place-list").inert=collapsed;
-  document.querySelector(".explorer-footer").inert=collapsed;
-  if(hiddenFocus)sheetHandle.focus({preventScroll:true});
-}
-function moveSheet(height){
-  sheetPanel.style.setProperty("--sheet-offset",`${Math.max(0,sheetGeometry.full-height)}px`);
-  syncSheetMetrics();
-}
-function setSheetSnap(index,animate=true){
-  sheetSnap=index ? 1 : 0;
-  if(!sheetMobile.matches){syncSheetControls();return;}
-  if(sheetSnap && activeMapPopup?.isOpen())map.closePopup();
-  if(!sheetSnap)sheetPanel.scrollTop=0;
-  if(!animate)sheetPanel.style.transition="none";
-  syncSheetControls();
-  moveSheet(sheetSnap ? sheetGeometry.full : sheetGeometry.peek);
-  if(!animate){sheetPanel.getBoundingClientRect();requestAnimationFrame(()=>sheetPanel.style.removeProperty("transition"));}
-  followSheetMotion(animate);
-}
-function setPanelCollapsed(collapsed){setSheetSnap(collapsed ? 0 : 1);}
-function refreshSheetLayout(){
-  sheetLayoutFrame=0;
-  if(sheetDrag)finishSheetDrag(true);
-  if(!sheetMobile.matches){
-    ["--sheet-full-height","--sheet-offset","--sheet-bottom"].forEach(name=>sheetPanel.style.removeProperty(name));
-    syncSheetControls();syncSheetMetrics();return;
+function layout(){
+  if (!mobile.matches) mapStage.style.height = "";
+  else {
+    // Kartın boyu sabit tutulur (uzun adlar küçülür), harita boyu da böylece oynamaz.
+    travel = Math.max(0, stage.clientHeight - document.querySelector(".lead").offsetHeight);
+    mapStage.style.height = travel + "px";
   }
-  const rect=sheetWorkspace.getBoundingClientRect(),viewport=window.visualViewport;
-  const bottom=Math.min(rect.bottom,viewport ? viewport.offsetTop+viewport.height : innerHeight);
-  const available=Math.max(120,bottom-rect.top);
-  sheetGeometry={peek:available/3,full:available*.9,bottom};
-  sheetPanel.style.setProperty("--sheet-full-height",`${sheetGeometry.full}px`);
-  sheetPanel.style.setProperty("--sheet-bottom",`${Math.max(0,rect.bottom-bottom)}px`);
-  setSheetSnap(sheetSnap,false);
+  quietMove = true; map.invalidateSize({ pan:false }); quietMove = false;
+  setOpen(opened, false); drawRuler();
 }
-function scheduleSheetLayout(){if(!sheetLayoutFrame)sheetLayoutFrame=requestAnimationFrame(refreshSheetLayout);}
-function finishSheetDrag(cancelled=false,event=null){
-  const drag=sheetDrag;if(!drag || event && event.pointerId!==drag.id)return;
-  sheetDrag=null;sheetPanel.classList.remove("is-dragging");
-  if(sheetHandle.hasPointerCapture(drag.id))sheetHandle.releasePointerCapture(drag.id);
-  if(!drag.moved){setSheetSnap(sheetSnap,false);return;}
-  sheetSuppressClickUntil=performance.now()+400;
-  const midpoint=(sheetGeometry.peek+sheetGeometry.full)/2;
-  const fast=!cancelled && performance.now()-drag.lastAt<140 && Math.abs(drag.velocity)>.4;
-  setSheetSnap(fast ? drag.velocity>0 ? 1 : 0 : drag.height>midpoint ? 1 : 0);
+function startDrag(target, x, y, time){
+  blockTap = false;
+  if (!mobile.matches || gesture) return;
+  gesture = { x, y, dx:0, axis:"", card:!!target.closest(".lead"), bar:!!target.closest(".lead-bar"), wasOpen:opened, top:scroller.scrollTop, samples:[[time, y]] };
 }
-sheetHandle.addEventListener("pointerdown",event=>{
-  if(!sheetMobile.matches || !event.isPrimary || event.button!==0 || sheetDrag)return;
-  event.preventDefault();sheetHandle.focus({preventScroll:true});
-  if(sheetFrame){cancelAnimationFrame(sheetFrame);sheetFrame=0;}sheetTrackUntil=0;
-  const height=sheetGeometry.bottom-sheetPanel.getBoundingClientRect().top;
-  sheetDrag={id:event.pointerId,startY:event.clientY,startHeight:height,height,lastY:event.clientY,lastAt:performance.now(),velocity:0,moved:false};
-  sheetPanel.classList.add("is-dragging");moveSheet(height);sheetHandle.setPointerCapture(event.pointerId);
-});
-sheetHandle.addEventListener("pointermove",event=>{
-  const drag=sheetDrag;if(!drag || drag.id!==event.pointerId)return;
-  event.preventDefault();
-  const now=performance.now(),elapsed=now-drag.lastAt;
-  if(elapsed>0)drag.velocity=(drag.lastY-event.clientY)/elapsed;
-  drag.lastY=event.clientY;drag.lastAt=now;
-  drag.moved=drag.moved || Math.abs(event.clientY-drag.startY)>6;
-  drag.height=Math.max(sheetGeometry.peek,Math.min(sheetGeometry.full,drag.startHeight+drag.startY-event.clientY));
-  if(drag.moved)sheetPanel.classList.remove("is-collapsed");
-  moveSheet(drag.height);
-});
-sheetHandle.addEventListener("pointerup",event=>finishSheetDrag(false,event));
-sheetHandle.addEventListener("pointercancel",event=>finishSheetDrag(true,event));
-sheetHandle.addEventListener("lostpointercapture",event=>finishSheetDrag(true,event));
-sheetHandle.onclick=event=>{if(performance.now()<sheetSuppressClickUntil){event.preventDefault();return;}setSheetSnap(sheetSnap ? 0 : 1,event.detail!==0);};
-sheetHandle.onkeydown=event=>{
-  if(!["ArrowUp","ArrowDown","Home","End"].includes(event.key))return;
-  event.preventDefault();setSheetSnap(event.key === "ArrowUp" || event.key === "End" ? 1 : 0,false);
+// true dönerse hareket bizim: tarayıcı kaydırması durdurulur
+function moveDrag(x, y, time){
+  const g = gesture;
+  if (!g || g.axis === "native") return false;
+  const dx = x - g.x, dy = y - g.y; g.dx = dx;
+  if (!g.axis){
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 5) return g.wasOpen ? false : true;
+    if (g.card && Math.abs(dx) > Math.abs(dy)) g.axis = "x";
+    else if (g.wasOpen && !g.bar && (g.top > 0 || dy < 0)) g.axis = "native";      // liste açıkken normal kaydırma
+    else g.axis = "y";
+    if (g.axis === "native") return false;
+  }
+  blockTap = true;
+  if (g.axis === "y"){
+    slide((g.wasOpen ? 0 : travel) + dy, false);
+    g.samples.push([time, y]);
+    while (g.samples.length > 2 && time - g.samples[0][0] > 95) g.samples.shift();
+  }
+  return true;
+}
+function endDrag(time, cancelled = false){
+  const g = gesture; gesture = null;
+  if (!g || !g.axis || g.axis === "native") return;
+  if (cancelled || g.axis === "x"){
+    setOpen(g.wasOpen);
+    if (!cancelled && Math.abs(g.dx) >= 32) step(g.dx < 0 ? 1 : -1);
+    return;
+  }
+  const a = g.samples[0], b = g.samples[g.samples.length-1], speed = time - b[0] > 80 ? 0 : (b[1] - a[1]) / Math.max(12, b[0] - a[0]);
+  setOpen(Math.abs(speed) > .45 ? speed < 0 : offset < travel/2);
+}
+sheet.addEventListener("touchstart", e => { if (e.touches.length === 1) startDrag(e.target, e.touches[0].clientX, e.touches[0].clientY, e.timeStamp); else endDrag(e.timeStamp, true); }, {passive:true});
+sheet.addEventListener("touchmove", e => { if (moveDrag(e.touches[0].clientX, e.touches[0].clientY, e.timeStamp) && e.cancelable) e.preventDefault(); }, {passive:false});
+sheet.addEventListener("touchend", e => endDrag(e.timeStamp));
+sheet.addEventListener("touchcancel", e => endDrag(e.timeStamp, true));
+sheet.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button === 0) startDrag(e.target, e.clientX, e.clientY, e.timeStamp); });
+addEventListener("pointermove", e => { if (e.pointerType === "mouse" && gesture) moveDrag(e.clientX, e.clientY, e.timeStamp); });
+addEventListener("pointerup", e => { if (e.pointerType === "mouse") endDrag(e.timeStamp); });
+sheet.addEventListener("click", e => { if (blockTap && e.detail){ e.preventDefault(); e.stopPropagation(); } blockTap = false; }, true);
+sheet.addEventListener("dragstart", e => e.preventDefault());
+handle.onclick = () => { if (mobile.matches) setOpen(!opened); };
+$("list-button").onclick = () => setOpen(true);
+$("map-button").onclick = () => setOpen(false);
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("bookmark").onclick = () => { if (lead && !lead.shop) savePlace(lead.p); };
+$("locate").setAttribute("aria-label", tp("find_near"));
+$("locate").onclick = nearMe;
+document.querySelectorAll(".bar button").forEach(b => b.onclick = () => setFilter(b.dataset.f));
+$("saved-button").onclick = () => { const on = viewMode !== "saved"; setViewMode(on ? "saved" : "nearby"); setOpen(on && savedPlaces.length > 1); };
+$("mode-close").onclick = () => { setViewMode("nearby"); setOpen(false); };
+$("surprise").onclick = () => {
+  const list = activePlaces.filter(p => p.status !== "closed" && placeKey(p) !== lastSurprise);
+  if (!list.length){ say(tx("no_surprise")); return; }
+  const p = list[Math.floor(Math.random()*list.length)]; lastSurprise = placeKey(p); focusPlace(p);
 };
-document.getElementById("panel-toggle").onclick=event=>setSheetSnap(sheetSnap ? 0 : 1,event.detail!==0);
-sheetPanel.addEventListener("transitionend",event=>{if(event.target===sheetPanel && event.propertyName === "transform"){syncSheetMetrics();settleSheetPopup();}});
-sheetPanel.addEventListener("focusin",event=>{if(sheetMobile.matches && event.target.closest(".place-list,.explorer-footer"))setSheetSnap(1,false);});
-document.querySelector(".skip-link").onclick=event=>{event.preventDefault();setSheetSnap(1,false);document.getElementById("place-list").focus({preventScroll:true});};
-window.addEventListener("resize",scheduleSheetLayout);
-sheetMobile.addEventListener("change",scheduleSheetLayout);
-if(window.visualViewport){visualViewport.addEventListener("resize",scheduleSheetLayout);visualViewport.addEventListener("scroll",scheduleSheetLayout);}
-if(window.ResizeObserver)new ResizeObserver(scheduleSheetLayout).observe(sheetWorkspace);
-sheetPanel.style.transition="none";refreshSheetLayout();requestAnimationFrame(()=>sheetPanel.style.removeProperty("transition"));
-map.on("moveend", () => { loadArea();draw(); });
+document.querySelector(".skip-link").onclick = e => { e.preventDefault(); setOpen(true, false); listBox.focus({preventScroll:true}); };
+// Menü ve "Tuvalet nerede?" penceresi
+const menu = $("menu"), phrase = $("phrase");
+$("menu-button").onclick = () => menu.showModal();
+[menu, phrase].forEach(d => d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-shut],a")) d.close(); }));
+$("menu-explore").onclick = () => { menu.close(); setViewMode("discover"); setOpen(true); };
+$("menu-privacy").onclick = () => { menu.close(); openSheet(privSheet); };
+$("city-line").onclick = () => {
+  $("phrase-title").textContent = $("city-line").querySelector("b").textContent;
+  phrase.querySelector(".phrase").textContent = $("city-line").querySelector("span").textContent;
+  phrase.querySelector(".phrase-own").textContent = tx("ask_loo"); phrase.showModal();
+};
+addEventListener("resize", layout); mobile.addEventListener("change", layout);
+if (window.ResizeObserver) new ResizeObserver(layout).observe(stage);
+if (document.fonts) document.fonts.ready.then(layout);
+layout();
+map.on("dragstart", () => { quietMove = false; });
+map.on("moveend", () => {
+  if (quietMove) quietMove = false; else { origin = map.getCenter(); if (!wantFit && lead && !map.getBounds().contains([lead.p.lat, lead.p.lng])) selectedKey = selectedShopId = null; }
+  loadArea(); draw();
+});
 msg.onclick = () => { if (routeLine) clearRoute(); else if (!toilets.length) init(); };
 
 // ================= ARAMA =================
@@ -1164,7 +1105,9 @@ let qTimer = null, qAbort = null, qHits = [];
 function pickPlace(f){
   const p = f.properties, [lng, lat] = f.geometry.coordinates;
   qr.hidden = true; qi.value = p.name || ""; qi.blur(); centered = true;
-  map.closePopup();if(sheetMobile.matches)setPanelCollapsed(true);
+  $("q-clear").hidden = false; map.closePopup(); quietMove = false; selectedKey = selectedShopId = null;
+  if (viewMode !== "nearby") setViewMode("nearby");
+  setOpen(false);
   if (p.extent){ map.fitBounds([[p.extent[1], p.extent[0]], [p.extent[3], p.extent[2]]]); if (map.getZoom() < 13) map.setZoom(13); }
   else map.setView([lat, lng], ["city", "town", "village", "district"].includes(p.type) ? 13 : 16);
   track("search", { target:(p.city || p.name || "").slice(0, 100) });
@@ -1184,15 +1127,15 @@ async function searchPlaces(v){
     qr.querySelectorAll("button").forEach(b => b.onclick = () => pickPlace(qHits[+b.dataset.k]));
   }catch(e){}
 }
-qi.addEventListener("focus",()=>{if(sheetMobile.matches)setPanelCollapsed(false);});
+$("q-clear").onclick = () => { qi.value = ""; qr.hidden = true; $("q-clear").hidden = true; qi.focus(); };
 qi.oninput = () => {
-  if(sheetMobile.matches)setPanelCollapsed(false);
+  $("q-clear").hidden = !qi.value;
   clearTimeout(qTimer);
   const v = qi.value.trim();
   if (v.length < 3){ qr.hidden = true; return; }
   qTimer = setTimeout(() => searchPlaces(v), 350);
 };
-qi.setAttribute("aria-label", tx("search_ph"));
+qi.setAttribute("aria-label", tp("search_ph"));
 qi.setAttribute("aria-controls", "qres");
 qi.onkeydown = e => { if(e.key === "Escape"){qr.hidden=true;return;}if (e.key === "Enter" && !qr.hidden && qHits.length){ e.preventDefault(); pickPlace(qHits[0]); }if(e.key === "ArrowDown" && !qr.hidden){e.preventDefault();qr.querySelector("button")?.focus();} };
 qr.onkeydown = e => {const items=[...qr.querySelectorAll("button")],i=items.indexOf(document.activeElement);if(e.key==="Escape"){qr.hidden=true;qi.focus();}if(e.key==="ArrowDown" || e.key==="ArrowUp"){e.preventDefault();const next=i+(e.key==="ArrowDown" ? 1 : -1);if(next<0)qi.focus();else items[Math.min(next,items.length-1)]?.focus();}};
@@ -1207,13 +1150,12 @@ document.addEventListener("keydown",e=>{const sh=document.querySelector(".sheet.
 document.querySelectorAll(".sheet").forEach(sh => {
   sh.addEventListener("click", e => { if (e.target === sh || e.target.hasAttribute("data-close")) closeSheet(sh); });
 });
-document.getElementById("contact").onclick = e => {
-  e.preventDefault();
+function openAdd(){
+  menu.close();
   sf.reset(); sf.querySelector("#sfmsg").hidden = true; sf.querySelector(".go").disabled = false;
   clearPhotos(); openSheet(addSheet);
-};
-window.openPriv = () => { openSheet(privSheet); return false; };
-map.attributionControl.setPrefix(`<a href="#" onclick="return openPriv()">${esc(tx("privacy"))}</a> · <a href="https://www.trustpilot.com/review/laloo.org" target="_blank" rel="noopener" onclick="track('review_click')">★ ${esc(tx("rev"))}</a>`);
+}
+document.getElementById("contact").onclick = openAdd;
 sf.useloc.onchange = () => { if (sf.useloc.checked && !myLL) locate(); };
 // Kapı / tabela fotoğrafı: zorunlu, en fazla 3. Telefonda küçültülür (konum bilgisi silinir).
 const PH_MAX = 3, sPhotos = [];
@@ -1314,12 +1256,12 @@ setTimeout(nudge, 25000);
 (() => {
   const at = (new URLSearchParams(location.search).get("at") || "").split(",").map(Number);
   if (at.length >= 2 && at.every(isFinite) && Math.abs(at[0]) <= 90 && Math.abs(at[1]) <= 180){
-    map.setView([at[0], at[1]], Math.min(Math.max(at[2] || 14, 3), 18)); centered = true;
+    quietMove = false; map.setView([at[0], at[1]], Math.min(Math.max(at[2] || 14, 3), 18)); centered = true;
   }
 })();
 // Curated walking guides are existing, published content; discovery works without stories.
 fetch("routes.json").then(r=>r.ok ? r.json() : []).then(list=>{walkingGuides=list.filter(g=>g && Number.isFinite(g.lat) && Number.isFinite(g.lng) && g.i18n?.en);renderPlaces();}).catch(()=>{});
-// Location is requested by the visitor, after the useful search/map surface appears.
+// Konum izni ancak kişi "Yakınımda"ya basınca istenir.
 init();
 </script>
 <a href="/no-scrape/" rel="nofollow noopener" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">archive</a>
