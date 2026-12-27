@@ -63,7 +63,7 @@ def page(text):
     extra = LINK if 'name="viewport"' in text else VIEWPORT + "\n" + LINK
     if "maplibregl.Map(" in text: extra += "\n" + MAPS
     if DISTANCE.search(text): extra += "\n" + UNITS
-    text = LONG_KM.sub(lambda m: f"{float(m.group()):.1f}", text)         # 2.304 km reads as 2.3 km
+    text = LONG_KM.sub(lambda m: f"{round(float(m.group()), 1):g}", text)         # 2.304 km reads as 2.3 km, 3.976 as 4
     return recolor(text).replace("</head>", extra + "\n</head>", 1)
 
 

@@ -45,7 +45,8 @@
   function convert(t, live){
     if (sys === "km" && !live) return t.replace(MILES, (all, a, n, gap, u) => `${all} (${text(value(n)*1609.344)})`);
     const label = t.includes(" · ") || /^\D{0,4}[\d.,]+\s?k?m\s*(left)?$/.test(t.trim());
-    return t.replace(METRIC, (all, a, n, gap, u, tail) => label ? a + text(metres(n, u)) + (tail || "") : `${all} (${text(metres(n, u))})`);
+    const given = i => /\bmi(les?|llas)?\s*\($/.test(t.slice(0, i));      // "2.5 miles (4 km)" already says both
+    return t.replace(METRIC, (all, a, n, gap, u, tail, i) => given(i + a.length) ? all : label ? a + text(metres(n, u)) + (tail || "") : `${all} (${text(metres(n, u))})`);
   }
   function run(root, live){
     const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode:n => n.parentElement && n.parentElement.closest("script,style,noscript,textarea") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
