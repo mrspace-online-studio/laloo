@@ -98,6 +98,27 @@ def places(ps, theme):
 
 
 # ---------- Tur ----------
+# Bir yürüyüş tek sayfada durur, İngilizce sayfada Türkçe sözcük kalmaz (Kasım'daki eski rotalarda ikisi de olmuştu; tests/test_routes.py onlara da bakar)
+TURKISH = re.compile(r"\b(m[üu]zesi|müze|botanik|bah[çc]e(si)?|kolezyum|bazilika(s[ıi])?|katedral(i)?|sahili|[çc]evresi|k[ıi]z[ıi]l|meydan[ıi]|[şs]ehir|merkez(i)?|sanat|tepesi"
+                     r"|k[öo]pr[üu](s[üu])?|kilise(si)?|saray[ıi]|kalesi|tarih[iî]|yap[ıi]|gotik)\b", re.I)
+SPEAKS = {"TR", "CY", "AZ"}      # bu ülkelerde yerin kendi adı Türkçe olabilir
+
+
+def same_walk(a, b):
+    """İki durak listesi [(lat, lng)] aynı yürüyüş mü? Beş duraktan dördü iki yönde de aynı noktadaysa evet."""
+    def share(x, y): return sum(any(dist(*p, *q) < 150 for q in y) for p in x) / len(x)
+    return bool(a and b) and min(share(a, b), share(b, a)) >= 0.8
+
+
+def spots(t): return [(s["lat"], s["lng"]) for d in t["days"] for s in d["stops"]]
+
+
+def twin(t, others):
+    """Aynı şehirde aynı yürüyüşü anlatan başka tur var mı?"""
+    hit = next((o for o in others if o["city"] == t["city"] and same_walk(spots(t), spots(o))), None)
+    return [f"same walk as {hit['h1']}"] if hit else []
+
+
 def off_path(pts, lat, lng):
     best = 1e9
     k = max(0.2, math.cos(math.radians(lat)))
@@ -117,6 +138,9 @@ def tour(t, city):
     if t.get("city") != city["id"]: bad.append("belongs to another city")
     if not (t.get("gate") or {}).get("stops"): bad.append("stops were never checked on the map")
     if not (t.get("gate") or {}).get("foot"): bad.append("never checked for ferries")
+    if city.get("country") not in SPEAKS:
+        for x in [t.get("h1") or ""] + [s["name"] for d in days for s in d["stops"]]:
+            if TURKISH.search(x): bad.append(f"Turkish word left in: {x}")
     seen = []
     for i, d in enumerate(days, 1):
         say = lambda w: bad.append(f"day {i}: {w}")
@@ -152,7 +176,7 @@ def published(tours, cities):
     out = []
     for t in tours:
         if t["city"] not in home: continue
-        bad = tour(t, home[t["city"]])
+        bad = tour(t, home[t["city"]]) or twin(t, out)
         if bad: print(f"tour kept off the site: {t.get('h1')}: {'; '.join(bad[:4])}")
         else: out.append(t)
     return out
