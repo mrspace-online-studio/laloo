@@ -295,7 +295,7 @@ def build(city, theme, all_places, helpers, sponsors, used):
 def city_titles(state, cities):
     """Şehir id -> Wikivoyage başlığı ve okunma. Adı tutmayan şehir (40 km'den uzak) atlanır."""
     known = state.setdefault("titles", {})
-    miss = [c for c in cities if c["id"] not in known]
+    miss = [c for c in cities if c["id"] not in known or known[c["id"]][0] != TITLES.get(c["id"], known[c["id"]][0])]   # elle verilen ad değiştiyse yeniden sor
     for part in chunks(miss, 50):
         ask = {TITLES.get(c["id"], c["name"]): c for c in part}
         pages, red = wiki(VOY, prop="coordinates|pageviews", pvipdays="30", redirects="1", colimit="500", titles="|".join(ask))

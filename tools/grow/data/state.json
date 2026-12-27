@@ -669,7 +669,7 @@
    371
   ],
   "nyc": [
-   "New York City",
+   "Manhattan",
    2711
   ],
   "orlando": [
@@ -940,13 +940,10 @@
  "tours": {
   "rome/museums": "2026-12-27",
   "istanbul/landmarks": "2026-12-27",
-  "la/landmarks": "2026-12-27",
   "lisbon/landmarks": "2026-12-27 only 1 full day from 14 places ()",
   "kyoto/sacred": "2026-12-27",
-  "athens/old-city": "2026-12-27",
-  "edinburgh/landmarks": "2026-12-27",
   "singapore/green": "2026-12-27 only 1 full day from 17 places ()",
-  "paris/museums": "2026-12-27",
-  "nyc/landmarks": "2026-12-27 only 0 good places"
- }
+  "paris/museums": "2026-12-27"
+ },
+ "open_now": 12
 }
