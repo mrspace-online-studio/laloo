@@ -19,6 +19,7 @@ def main():
     n_city, n_tour = int(os.environ.get("GROW_CITIES", "2")), int(os.environ.get("GROW_TOURS", "2"))
     state, notes, bad = load("state.json", {}), [], []
     cities = sb_all("cities?select=id,name,country,min_lat,min_lng,max_lat,max_lng,active&order=id")
+    n_city = state.pop("open_now", n_city)              # bir kerelik daha büyük açılış
     print(f"{len(cities)} cities in the database")
     for label, step in (("cities", lambda: C.open_cities(state, cities, n_city)), ("queue", lambda: C.refill(state, cities)),
                         ("routes", lambda: R.grow(state, [c for c in cities if c["active"]], slug_of, n_tour))):

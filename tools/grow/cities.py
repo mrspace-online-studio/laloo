@@ -12,6 +12,7 @@ MIN_TOILETS = 15            # kutuda en az umumi tuvalet
 MIN_CENTER = 4              # merkeze 2 km içinde en az
 RETRY_DAYS = 120            # yetersiz çıkan şehir bu kadar gün sonra yeniden denenir (OSM büyür)
 QUEUE = 12                  # önceden kontrol edilip hazır bekleyen şehir
+SCORE_MINUTES = float(os.environ.get("SCORE_MINUTES", "6"))
 MAX_CITIES = int(os.environ.get("MAX_CITIES", "900"))   # ücretsiz veritabanı sınırı (500 MB) için emniyet
 GOOD = ("Star cities", "Guide cities", "Usable cities", "Huge city articles")
 AVOID = {"AF", "BF", "CF", "HT", "IQ", "IR", "KP", "LY", "ML", "NE", "SD", "SO", "SS", "SY", "UA", "YE"}   # şu an gezi uyarısı olan ülkeler
@@ -184,8 +185,8 @@ def sights(r):
 def rank(r, in_country):
     """Ünlü gezi yerleri x gezginlerin okuması (kaç dilde rehberi olduğu dahil), ülkedeki şehir sayımıza göre kısılmış.
     Ziyaretçilerin sitede arayıp bulamadığı şehir öne geçer."""
-    read = math.sqrt(r["v"] + 20) * (1 + r["l"] / 10) * r.get("b", 1)
-    return (r.get("s") or 0) * read / (1 + in_country / 6) * (1 + 2 * min(2, r.get("asked") or 0))
+    read = (r["v"] + 20) ** 0.4 * (1 + r["l"] / 10) * r.get("b", 1)
+    return (r.get("s") or 0) ** 1.4 * read / (1 + in_country / 8) * (1 + 2 * min(2, r.get("asked") or 0))
 
 
 def refill(state, cities):
@@ -205,17 +206,19 @@ def refill(state, cities):
     todo = [r for t, r in rows.items() if t not in done and not (t in rejected and rejected[t][0] > limit)]
     inside = lambda r: any(c["min_lat"] <= r["lat"] <= c["max_lat"] and c["min_lng"] <= r["lng"] <= c["max_lng"] for c in boxes)
     todo = [r for r in todo if not inside(r)]                     # zaten haritada olan
-    # Gezi yeri puanı aylık havuzda saklanır; her koşuda en umutlu 150 adayın eksik puanı tamamlanır
+    # Gezi yeri puanı aylık havuzda saklanır; her koşuda en umutlu 150 adaydan eksik olanlar, süre yettiğince tamamlanır
     todo.sort(key=lambda r: -(r["v"] + 5) * (1 + r["l"] / 5) * r.get("b", 1) * (1 + 9 * bool(r.get("asked"))))
     known = {r["t"]: r for r in load("pool.json", {}).get("cities", [])}
     fresh = [r for r in todo[:150] if r.get("s") is None]
+    start = time.time()
     for r in fresh:
+        if time.time() - start > SCORE_MINUTES * 60: break
         r["s"] = sights(r)
         if r["t"] in known: known[r["t"]]["s"] = r["s"]
         time.sleep(0.5)
     if fresh:
         p = load("pool.json", {}); p["cities"] = list(known.values()); save("pool.json", p, compact=True)
-        print(f"  sight scores: {len(fresh)}")
+        print(f"  sight scores: {sum(1 for r in fresh if r.get('s') is not None)} of {len(fresh)} in {time.time() - start:.0f} s")
     todo = [r for r in todo if r.get("s")]
     tries = 0
     while len(queue) < QUEUE and todo and tries < 40:

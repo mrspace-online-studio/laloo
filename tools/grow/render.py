@@ -44,6 +44,10 @@ def wc_name(b):
     return generic.get(b["name"], b["name"])
 
 
+def off_txt(b):
+    return f"{b['off']} m off the walk" if b["off"] >= 30 else "right on the walk"
+
+
 def day_html(t, i, d):
     first, last = d["stops"][0]["name"], d["stops"][-1]["name"]
     tl, run = [], 0
@@ -56,8 +60,7 @@ def day_html(t, i, d):
         row = [f"<span>🚶 {dist_txt(leg['m'])} · {leg['min']} min</span>"]
         for b in d["breaks"]:
             if run <= b["at"] < end:
-                off = f"{b['off']} m off the walk" if b["off"] >= 30 else "right on the walk"
-                row.append(f'<span class="hp">{"🚻" if b["kind"] == "public" else "💧"} {e(wc_name(b))}{" · " + e(b["info"].replace(",", " ·")) if b.get("info") and b["kind"] == "public" else ""} · {off}</span>')
+                row.append(f'<span class="hp">{"🚻" if b["kind"] == "public" else "💧"} {e(wc_name(b))}{" · " + e(b["info"].replace(",", " ·")) if b.get("info") and b["kind"] == "public" else ""} · {off_txt(b)}</span>')
         for c in d["cafes"]:
             if run <= c["at"] < end: row.append(f'<span class="hp">☕ {e(c["name"])}: {e(c["text"])}</span>')
         for a in d["ads"]:
@@ -67,7 +70,7 @@ def day_html(t, i, d):
         tl.append('<li class="sg rv">' + "".join(row) + "</li>")
         run += leg["m"]
     cards = "".join(f'<div class="tc rv"><div class="ic g">{"🚻" if b["kind"] == "public" else "💧"}</div><div><b>{e(wc_name(b))}</b>'
-                    f'<span>{e(b["info"] or "No fee or hours listed")} · {b["off"]} m from the walk</span>'
+                    f'<span>{e(b["info"] or "No fee or hours listed")} · {off_txt(b)}</span>'
                     f'<span><a href="/?at={b["lat"]:.4f},{b["lng"]:.4f},17&amp;ref=tour-{e(t["city"])}">Open on the Laloo map</a></span></div></div>' for b in d["breaks"])
     toil = f"{d['wc_total']} public toilet{'s' if d['wc_total'] != 1 else ''} along the way"
     return (f'<section class="day" data-d="{i}" id="day-{i+1}"><h2>Day {i+1}: {e(first)} to {e(last)}</h2>'

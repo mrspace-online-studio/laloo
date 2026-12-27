@@ -2,7 +2,7 @@
 Yerler ve anlatım Wikivoyage'dan (CC BY-SA, sayfada kaynak gösterilir), tuvalet ve su Laloo verisinden (OpenStreetMap),
 yürüyüş yolu ve süresi FOSSGIS yaya yönlendiricisinden gelir. Kaynakta olmayan saat, ücret ya da iddia yazılmaz."""
 import html, itertools, json, math, os, re, time, urllib.parse
-from datetime import date
+from datetime import date, timedelta
 
 from .common import DATA, VOY, chunks, claim_ids, dist, entities, http, load, save, sb_all, slugify, wiki
 
@@ -79,6 +79,8 @@ def plain(s):
     s = re.sub(r"'{2,}|<[^>]+>|__\w+__", "", s)
     s = re.sub(r"\s*—\s*", ", ", html.unescape(s)).replace("\xa0", " ").replace("–", "-")
     s = re.sub(r"\(\s*[,;]?\s*\)", "", s)
+    s = s.strip(" ,;.") if len(s) < 2 else s.strip()
+    s = s[:1].upper() + s[1:]
     return re.sub(r"\s+([.,;:])", r"\1", re.sub(r"\s+", " ", s)).strip(" ,;")
 
 
@@ -294,10 +296,12 @@ def city_titles(state, cities):
 def grow(state, cities, slug_of, n):
     """n yeni tur kurar. Sıra: en az turu olan ve en çok okunan şehir; denenip olmayan tema 120 gün beklenir."""
     titles = city_titles(state, cities)
-    done = state.setdefault("tours", {})            # "şehir/tema": tarih ya da "sebep"
+    done = state.setdefault("tours", {})            # "şehir/tema": "tarih" ya da "tarih sebep"; olmayan 120 gün sonra yeniden denenir
+    old = (date.today() - timedelta(days=120)).isoformat()
+    for k in [k for k, v in done.items() if " " in v and v[:10] < old]: del done[k]
     made, tries = [], 0
     def turns(cid): return sum(1 for k in done if k.startswith(cid + "/"))
-    order = sorted((c for c in cities if titles.get(c["id"], [""])[0]), key=lambda c: (turns(c["id"]), -titles[c["id"]][1]))
+    order = sorted((c for c in cities if titles.get(c["id"], ["", 0])[0]), key=lambda c: (turns(c["id"]), -titles[c["id"]][1]))
     want = [tuple(x.split("/")) for x in os.environ.get("GROW_WANT", "").split(",") if "/" in x]
     if want: order = sorted((c for c in cities if c["id"] in {w[0] for w in want}), key=lambda c: [w[0] for w in want].index(c["id"]))
     for c in order:
@@ -313,12 +317,12 @@ def grow(state, cities, slug_of, n):
             cafes = [p for p in ls if p["type"] in ("eat", "drink") and OLD_CAFE.search(p["text"]) and not closed(p)]
             helpers = sb_all(f"places?select=kind,name,info,lat,lng&city=eq.{c['id']}&active=eq.true&kind=in.(public,water)&lat=not.is.null&order=id")
             ads = sb_all(f"businesses?select=name,lat,lng,blurb,website&active=eq.true&city=eq.{c['id']}&lat=not.is.null&order=id")
-            old = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((DATA / "tours").glob(f"{c['id']}--*.json"))]
-            names = {s["name"] for t in old if t["theme"] != theme for d in t["days"] for s in d["stops"]}
+            prev = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((DATA / "tours").glob(f"{c['id']}--*.json"))]
+            names = {s["name"] for t in prev if t["theme"] != theme for d in t["days"] for s in d["stops"]}
             tour, why = build(dict(c, slug=slug_of(c)), theme, sights, helpers, ads, {"cafes": cafes, "names": names})
         except Exception as e:
             print(f"  ! {c['id']}/{theme}: {type(e).__name__} {e}"); continue        # ağ hatası: sonraki koşuda yeniden
-        done[f"{c['id']}/{theme}"] = date.today().isoformat() if tour else why
+        done[f"{c['id']}/{theme}"] = date.today().isoformat() + ("" if tour else " " + why)
         if not tour: print(f"  - {c['id']}/{theme}: {why} (from {len(ls)} listings, {len(sights)} known places)"); continue
         save(f"tours/{c['id']}--{tour['slug']}.json", tour, compact=True)
         made.append(tour)
