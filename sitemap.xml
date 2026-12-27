@@ -19,7 +19,13 @@
     <loc>https://www.laloo.org/amsterdam/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/ankara/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/antalya/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/antwerp/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/athens/</loc>
@@ -298,6 +304,9 @@
     <loc>https://www.laloo.org/boston/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/bratislava/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/brisbane/</loc>
   </url>
   <url>
@@ -385,7 +394,13 @@
     <loc>https://www.laloo.org/de/amsterdam/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/de/ankara/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/de/antalya/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/de/antwerp/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/de/athens/</loc>
@@ -434,6 +449,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/de/boston/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/de/bratislava/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/de/brisbane/</loc>
@@ -512,6 +530,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/de/doha/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/de/dresden/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/de/dubai/</loc>
@@ -742,6 +763,9 @@
     <loc>https://www.laloo.org/de/oslo/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/de/ottawa/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/de/oxford/</loc>
   </url>
   <url>
@@ -835,6 +859,9 @@
     <loc>https://www.laloo.org/de/salzburg/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/de/samarkand/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/de/san-diego/</loc>
   </url>
   <url>
@@ -883,6 +910,9 @@
     <loc>https://www.laloo.org/de/singapore/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/de/skopje/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/de/sofia/</loc>
   </url>
   <url>
@@ -901,6 +931,9 @@
     <loc>https://www.laloo.org/de/tallinn/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/de/tashkent/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/de/tbilisi/</loc>
   </url>
   <url>
@@ -913,10 +946,16 @@
     <loc>https://www.laloo.org/de/thessaloniki/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/de/tirana/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/de/tokyo/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/de/toronto/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/de/turin/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/de/valencia/</loc>
@@ -946,6 +985,12 @@
     <loc>https://www.laloo.org/de/washington-dc/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/de/yerevan/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/de/zagreb/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/de/zurich/</loc>
   </url>
   <url>
@@ -956,6 +1001,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/doha/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/dresden/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/dubai/</loc>
@@ -985,7 +1033,13 @@
     <loc>https://www.laloo.org/es/amsterdam/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/es/ankara/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/es/antalya/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/es/antwerp/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/es/athens/</loc>
@@ -1034,6 +1088,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/es/boston/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/es/bratislava/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/es/brisbane/</loc>
@@ -1112,6 +1169,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/es/doha/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/es/dresden/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/es/dubai/</loc>
@@ -1342,6 +1402,9 @@
     <loc>https://www.laloo.org/es/oslo/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/es/ottawa/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/es/oxford/</loc>
   </url>
   <url>
@@ -1435,6 +1498,9 @@
     <loc>https://www.laloo.org/es/salzburg/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/es/samarkand/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/es/san-diego/</loc>
   </url>
   <url>
@@ -1483,6 +1549,9 @@
     <loc>https://www.laloo.org/es/singapore/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/es/skopje/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/es/sofia/</loc>
   </url>
   <url>
@@ -1501,6 +1570,9 @@
     <loc>https://www.laloo.org/es/tallinn/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/es/tashkent/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/es/tbilisi/</loc>
   </url>
   <url>
@@ -1513,10 +1585,16 @@
     <loc>https://www.laloo.org/es/thessaloniki/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/es/tirana/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/es/tokyo/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/es/toronto/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/es/turin/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/es/valencia/</loc>
@@ -1546,6 +1624,12 @@
     <loc>https://www.laloo.org/es/washington-dc/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/es/yerevan/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/es/zagreb/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/es/zurich/</loc>
   </url>
   <url>
@@ -1567,7 +1651,13 @@
     <loc>https://www.laloo.org/fr/amsterdam/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/fr/ankara/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/fr/antalya/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/fr/antwerp/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/fr/athens/</loc>
@@ -1616,6 +1706,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/fr/boston/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/fr/bratislava/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/fr/brisbane/</loc>
@@ -1694,6 +1787,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/fr/doha/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/fr/dresden/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/fr/dubai/</loc>
@@ -1924,6 +2020,9 @@
     <loc>https://www.laloo.org/fr/oslo/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/fr/ottawa/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/fr/oxford/</loc>
   </url>
   <url>
@@ -2017,6 +2116,9 @@
     <loc>https://www.laloo.org/fr/salzburg/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/fr/samarkand/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/fr/san-diego/</loc>
   </url>
   <url>
@@ -2065,6 +2167,9 @@
     <loc>https://www.laloo.org/fr/singapore/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/fr/skopje/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/fr/sofia/</loc>
   </url>
   <url>
@@ -2083,6 +2188,9 @@
     <loc>https://www.laloo.org/fr/tallinn/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/fr/tashkent/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/fr/tbilisi/</loc>
   </url>
   <url>
@@ -2095,10 +2203,16 @@
     <loc>https://www.laloo.org/fr/thessaloniki/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/fr/tirana/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/fr/tokyo/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/fr/toronto/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/fr/turin/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/fr/valencia/</loc>
@@ -2126,6 +2240,12 @@
   </url>
   <url>
     <loc>https://www.laloo.org/fr/washington-dc/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/fr/yerevan/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/fr/zagreb/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/fr/zurich/</loc>
@@ -2350,6 +2470,9 @@
     <loc>https://www.laloo.org/oslo/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/ottawa/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/oxford/</loc>
   </url>
   <url>
@@ -2491,10 +2614,19 @@
     <loc>https://www.laloo.org/routes/hong-kong/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/routes/hong-kong/landmarks-in-3-days/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/routes/hong-kong/rota-2/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/routes/istanbul-old-city-toilets-sultanahmet-grand-bazaar/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/routes/istanbul/landmarks-in-3-days/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/routes/kyoto/sacred-places-in-3-days/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/routes/lisbon/</loc>
@@ -2623,6 +2755,9 @@
     <loc>https://www.laloo.org/routes/paris/louvre-and-palais-royal/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/routes/paris/museums-in-3-days/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/routes/paris/rota-1/</loc>
   </url>
   <url>
@@ -2654,6 +2789,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/routes/rome/ancient-rome/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/routes/rome/landmarks-in-3-days/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/routes/rome/river-and-squares/</loc>
@@ -2695,6 +2833,9 @@
     <loc>https://www.laloo.org/routes/tokyo/harajuku-and-yoyogi/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/routes/tokyo/landmarks-in-2-days/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/routes/vatican/</loc>
   </url>
   <url>
@@ -2717,6 +2858,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/salzburg/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/samarkand/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/san-diego/</loc>
@@ -2765,6 +2909,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/singapore/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/skopje/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/sofia/</loc>
@@ -2878,6 +3025,9 @@
     <loc>https://www.laloo.org/tallinn/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/tashkent/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/tbilisi/</loc>
   </url>
   <url>
@@ -2891,6 +3041,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/thessaloniki/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/tirana/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/tokyo/</loc>
@@ -2917,7 +3070,13 @@
     <loc>https://www.laloo.org/tr/amsterdam/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/tr/ankara/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/tr/antalya/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/tr/antwerp/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/tr/athens/</loc>
@@ -2966,6 +3125,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/tr/boston/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/tr/bratislava/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/tr/brisbane/</loc>
@@ -3044,6 +3206,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/tr/doha/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/tr/dresden/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/tr/dubai/</loc>
@@ -3274,6 +3439,9 @@
     <loc>https://www.laloo.org/tr/oslo/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/tr/ottawa/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/tr/oxford/</loc>
   </url>
   <url>
@@ -3367,6 +3535,9 @@
     <loc>https://www.laloo.org/tr/salzburg/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/tr/samarkand/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/tr/san-diego/</loc>
   </url>
   <url>
@@ -3415,6 +3586,9 @@
     <loc>https://www.laloo.org/tr/singapore/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/tr/skopje/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/tr/sofia/</loc>
   </url>
   <url>
@@ -3433,6 +3607,9 @@
     <loc>https://www.laloo.org/tr/tallinn/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/tr/tashkent/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/tr/tbilisi/</loc>
   </url>
   <url>
@@ -3445,10 +3622,16 @@
     <loc>https://www.laloo.org/tr/thessaloniki/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/tr/tirana/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/tr/tokyo/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/tr/toronto/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/tr/turin/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/tr/valencia/</loc>
@@ -3478,7 +3661,16 @@
     <loc>https://www.laloo.org/tr/washington-dc/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/tr/yerevan/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/tr/zagreb/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/tr/zurich/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/turin/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/valencia/</loc>
@@ -3506,6 +3698,12 @@
   </url>
   <url>
     <loc>https://www.laloo.org/washington-dc/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/yerevan/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/zagreb/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/zurich/</loc>

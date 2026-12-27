@@ -944,7 +944,83 @@
   "kyoto/sacred": "2026-12-27",
   "singapore/green": "2026-12-27 only 1 full day from 17 places ()",
   "paris/museums": "2026-12-27",
-  "rome/landmarks": "2026-12-27"
+  "rome/landmarks": "2026-12-27",
+  "nyc/landmarks": "2026-12-27 only 0 good places",
+  "hong-kong/landmarks": "2026-12-27",
+  "tokyo/landmarks": "2026-12-27"
  },
- "open_now": 12
+ "opened": [
+  {
+   "id": "yerevan",
+   "name": "Yerevan",
+   "country": "AM",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "tirana",
+   "name": "Tirana",
+   "country": "AL",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "bratislava",
+   "name": "Bratislava",
+   "country": "SK",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "ankara",
+   "name": "Ankara",
+   "country": "TR",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "dresden",
+   "name": "Dresden",
+   "country": "DE",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "samarkand",
+   "name": "Samarkand",
+   "country": "UZ",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "turin",
+   "name": "Turin",
+   "country": "IT",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "zagreb",
+   "name": "Zagreb",
+   "country": "HR",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "ottawa",
+   "name": "Ottawa",
+   "country": "CA",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "antwerp",
+   "name": "Antwerp",
+   "country": "BE",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "skopje",
+   "name": "Skopje",
+   "country": "MK",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "tashkent",
+   "name": "Tashkent",
+   "country": "UZ",
+   "date": "2026-12-27"
+  }
+ ]
 }
