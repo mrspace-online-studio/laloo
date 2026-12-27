@@ -941,10 +941,12 @@
   "rome/museums": "2026-12-27",
   "istanbul/landmarks": "2026-12-27",
   "la/landmarks": "2026-12-27",
-  "lisbon/landmarks": "2026-12-27 only 1 full day",
-  "kyoto/sacred": "2026-12-27 only 1 full day",
+  "lisbon/landmarks": "2026-12-27 only 1 full day from 12 places ()",
+  "kyoto/sacred": "2026-12-27 only 1 full day from 40 places (5.8 km, 5.2 km)",
   "athens/old-city": "2026-12-27",
   "edinburgh/landmarks": "2026-12-27",
-  "singapore/green": "2026-12-27 only 1 full day"
+  "singapore/green": "2026-12-27 only 1 full day from 17 places ()",
+  "paris/museums": "2026-12-27",
+  "nyc/landmarks": "2026-12-27 only 0 good places"
  }
 }
