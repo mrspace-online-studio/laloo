@@ -31,6 +31,9 @@ jobs:
       - name: Test growth worker
         if: github.event_name == 'pull_request'
         run: python3 -m unittest discover -s tests -p test_grow.py -v
+      - name: Test route pages
+        if: github.event_name == 'pull_request'
+        run: python3 -m unittest discover -s tests -p test_routes.py -v
       - name: Build sitemap and changed URL list
         run: python3 tools/indexing.py build ${{ github.event_name != 'pull_request' && '--compare-live' || '' }}
       - name: Stage public files

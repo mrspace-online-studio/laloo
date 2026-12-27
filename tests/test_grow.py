@@ -172,6 +172,15 @@ class Gate(unittest.TestCase):
         self.assertIn("another city", self.broken(lambda t: t.update(city="rome2")))
         self.assertEqual(gate.published([sound_tour()], [dict(ROME, active=False)]), [])
 
+    def test_same_walk_twice_and_turkish_words(self):
+        twin = dict(sound_tour(), slug="galleries-in-2-days", h1="Rome's galleries in 2 days", theme="galleries")
+        self.assertEqual(gate.twin(twin, [sound_tour()]), ["same walk as Rome's museums in 2 days"])
+        with redirect_stdout(io.StringIO()): self.assertEqual(len(gate.published([sound_tour(), twin], [ROME])), 1)
+        self.assertEqual(gate.twin(dict(twin, city="nice"), [sound_tour()]), [])
+        self.assertIn("Turkish word", self.broken(lambda t: t["days"][0]["stops"][1].update(name="Kolezyum")))
+        self.assertIn("Turkish word", self.broken(lambda t: t.update(h1="Osaka Castle and cevresi")))
+        self.assertEqual(gate.tour(dict(sound_tour(), h1="Galata Köprüsü"), dict(ROME, country="TR")), [])
+
     def test_places(self):
         p = {"name": "Musei Capitolini", "q": "Q333906", "lat": 41.893, "lng": 12.483, "wd": {"latitude": 41.8929, "longitude": 12.4826}}
         el = lambda **t: [{"type": "way", "center": {"lat": 41.893, "lon": 12.483}, "tags": t}]
