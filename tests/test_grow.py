@@ -57,6 +57,10 @@ class Tours(unittest.TestCase):
         self.assertTrue(T.closed({"text": "A lovely old palace with a famous garden and a view.", "hours": "Closed for restoration"}))
         self.assertFalse(T.closed({"text": "A lovely old palace with a famous garden and a view.", "hours": "Tue-Sun 09:00-17:00, closed Mon"}))
 
+    def test_old_arena_is_not_a_stadium(self):
+        self.assertTrue(T.SPORT.search("arena") and T.OLD.search("Roman amphitheatre | arena"))
+        self.assertFalse(T.SOUR.search("Go early to avoid the queues at the entrance.")); self.assertTrue(T.SOUR.search("A place that is best avoided."))
+
     def test_no_half_parenthesis(self):
         self.assertEqual(T.short("The Pantry on Figueroa Street boasts that it has never closed since it first opened in 1924 (want proof? There are no locks)."),
                          "The Pantry on Figueroa Street boasts that it has never closed since it first opened in 1924.")

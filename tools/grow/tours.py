@@ -35,8 +35,9 @@ ORDER = ["landmarks", "museums", "old-city", "green", "sacred"]
 SKIP_NAME = re.compile(r"\b(tour|tours|pass|card|bus|tram|airport|station|information|cruise|segway|hop|class|rental|hotel|hostel|festival)\b", re.I)
 SKIP_TEXT = re.compile(r"(permanently|temporarily) closed|closed (for|until|since|due|down)|\bis closed\b|been demolished|under (re)?construction|no longer (open|exists)|not open to the public|closed to (the )?(public|visitors)|\b(fuck\w*|shit(ty|s)?|cunts?)\b", re.I)
 SKIP_TYPE = re.compile(r"university|embassy|company|sport|stadium|event|festival|human|airline|hotel|cemetery|neighbo|quarter|municipal|district|borough|street|organi[sz]ation|theme park", re.I)
+OLD = re.compile(r"amphitheat|ancient|archaeolog|roman|ruin", re.I)      # Kolezyum spor alanı sayılmaz
 SPORT = re.compile(r"stadium|sport|football|arena|soccer|baseball|racecourse|convention", re.I)
-SOUR = re.compile(r"tourist trap|overpriced|lacklustre|lackluster|mediocre|complain|disappoint|\bscam|\brude\b|not worth|avoid", re.I)   # tavsiye edilmeyen yer rotaya girmez
+SOUR = re.compile(r"tourist trap|overpriced|lacklustre|lackluster|mediocre|complain|disappoint|\bscam|\brude\b|not worth (it|the|a )|(best|better) avoided|avoid (this|it)\b", re.I)   # tavsiye edilmeyen yer rotaya girmez
 OLD_CAFE = re.compile(r"\b(since|founded|established|opened|dating|dates|open(ed)? in)\b[^.]{0,40}\b(1[5-8]\d\d|19[0-5]\d)\b|\bhistoric(al)? (caf|coffee|bar|pub)", re.I)
 
 
@@ -336,9 +337,19 @@ def grow(state, cities, slug_of, n):
         title = titles[c["id"]][0]
         try:
             ls = [p for p in listings(title) if c["min_lat"] <= p["lat"] <= c["max_lat"] and c["min_lng"] <= p["lng"] <= c["max_lng"]]
-            sights = rate([p for p in ls if p["type"] in ("see", "do") and p["text"] and not SKIP_NAME.search(p["name"]) and not closed(p)])
-            sights = twins([p for p in sights if p["fame"] >= 3 and not SKIP_TYPE.search(" | ".join(p["kinds"][:1])) and not SPORT.search(" | ".join(p["kinds"]))
-                            and not SOUR.search(short(p["text"]))])
+            raw = [p for p in ls if p["type"] in ("see", "do") and p["text"]]
+            for p in raw:
+                if closed(p) and re.fullmatch(r"Q\d+", p["q"]): print(f"    guide says closed {p['name']}: {(short(p['text']) + ' | ' + p['hours'])[:140]}")
+            sights = rate([p for p in raw if not SKIP_NAME.search(p["name"]) and not closed(p)])
+            def unfit(p):
+                kinds = " | ".join(p["kinds"])
+                if p["fame"] < 3: return "little known"
+                if SKIP_TYPE.search(p["kinds"][0] if p["kinds"] else "") and not OLD.search(kinds): return "kind: " + p["kinds"][0]
+                if SPORT.search(kinds) and not OLD.search(kinds): return "kind: " + kinds
+                return "guide does not recommend it" if SOUR.search(short(p["text"])) else ""
+            for p in sights:
+                if p["fame"] >= 60 and unfit(p): print(f"    famous but not used {p['name']}: {unfit(p)[:80]}")
+            sights = twins([p for p in sights if not unfit(p)])
             cafes = [p for p in ls if p["type"] in ("eat", "drink") and OLD_CAFE.search(p["text"]) and not closed(p) and not SOUR.search(p["text"])]
             helpers = sb_all(f"places?select=kind,name,info,lat,lng&city=eq.{c['id']}&active=eq.true&kind=in.(public,water)&lat=not.is.null&order=id")
             ads = sb_all(f"businesses?select=name,lat,lng,blurb,website&active=eq.true&city=eq.{c['id']}&lat=not.is.null&order=id")

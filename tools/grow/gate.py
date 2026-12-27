@@ -37,7 +37,7 @@ class Down(RuntimeError):
 
 
 def ask(query):
-    els = overpass(query)
+    els = overpass(query, timeout=45)
     if els is None: raise Down("map service did not answer")
     return els
 

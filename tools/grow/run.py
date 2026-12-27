@@ -27,7 +27,9 @@ def main():
         try: got = step()
         except Exception as e:
             traceback.print_exc(); bad.append(f"{label}: {e}"); continue
-        if label == "cities" and got and not DRY: state.pop("open_now", None)
+        if label == "cities" and not DRY and "open_now" in state:          # yetişmeyen şehirler sonraki koşuda açılır
+            state["open_now"] -= len(got)
+            if state["open_now"] <= 0: del state["open_now"]
         names = [x.get("h1") or x["name"] for x in got]
         notes.append(f"queue {len(names)}" if label == "queue" else f"+{len(names)} {label}" + (f" ({', '.join(names)})" if names else ""))
         if label == "queue" and not names: bad.append("no city is ready to open")
