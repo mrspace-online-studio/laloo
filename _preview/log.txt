@@ -18,14 +18,18 @@ ch {'lead': 'De Bijenkorf', 'd': '100 m', 'label': 'Nearest free restroom', 'det
 shot c1-ev
 pull up {'lead': 'De Bijenkorf', 'd': '100 m', 'label': 'Nearest free restroom', 'det': 'Free Store hours', 'open': True, 'rows': 40, 'line': 'AmsterdamWaar is het toilet?', 'map': 322, 'over': 0}
 shot c2-cek
-scroll 490
+scroll 482
 shot c3-kaydir
 back to top 0 {'lead': 'De Bijenkorf', 'd': '100 m', 'label': 'Nearest free restroom', 'det': 'Free Store hours', 'open': False, 'rows': 40, 'line': 'AmsterdamWaar is het toilet?', 'map': 322, 'over': 0}
 pull down {'lead': 'De Bijenkorf', 'd': '100 m', 'label': 'Nearest free restroom', 'det': 'Free Store hours', 'open': False, 'rows': 40, 'line': 'AmsterdamWaar is het toilet?', 'map': 322, 'over': 0}
 venice {'lead': 'Venice Beach restrooms at Rose Ave', 'd': '160 m', 'label': 'Nearest free restroom', 'det': 'Free Daytime, roughly sunrise to sunset', 'open': False, 'rows': 10, 'line': 'Los AngelesWhere is the restroom?', 'map': 200, 'over': 0}
 shot z1-ev
+shop pins 1
+shop {'lead': 'Heron CA', 'd': '140 m', 'label': 'Local spot', 'det': 'Local spot 10:30am to 5pm (5:30pm Fri to Sun)', 'open': False, 'rows': 11, 'line': 'Los AngelesWhere is the restroom?', 'map': 200, 'over': 0}
+shot z3-dukkan
+shot z4-dukkan-acik
 shot z2-yakin
-shop pins 0
+shot z6-boy
 shot z5-grup
 tr {'lead': 'Umumi tuvalet', 'd': '590 m', 'label': 'Harita ortasına en yakın', 'det': 'Ücretli', 'open': False, 'rows': 34, 'line': 'IstanbulTuvalet nerede?', 'map': 200, 'over': 0}
 shot t1-istanbul
@@ -35,7 +39,7 @@ desk {'lead': 'De Bijenkorf', 'd': '100 m', 'label': 'Nearest free restroom', 'd
 shot d1-masa
 embed {'lead': 'Sultanahmet public WC (Divan Yolu)', 'd': '100 m', 'label': 'Nearest to the map center', 'det': 'Paid Daytime', 'open': False, 'rows': 40, 'line': 'IstanbulTuvalet nerede?', 'map': 424, 'over': 0}
 shot e1-embed
-frames 1248
+frames 1613
 ffmpeg 0 
 shot a-m-giris
 shot a-m-kutu
