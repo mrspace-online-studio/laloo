@@ -1,6 +1,6 @@
 // Laloo service worker: uygulama kabuğunu saklar, veri ve harita her zaman canlı gelir
-const V = "laloo-v10-konum";
-const SHELL = ["./", "index.html", "explore.css?v=10", "assets/fonts/instrument-sans-latin-wght-normal.woff2", "logo-header.png", "favicon-32.png", "icon-192.png", "icon-512.png",
+const V = "laloo-v11-mil";
+const SHELL = ["./", "index.html", "explore.css?v=11", "assets/laloo-units.js?v=1", "assets/fonts/instrument-sans-latin-wght-normal.woff2", "logo-header.png", "favicon-32.png", "icon-192.png", "icon-512.png",
   "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css",
   "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"];
 
