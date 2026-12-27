@@ -1,5 +1,186 @@
 {
- "queue": [],
+ "queue": [
+  {
+   "id": "petra",
+   "t": "Petra",
+   "name": "Petra",
+   "country": "JO",
+   "min_lat": 30.223,
+   "min_lng": 35.306,
+   "max_lat": 30.443,
+   "max_lng": 35.561,
+   "toilets": 18,
+   "center": 9,
+   "asked": 0,
+   "views": 299,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "kaunas",
+   "t": "Kaunas",
+   "name": "Kaunas",
+   "country": "LT",
+   "min_lat": 54.79,
+   "min_lng": 23.742,
+   "max_lat": 55.01,
+   "max_lng": 24.125,
+   "toilets": 64,
+   "center": 10,
+   "asked": 0,
+   "views": 284,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "nara",
+   "t": "Nara",
+   "name": "Nara",
+   "country": "JP",
+   "min_lat": 34.573,
+   "min_lng": 135.666,
+   "max_lat": 34.793,
+   "max_lng": 135.934,
+   "toilets": 207,
+   "center": 19,
+   "asked": 0,
+   "views": 351,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "nicosia",
+   "t": "Nicosia",
+   "name": "Nicosia",
+   "country": "CY",
+   "min_lat": 35.057,
+   "min_lng": 33.232,
+   "max_lat": 35.277,
+   "max_lng": 33.501,
+   "toilets": 61,
+   "center": 31,
+   "asked": 0,
+   "views": 277,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "glasgow",
+   "t": "Glasgow",
+   "name": "Glasgow",
+   "country": "GB",
+   "min_lat": 55.755,
+   "min_lng": -4.463,
+   "max_lat": 55.975,
+   "max_lng": -4.07,
+   "toilets": 98,
+   "center": 40,
+   "asked": 0,
+   "views": 1153,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "gothenburg",
+   "t": "Gothenburg",
+   "name": "Gothenburg",
+   "country": "SE",
+   "min_lat": 57.59,
+   "min_lng": 11.761,
+   "max_lat": 57.81,
+   "max_lng": 12.173,
+   "toilets": 162,
+   "center": 47,
+   "asked": 0,
+   "views": 576,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "canberra",
+   "t": "Canberra",
+   "name": "Canberra",
+   "country": "AU",
+   "min_lat": -35.393,
+   "min_lng": 148.997,
+   "max_lat": -35.173,
+   "max_lng": 149.266,
+   "toilets": 213,
+   "center": 43,
+   "asked": 0,
+   "views": 542,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "bukhara",
+   "t": "Bukhara",
+   "name": "Bukhara",
+   "country": "UZ",
+   "min_lat": 39.657,
+   "min_lng": 64.281,
+   "max_lat": 39.877,
+   "max_lng": 64.567,
+   "toilets": 69,
+   "center": 25,
+   "asked": 0,
+   "views": 261,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "pristina",
+   "t": "Pristina",
+   "name": "Pristina",
+   "country": "XK",
+   "min_lat": 42.557,
+   "min_lng": 21.017,
+   "max_lat": 42.777,
+   "max_lng": 21.316,
+   "toilets": 21,
+   "center": 5,
+   "asked": 0,
+   "views": 610,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "brno",
+   "t": "Brno",
+   "name": "Brno",
+   "country": "CZ",
+   "min_lat": 49.09,
+   "min_lng": 16.448,
+   "max_lat": 49.31,
+   "max_lng": 16.785,
+   "toilets": 167,
+   "center": 48,
+   "asked": 0,
+   "views": 264,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "palermo",
+   "t": "Palermo",
+   "name": "Palermo",
+   "country": "IT",
+   "min_lat": 38.007,
+   "min_lng": 13.227,
+   "max_lat": 38.227,
+   "max_lng": 13.507,
+   "toilets": 28,
+   "center": 12,
+   "asked": 0,
+   "views": 457,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "luxembourg-city",
+   "t": "Luxembourg (city)",
+   "name": "Luxembourg, city",
+   "country": "LU",
+   "min_lat": 49.502,
+   "min_lng": 5.96,
+   "max_lat": 49.722,
+   "max_lng": 6.3,
+   "toilets": 114,
+   "center": 34,
+   "asked": 0,
+   "views": 297,
+   "checked": "2026-12-27"
+  }
+ ],
  "rejected": {
   "Alexandria": [
    "2026-12-27",
@@ -8,6 +189,10 @@
   "Tunis": [
    "2026-12-27",
    "not enough toilets yet (23 in city, 1 in center)"
+  ],
+  "Lahore": [
+   "2026-12-27",
+   "not enough toilets yet (6 in city, 1 in center)"
   ]
  },
  "titles": {
@@ -754,6 +939,54 @@
   "zurich": [
    "Zurich",
    463
+  ],
+  "ankara": [
+   "Ankara",
+   361
+  ],
+  "antwerp": [
+   "Antwerp",
+   341
+  ],
+  "bratislava": [
+   "Bratislava",
+   538
+  ],
+  "dresden": [
+   "Dresden",
+   317
+  ],
+  "ottawa": [
+   "Ottawa",
+   385
+  ],
+  "samarkand": [
+   "Samarkand",
+   371
+  ],
+  "skopje": [
+   "Skopje",
+   281
+  ],
+  "tashkent": [
+   "Tashkent",
+   421
+  ],
+  "tirana": [
+   "Tirana",
+   475
+  ],
+  "turin": [
+   "Turin",
+   482
+  ],
+  "yerevan": [
+   "Yerevan",
+   768
+  ],
+  "zagreb": [
+   "Zagreb",
+   367
   ]
  },
  "tours": {
@@ -764,7 +997,9 @@
   "singapore/green": "2026-12-27 only 1 full day from 17 places ()",
   "paris/museums": "2026-12-27",
   "rome/landmarks": "2026-12-27",
-  "tokyo/landmarks": "2026-12-27"
+  "tokyo/landmarks": "2026-12-27",
+  "hong-kong/landmarks": "2026-12-27",
+  "nyc/landmarks": "2026-12-27"
  },
  "opened": [
   {
