@@ -14,7 +14,9 @@
     const set = /-u-(?:.*-)?ms-(metric|ussystem|uksystem)/i.exec(tag);
     if (set) return { metric:"km", ussystem:"us", uksystem:"uk" }[set[1].toLowerCase()];
     const region = /^[a-z]{2,3}(?:-[a-z]{4})?-([a-z]{2})\b/i.exec(tag);
-    return region ? REGION[region[1].toUpperCase()] || "km" : null;
+    // iPhones outside Britain can also call plain English "en-GB", so that one counts only in Britain
+    if (!region || (/^en-GB$/i.test(tag) && !UK_ZONE.test(zone()))) return null;
+    return REGION[region[1].toUpperCase()] || "km";
   }
   const auto = () => byPhone() || byPlace();
   const miles = () => byPhone() === "uk" || (byPhone() !== "us" && byPlace() === "uk") ? "uk" : "us";   // who picks miles: yards in Britain, feet elsewhere
