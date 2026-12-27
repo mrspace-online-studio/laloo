@@ -354,6 +354,8 @@ const msg = document.getElementById("msg");
 function say(t){ msg.textContent = t; msg.style.display = t ? "block" : "none"; }
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 
+// Harita, kartın üstünde kalan boyla başlar (sonradan boy değişirse vektör harita eksik çizilebiliyor)
+if (matchMedia("(max-width: 899px)").matches) document.querySelector(".map-stage").style.height = Math.max(0, document.querySelector(".workspace").clientHeight - document.querySelector(".lead").offsetHeight) + "px";
 const map = L.map("map", { zoomControl:false }).setView([20, 10], 2);
 // Harita görünümü: OpenFreeMap vektör haritası (ücretsiz, anahtarsız). WebGL yoksa klasik OSM.
 const MAP_ATTR = '© <a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>';
@@ -591,7 +593,11 @@ const calm = () => reduced.matches ? {animate:false} : {animate:true, duration:.
 function quiet(){ quietMove = true; clearTimeout(quietTimer); quietTimer = setTimeout(() => { quietMove = false; }, 900); }
 function showOnMap(p){
   const ll = L.latLng(p.lat, p.lng), size = map.getSize(), pt = map.latLngToContainerPoint(ll), ref = refPoint();
-  if (map.getZoom() >= 14 && pt.x > 36 && pt.x < size.x-36 && pt.y > 62 && pt.y < size.y-26) return;
+  if (map.getZoom() >= 14 && pt.x > 36 && pt.x < size.x-36 && pt.y > 62 && pt.y < size.y-26){
+    // "Liste" düğmesinin altında kalmasın
+    if (mobile.matches && pt.x > size.x-160 && pt.y > size.y-78){ quiet(); map.panBy([0, pt.y-size.y+84], calm()); }
+    return;
+  }
   quiet();
   if (map.distance(ref, ll) < 4000){
     const both = L.latLngBounds([ll, ref]), a = L.point(44,66), b = L.point(44,40);
@@ -779,14 +785,15 @@ function openShop(sp){
   track("pin_click", { biz:sp.id });
 }
 function openMapGroup(records, ll, keyboard = false){
-  const popup = L.popup({maxWidth:Math.min(300, map.getSize().x-60), minWidth:210, maxHeight:Math.max(120, map.getSize().y-90), offset:[0,-30]}).setLatLng(ll)
-    .setContent(`<div class="pin-group"><b>${esc(tx("open_group"))}</b><div class="pin-group-list">${records.map((r,i) => `<button type="button" data-group-place="${i}"><span class="place-kind-icon" aria-hidden="true">${r.shop ? shopSymbol(r.p) : symbolFor(r.p)}</span><span><strong>${esc(plainName(r))}</strong><small>${esc([distText(metersTo(r.p)), r.shop ? tx("local") : r.p.status === "closed" ? tx("closed") : accessTag(r.p) || kindLabel(r.p)].join(" · "))}</small></span></button>`).join("")}</div></div>`);
+  const popup = L.popup({maxWidth:Math.min(300, map.getSize().x-60), minWidth:210, maxHeight:Math.max(130, map.getSize().y-62), offset:[0,-30]}).setLatLng(ll)
+    .setContent(`<div class="pin-group" role="group" aria-label="${esc(tx("open_group"))}"><div class="pin-group-list">${records.map((r,i) => `<button type="button" data-group-place="${i}"><span class="place-kind-icon" aria-hidden="true">${r.shop ? shopSymbol(r.p) : symbolFor(r.p)}</span><span><strong>${esc(plainName(r))}</strong><small>${esc([distText(metersTo(r.p)), r.shop ? tx("local") : r.p.status === "closed" ? tx("closed") : accessTag(r.p) || kindLabel(r.p)].join(" · "))}</small></span></button>`).join("")}</div></div>`);
   popup.on("add", () => {
     popup.getElement().querySelectorAll("[data-group-place]").forEach(b => b.onclick = () => { const r = records[+b.dataset.groupPlace]; if (r.shop) openShop(r.p); else focusPlace(r.p); });
     if (keyboard) popup.getElement().querySelector("[data-group-place]")?.focus();
   });
   quiet(); popup.openOn(map);
 }
+map.on("popupopen popupclose", e => mapStage.classList.toggle("choosing", e.type === "popupopen"));
 let wantFit = false;           // ilk açılışta ve "Yakınımda"da kart ile kişi aynı ekrana sığsın
 function draw(){
   layer.clearLayers();
@@ -1259,7 +1266,7 @@ setTimeout(nudge, 25000);
 (() => {
   const at = (new URLSearchParams(location.search).get("at") || "").split(",").map(Number);
   if (at.length >= 2 && at.every(isFinite) && Math.abs(at[0]) <= 90 && Math.abs(at[1]) <= 180){
-    quietMove = false; map.setView([at[0], at[1]], Math.min(Math.max(at[2] || 14, 3), 18)); centered = true;
+    quietMove = false; map.setView([at[0], at[1]], Math.min(Math.max(at[2] || 14, 3), 18), { animate:false }); centered = true;
   }
 })();
 // Curated walking guides are existing, published content; discovery works without stories.

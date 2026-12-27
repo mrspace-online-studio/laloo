@@ -1,1 +1,1 @@
-home,pages,panel
+home,panel,video

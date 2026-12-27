@@ -54,7 +54,7 @@ async def home(pw):
     await drag(p,120,y-300,y); await p.wait_for_timeout(300); say("pull down",await state(p))
     await c.close()
     # Yakınlaşınca harita ile pinler aynı yerde mi; işletme kartı
-    c,p=await ctx(ch,390,664,{"latitude":33.9857,"longitude":-118.4730},tz="America/Los_Angeles"); await opened(p); await p.wait_for_timeout(8000); say("venice",await state(p)); await shot(p,"z1-ev")
+    c,p=await ctx(ch,390,664,{"latitude":33.9943,"longitude":-118.4788},tz="America/Los_Angeles"); await opened(p); await p.wait_for_timeout(8000); say("venice",await state(p)); await shot(p,"z1-ev")
     await p.locator("#map").dblclick(position={"x":120,"y":90}); await p.wait_for_timeout(2500); await shot(p,"z2-yakin")
     n=await p.locator(".laloo-pin.business").count(); say("shop pins",n)
     if n:
@@ -99,6 +99,39 @@ async def panel(pw):
             say("tab",tag,t,(await p.locator("#main h2").first.text_content())[:40],await p.evaluate("document.documentElement.scrollWidth-innerWidth"))
             if t in ("stats","tips","biz","muni","sugg","mem","set"): await shot(p,f"a-{tag}-{t}")
         await c.close()
+async def video(pw):
+    ch=await pw.chromium.launch(args=["--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"])
+    c=await ch.new_context(viewport={"width":390,"height":760},locale="en-US",timezone_id="Europe/Amsterdam",device_scale_factor=2,has_touch=True,is_mobile=True,service_workers="block",geolocation=DAM,permissions=["geolocation"])
+    await c.route("**/rest/v1/events",lambda r:r.abort())
+    await c.add_init_script("addEventListener('DOMContentLoaded',()=>{const d=document.createElement('div');d.style.cssText='position:fixed;z-index:99999;width:34px;height:34px;margin:-17px;border-radius:50%;background:#2b152055;border:2px solid #fff;pointer-events:none;opacity:0;transition:opacity .15s';document.documentElement.append(d);const f=t=>{d.style.left=t.clientX+'px';d.style.top=t.clientY+'px';d.style.opacity=1};addEventListener('touchstart',e=>f(e.touches[0]),true);addEventListener('touchmove',e=>f(e.touches[0]),true);addEventListener('touchend',()=>{d.style.opacity=0},true)})")
+    p=await c.new_page(); await opened(p); await p.wait_for_timeout(9000)
+    os.makedirs("/tmp/fr",exist_ok=True); s=await c.new_cdp_session(p); frames=[]
+    import base64
+    async def got(e):
+        frames.append((e["metadata"]["timestamp"],e["data"])); await s.send("Page.screencastFrameAck",{"sessionId":e["sessionId"]})
+    s.on("Page.screencastFrame",lambda e:asyncio.ensure_future(got(e)))
+    await s.send("Page.startScreencast",{"format":"jpeg","quality":85,"maxWidth":780,"maxHeight":1520,"everyNthFrame":1})
+    async def tap(q,w=1500):
+        b=await p.locator(q).first.bounding_box(); x,y=b["x"]+b["width"]/2,b["y"]+b["height"]/2
+        await s.send("Input.dispatchTouchEvent",{"type":"touchStart","touchPoints":[{"x":x,"y":y}]}); await p.wait_for_timeout(90)
+        await s.send("Input.dispatchTouchEvent",{"type":"touchEnd","touchPoints":[]}); await p.wait_for_timeout(w)
+    await p.wait_for_timeout(1500)
+    y=await p.evaluate("document.querySelector('.lead-top').getBoundingClientRect().top")
+    await drag(p,150,y,y-300,24); await p.wait_for_timeout(1300)
+    await drag(p,150,600,330,24); await p.wait_for_timeout(1200)
+    await tap(".row:nth-of-type(6)",2200)
+    await tap("#next",1700); await tap("[data-f=water]",2000); await tap("[data-f=all]",1500)
+    await tap("#city-line",1800); await tap("#phrase [data-shut]",700)
+    await p.locator("#q").fill("Tokyo"); await p.wait_for_timeout(2200); await tap("#qres button",6000)
+    await tap("#handle",1800); await tap("#map-button",1500)
+    await s.send("Page.stopScreencast"); await p.wait_for_timeout(300)
+    say("frames",len(frames)); t0=frames[0][0]; lst=[]
+    for i,(t,d) in enumerate(frames):
+        open(f"/tmp/fr/{i:05}.jpg","wb").write(base64.b64decode(d)); nxt=frames[i+1][0] if i+1<len(frames) else t+1
+        lst.append(f"file '/tmp/fr/{i:05}.jpg'\nduration {max(.01,nxt-t):.3f}")
+    open("/tmp/fr/l.txt","w").write("\n".join(lst))
+    r=subprocess.run("ffmpeg -y -loglevel error -f concat -safe 0 -i /tmp/fr/l.txt -vf 'fps=30,scale=780:-2,format=yuv420p' -c:v libx264 -crf 24 -movflags +faststart _preview/laloo-yeni.mp4",shell=True,capture_output=True,text=True); say("ffmpeg",r.returncode,r.stderr[:300])
+    await c.close()
 PAGES=[l.split() for l in open("_preview/pages.txt") if l.strip()]
 async def pages(pw):
     ch=await pw.chromium.launch(args=["--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"])
@@ -114,6 +147,7 @@ async def main():
     async with async_playwright() as pw:
         if "home" in ONLY: await home(pw)
         if "pages" in ONLY: await pages(pw)
+        if "video" in ONLY: await video(pw)
         if "panel" in ONLY: await panel(pw)
 try: asyncio.run(main())
 except Exception as e: say("FAIL",repr(e)[:800])
