@@ -118,12 +118,13 @@ def dist(a, b, c, d):
 
 def overpass(query, timeout=120):
     for k in range(2):
-        for s in OVERPASS:
+        for s in list(OVERPASS):
             try:
                 req = urllib.request.Request(s, urllib.parse.urlencode({"data": query}).encode(), {"User-Agent": UA})
                 with urllib.request.urlopen(req, timeout=timeout) as r: return json.load(r)["elements"]
             except Exception as e:
                 print("  overpass", s.split("/")[2], e)
+                OVERPASS.remove(s); OVERPASS.append(s)          # yanıt vermeyen sunucu sona geçer
         time.sleep(20)
     return None
 
