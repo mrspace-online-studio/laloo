@@ -10,6 +10,7 @@ from .common import VOY, claim_ids, chunks, dist, entities, overpass, slugify, w
 DAY_KM = 9            # bir günde en çok yürüyüş
 LEG_KM = 3            # iki durak arası en çok
 SPREAD = 5000         # aynı günün en uzak iki durağı (kuş uçuşu, metre)
+MAX_STRAIGHT = 450    # çizgide tek düz parça (Galata Köprüsü 400 m); uzunu vapur hattıdır
 OFF_STOP = 300        # durak çizilen yoldan en çok bu kadar uzak
 OFF_WC = 320          # tuvalet/su yoldan en çok bu kadar uzak
 SAME_SPOT = 400       # rehberdeki nokta ile haritadaki yer arası en çok
@@ -125,11 +126,12 @@ def tour(t, city):
         if real > DAY_KM * 1000: say(f"{real / 1000:.0f} km is too long to walk")
         if abs(real - d["km"] * 1000) > 0.1 * real + 200: say(f"says {d['km']} km, the line is {real / 1000:.1f} km")
         if max(l["m"] for l in legs) > LEG_KM * 1000: say(f"{max(l['m'] for l in legs) / 1000:.1f} km between two stops")
-        if max(dist(*a, *b) for a, b in zip(pts, pts[1:])) > 1500: say("the line jumps")
+        if max(dist(*a, *b) for a, b in zip(pts, pts[1:])) > MAX_STRAIGHT: say("the line crosses water or jumps")
         for a, b, l in zip(ss, ss[1:], legs):
             straight = dist(a["lat"], a["lng"], b["lat"], b["lng"])
             if l["m"] > 3 * straight + 600: say(f"long detour from {a['name']} to {b['name']}")
-            if not 2 <= l["m"] / max(1, l["min"]) / 1000 * 60 <= 7: say("walking time does not fit the distance")
+            pace = l["m"] / max(1, l["min"]) / 1000 * 60
+            if not (3 <= pace <= 5.7 if l["m"] >= 600 else 2 <= pace <= 9): say(f"{a['name']} to {b['name']} is not at walking pace")      # vapur, teleferik
         for s in ss:
             if not (city["min_lat"] <= s["lat"] <= city["max_lat"] and city["min_lng"] <= s["lng"] <= city["max_lng"]): say(f"{s['name']} is outside the city")
             if off_path(pts, s["lat"], s["lng"]) > OFF_STOP: say(f"{s['name']} is off the walk")

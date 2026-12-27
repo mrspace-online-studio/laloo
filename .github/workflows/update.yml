@@ -7,6 +7,7 @@ on:
     paths:
       - build.py
       - pages.py
+      - tools/grow/*.py
   schedule:
     # Gece 20:00, 22:00, 00:00, 02:00, 04:00 (Los Angeles yaz saati; UTC olarak yazılır)
     - cron: "0 3,5,7,9,11 * * *"

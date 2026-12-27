@@ -19,14 +19,18 @@ def main():
     n_city, n_tour = int(os.environ.get("GROW_CITIES", "2")), int(os.environ.get("GROW_TOURS", "2"))
     state, notes, bad = load("state.json", {}), [], []
     cities = sb_all("cities?select=id,name,country,min_lat,min_lng,max_lat,max_lng,active&order=id")
+    here = [c for c in cities if c["active"]]          # tuvaletleri yüklü şehirler; bu koşuda açılana rota sonraki koşuda
     n_city = state.get("open_now", n_city)              # bir kerelik daha büyük açılış; açılınca silinir
     print(f"{len(cities)} cities in the database")
-    for label, step in (("cities", lambda: C.open_cities(state, cities, n_city)), ("queue", lambda: C.refill(state, cities)),
-                        ("routes", lambda: R.grow(state, [c for c in cities if c["active"]], slug_of, n_tour))):
+    C.clean(state, cities)
+    first = [("queue", lambda: C.refill(state, cities))] if len(state["queue"]) < n_city else []       # kuyruk boşsa önce doldur
+    for label, step in first + [("cities", lambda: C.open_cities(state, cities, n_city)), ("queue", lambda: C.refill(state, cities)),
+                                ("routes", lambda: R.grow(state, here, slug_of, n_tour))]:
         print(f"== {label}")
         try: got = step()
         except Exception as e:
             traceback.print_exc(); bad.append(f"{label}: {e}"); continue
+        if label == "cities" and not DRY: cities += [dict(x, active=True) for x in got]      # kuyruk yeni açılanı yeniden seçmesin
         if label == "cities" and not DRY and "open_now" in state:          # yetişmeyen şehirler sonraki koşuda açılır
             state["open_now"] -= len(got)
             if state["open_now"] <= 0: del state["open_now"]
