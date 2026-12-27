@@ -63,7 +63,7 @@ button:active,a:active{opacity:.72}
 #msg{position:absolute;z-index:1000;left:50%;top:10px;transform:translateX(-50%);max-width:calc(100% - 24px);display:none;padding:9px 14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-weight:600;font-size:15px;cursor:pointer;box-shadow:0 1px 4px #2b15202e}
 .list-button{position:absolute;z-index:1000;right:15px;bottom:29px;padding:0 15px!important;border:1px solid var(--line)!important;border-radius:12px;background:#fff!important;color:var(--main);box-shadow:0 1px 4px #2b15202e}
 .laloo-pin{position:absolute;display:grid;place-items:center;color:#6f6169;filter:drop-shadow(0 1px 1px #2b15203b);cursor:pointer;outline:none}
-.laloo-pin.business{color:var(--ink)}
+.laloo-pin.business{color:#b3261e}
 .laloo-pin.selected{color:var(--main)}
 .laloo-pin.is-closed{opacity:.55}
 .laloo-pin .pin-body{position:absolute;left:0;bottom:0;width:100%;height:100%;pointer-events:none}
@@ -122,6 +122,10 @@ button:active,a:active{opacity:.72}
 #go .ic{fill:#fff}
 #lead-code{flex:1;padding:0 12px!important;border:1.5px solid var(--main)!important;color:var(--main);font-size:16px}
 #lead-code span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Liste açıkken kart da uzar: not ve saatler kısaltılmadan okunur */
+.explorer.open .lead-note{display:block;height:auto}
+.explorer.open .lead-details{flex-wrap:wrap;gap:2px 16px;height:auto;white-space:normal}
+.explorer.open .lead-details span:last-child:not(:first-child){flex:0 1 auto}
 .lead-more{padding:0 var(--pad) 12px;color:var(--ink)}
 .lead-more p{margin:0 0 10px;color:var(--muted)}
 .lead-more .acts{display:flex;flex-wrap:wrap;gap:0 18px;margin:0 0 4px}
@@ -173,6 +177,7 @@ button:active,a:active{opacity:.72}
 dialog{width:min(430px,100%);max-width:100%;max-height:calc(100dvh - 18px);margin:auto auto 0;padding:12px 20px calc(18px + env(safe-area-inset-bottom,0px));border:0;border-radius:16px 16px 0 0;background:#fff;color:var(--ink);overscroll-behavior:contain}
 dialog::backdrop{background:#2b152044}
 .modal-head{display:flex;align-items:center;justify-content:space-between}
+.modal-head h2:focus{outline:none}
 .modal-head h2{margin:0;font-size:22px;letter-spacing:-.02em}
 .modal-head button{color:var(--main)}
 .modal-head .ic{margin:auto}
@@ -221,6 +226,7 @@ dialog::backdrop{background:#2b152044}
   .app-header{padding-right:3px}
   .app-header h1 img{width:90px}
   #locate{padding:0 5px}
+  #locate span{max-width:104px;overflow:hidden;text-overflow:ellipsis}
   .bar{padding:0 7px}
   .lead-bar{margin-right:-5px}
   .lead-top h2,#distance{font-size:22px}

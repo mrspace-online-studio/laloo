@@ -14,12 +14,22 @@ body>header,.top{background:#fff;border-bottom:1px solid #e9e1e4;backdrop-filter
 body>header img[src*="logo"],.top img[src*="logo"]{height:31px;width:auto;padding:0;border-radius:0;background:none}
 .langs a.on{background:none;color:#7a1257;box-shadow:inset 0 -2px #7a1257;border-radius:0}
 
+/* Dar ekranda hiçbir kutu taşmaz */
+.grid>*,form>*{min-width:0}
+input,select,textarea{max-width:100%}
+
+/* Şehir ve rota listeleri: iki sütun, parmakla kolay seçilir */
+ul.cl{columns:2;list-style:none;padding:0}
+ul.cl li{break-inside:avoid}ul.cl a{display:block;padding:9px 0;font-weight:600;text-decoration:none}
+.rl a{text-decoration:none}
+
 /* Etiketler: ücretsiz mor, gerisi sakin */
 .t,.tag{background:#f4eff1;color:#6a5560}
 .t.f,.tag.free{background:#f6edf2;color:#7a1257}
 
 /* Düğmeler */
-.cta{border-radius:13px;font-weight:700}
+.cta,.pill,.btn,button.pill,a.pill,button[type=submit]{border-radius:13px;font-weight:700}
+.btns button,.pin b,.maplibregl-popup-content{font-family:var(--font)}
 
 /* Rota sayfaları: beyaz başlık, turuncu mesafe çizgisi */
 .hero{background:#fff;color:#2b1520;padding:30px 16px 20px}

@@ -12,7 +12,7 @@ from pathlib import Path
 
 LINK = '<link rel="stylesheet" href="/assets/laloo-theme.css?v=1">'
 SKIP = {"index.html", "admin.html", "explore.css"}            # already drawn in the new look
-SKIP_DIRS = ("assets/sponsor/", "assets/fonts/", "_preview/")
+SKIP_DIRS = ("no-scrape/", "assets/sponsor/", "assets/fonts/", "_preview/")
 
 COLORS = {
     # ink, purple, orange
@@ -50,9 +50,13 @@ def recolor(text):
     return RGBA.sub(rgb, text)
 
 
+VIEWPORT = '<meta name="viewport" content="width=device-width,initial-scale=1">'
+
+
 def page(text):
     if LINK in text or "</head>" not in text: return text
-    return recolor(text).replace("</head>", LINK + "\n</head>", 1)
+    extra = LINK if 'name="viewport"' in text else VIEWPORT + "\n" + LINK
+    return recolor(text).replace("</head>", extra + "\n</head>", 1)
 
 
 def apply(root):
