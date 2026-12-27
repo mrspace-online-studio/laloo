@@ -1,36 +1,6 @@
 {
  "queue": [
   {
-   "id": "petra",
-   "t": "Petra",
-   "name": "Petra",
-   "country": "JO",
-   "min_lat": 30.223,
-   "min_lng": 35.306,
-   "max_lat": 30.443,
-   "max_lng": 35.561,
-   "toilets": 18,
-   "center": 9,
-   "asked": 0,
-   "views": 299,
-   "checked": "2026-12-27"
-  },
-  {
-   "id": "kaunas",
-   "t": "Kaunas",
-   "name": "Kaunas",
-   "country": "LT",
-   "min_lat": 54.79,
-   "min_lng": 23.742,
-   "max_lat": 55.01,
-   "max_lng": 24.125,
-   "toilets": 64,
-   "center": 10,
-   "asked": 0,
-   "views": 284,
-   "checked": "2026-12-27"
-  },
-  {
    "id": "nara",
    "t": "Nara",
    "name": "Nara",
@@ -178,6 +148,36 @@
    "center": 34,
    "asked": 0,
    "views": 297,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "pompeii",
+   "t": "Pompeii",
+   "name": "Pompeii",
+   "country": "IT",
+   "min_lat": 40.64,
+   "min_lng": 14.414,
+   "max_lat": 40.86,
+   "max_lng": 14.645,
+   "toilets": 54,
+   "center": 22,
+   "asked": 0,
+   "views": 725,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "strasbourg",
+   "t": "Strasbourg",
+   "name": "Strasbourg",
+   "country": "FR",
+   "min_lat": 48.473,
+   "min_lng": 7.584,
+   "max_lat": 48.693,
+   "max_lng": 7.916,
+   "toilets": 165,
+   "center": 81,
+   "asked": 0,
+   "views": 399,
    "checked": "2026-12-27"
   }
  ],
@@ -997,7 +997,12 @@
   "rome/landmarks": "2026-12-27",
   "tokyo/landmarks": "2026-12-27",
   "hong-kong/landmarks": "2026-12-27",
-  "nyc/landmarks": "2026-12-27"
+  "nyc/landmarks": "2026-12-27",
+  "lisbon/landmarks": "2026-12-27 only 1 full day from 13 places ()",
+  "guangzhou/landmarks": "2026-12-27 only 1 full day from 12 places ()",
+  "london/landmarks": "2026-12-27",
+  "porto/landmarks": "2026-12-27 only 1 full day from 8 places ()",
+  "bangkok/landmarks": "2026-12-27"
  },
  "opened": [
   {
@@ -1070,6 +1075,18 @@
    "id": "tashkent",
    "name": "Tashkent",
    "country": "UZ",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "petra",
+   "name": "Petra",
+   "country": "JO",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "kaunas",
+   "name": "Kaunas",
+   "country": "LT",
    "date": "2026-12-27"
   }
  ]

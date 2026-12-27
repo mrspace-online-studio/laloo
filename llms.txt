@@ -3,7 +3,7 @@
 > Laloo (laloo.org) is a free web map that helps travelers find the nearest bathroom anywhere, with no app to download. It shows public restrooms, hand-picked spots and cafés, walking directions, drinking water, and short travel stories written by real people, not AI.
 
 Key facts:
-- Covers 198 cities with their own pages; the live map works worldwide using OpenStreetMap data plus places checked by the Laloo team.
+- Covers 200 cities with their own pages; the live map works worldwide using OpenStreetMap data plus places checked by the Laloo team.
 - 12 languages, picked automatically from the phone's language. No account needed to use the map.
 - Local businesses on the way can appear as red pins with a discount code. Paid listings are always labeled.
 - Started in 2026 at a small shop on the Venice Beach boardwalk in Los Angeles, where visitors kept asking where the bathroom was.
@@ -86,6 +86,9 @@ Key facts:
 - [Tokyo in 2 days: the landmarks on foot](https://laloo.org/routes/tokyo/landmarks-in-2-days/)
 - [Rome in 3 days: the landmarks on foot](https://laloo.org/routes/rome/landmarks-in-3-days/)
 - [Paris's museums in 3 days](https://laloo.org/routes/paris/museums-in-3-days/)
+- [New York in 3 days: the landmarks on foot](https://laloo.org/routes/new-york/landmarks-in-3-days/)
+- [London in 3 days: the landmarks on foot](https://laloo.org/routes/london/landmarks-in-3-days/)
 - [Kyoto's temples and shrines in 3 days](https://laloo.org/routes/kyoto/sacred-places-in-3-days/)
 - [Istanbul in 3 days: the landmarks on foot](https://laloo.org/routes/istanbul/landmarks-in-3-days/)
 - [Hong Kong in 3 days: the landmarks on foot](https://laloo.org/routes/hong-kong/landmarks-in-3-days/)
+- [Bangkok in 3 days: the landmarks on foot](https://laloo.org/routes/bangkok/landmarks-in-3-days/)
