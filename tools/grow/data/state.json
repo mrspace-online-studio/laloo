@@ -1,0 +1,945 @@
+{
+ "queue": [
+  {
+   "id": "yerevan",
+   "t": "Yerevan",
+   "name": "Yerevan",
+   "country": "AM",
+   "min_lat": 40.067,
+   "min_lng": 44.369,
+   "max_lat": 40.287,
+   "max_lng": 44.657,
+   "toilets": 105,
+   "center": 37,
+   "asked": 0,
+   "views": 976,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "tirana",
+   "t": "Tirana",
+   "name": "Tirana",
+   "country": "AL",
+   "min_lat": 41.214,
+   "min_lng": 19.674,
+   "max_lat": 41.434,
+   "max_lng": 19.967,
+   "toilets": 45,
+   "center": 22,
+   "asked": 0,
+   "views": 868,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "bratislava",
+   "t": "Bratislava",
+   "name": "Bratislava",
+   "country": "SK",
+   "min_lat": 48.034,
+   "min_lng": 16.945,
+   "max_lat": 48.254,
+   "max_lng": 17.275,
+   "toilets": 251,
+   "center": 48,
+   "asked": 0,
+   "views": 935,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "ottawa",
+   "t": "Ottawa",
+   "name": "Ottawa",
+   "country": "CA",
+   "min_lat": 45.33,
+   "min_lng": -75.851,
+   "max_lat": 45.55,
+   "max_lng": -75.538,
+   "toilets": 210,
+   "center": 15,
+   "asked": 1,
+   "views": 606,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "tashkent",
+   "t": "Tashkent",
+   "name": "Tashkent",
+   "country": "UZ",
+   "min_lat": 41.202,
+   "min_lng": 69.132,
+   "max_lat": 41.422,
+   "max_lng": 69.425,
+   "toilets": 166,
+   "center": 20,
+   "asked": 0,
+   "views": 741,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "ankara",
+   "t": "Ankara",
+   "name": "Ankara",
+   "country": "TR",
+   "min_lat": 39.819,
+   "min_lng": 32.709,
+   "max_lat": 40.039,
+   "max_lng": 32.995,
+   "toilets": 45,
+   "center": 10,
+   "asked": 0,
+   "views": 336,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "dresden",
+   "t": "Dresden",
+   "name": "Dresden",
+   "country": "DE",
+   "min_lat": 50.941,
+   "min_lng": 13.563,
+   "max_lat": 51.161,
+   "max_lng": 13.913,
+   "toilets": 355,
+   "center": 64,
+   "asked": 0,
+   "views": 493,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "samarkand",
+   "t": "Samarkand",
+   "name": "Samarkand",
+   "country": "UZ",
+   "min_lat": 39.544,
+   "min_lng": 66.817,
+   "max_lat": 39.764,
+   "max_lng": 67.103,
+   "toilets": 41,
+   "center": 17,
+   "asked": 0,
+   "views": 741,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "skopje",
+   "t": "Skopje",
+   "name": "Skopje",
+   "country": "MK",
+   "min_lat": 41.89,
+   "min_lng": 21.285,
+   "max_lat": 42.11,
+   "max_lng": 21.581,
+   "toilets": 22,
+   "center": 10,
+   "asked": 0,
+   "views": 506,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "turin",
+   "t": "Turin",
+   "name": "Turin",
+   "country": "IT",
+   "min_lat": 44.957,
+   "min_lng": 7.544,
+   "max_lat": 45.177,
+   "max_lng": 7.856,
+   "toilets": 216,
+   "center": 42,
+   "asked": 0,
+   "views": 800,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "antwerp",
+   "t": "Antwerp",
+   "name": "Antwerp",
+   "country": "BE",
+   "min_lat": 51.111,
+   "min_lng": 4.224,
+   "max_lat": 51.331,
+   "max_lng": 4.575,
+   "toilets": 130,
+   "center": 38,
+   "asked": 0,
+   "views": 635,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "zagreb",
+   "t": "Zagreb",
+   "name": "Zagreb",
+   "country": "HR",
+   "min_lat": 45.707,
+   "min_lng": 15.825,
+   "max_lat": 45.927,
+   "max_lng": 16.141,
+   "toilets": 132,
+   "center": 26,
+   "asked": 0,
+   "views": 608,
+   "checked": "2026-12-27"
+  }
+ ],
+ "rejected": {
+  "Alexandria": [
+   "2026-12-27",
+   "not enough toilets yet (7 in city, 3 in center)"
+  ],
+  "Tunis": [
+   "2026-12-27",
+   "not enough toilets yet (23 in city, 1 in center)"
+  ]
+ },
+ "titles": {
+  "abu-dhabi": [
+   "Abu Dhabi",
+   462
+  ],
+  "agra": [
+   "Agra",
+   291
+  ],
+  "amman": [
+   "Amman",
+   338
+  ],
+  "amsterdam": [
+   "Amsterdam",
+   1391
+  ],
+  "antalya": [
+   "Antalya",
+   373
+  ],
+  "athens": [
+   "Athens",
+   1004
+  ],
+  "atlanta": [
+   "Atlanta",
+   374
+  ],
+  "auckland": [
+   "Auckland",
+   484
+  ],
+  "austin": [
+   "Austin",
+   314
+  ],
+  "baku": [
+   "Baku",
+   405
+  ],
+  "bali": [
+   "",
+   0
+  ],
+  "bangkok": [
+   "Bangkok",
+   1754
+  ],
+  "barcelona": [
+   "Barcelona",
+   1032
+  ],
+  "bay": [
+   "San Francisco",
+   934
+  ],
+  "beijing": [
+   "Beijing",
+   1017
+  ],
+  "belgrade": [
+   "Belgrade",
+   526
+  ],
+  "berlin": [
+   "Berlin",
+   1128
+  ],
+  "bodrum": [
+   "Bodrum",
+   156
+  ],
+  "bogota": [
+   "Bogotá",
+   424
+  ],
+  "bologna": [
+   "Bologna",
+   412
+  ],
+  "bordeaux": [
+   "Bordeaux",
+   168
+  ],
+  "boston": [
+   "Boston",
+   712
+  ],
+  "brisbane": [
+   "Brisbane",
+   300
+  ],
+  "bruges": [
+   "Bruges",
+   362
+  ],
+  "brussels": [
+   "Brussels",
+   628
+  ],
+  "bucharest": [
+   "Bucharest",
+   476
+  ],
+  "budapest": [
+   "Budapest",
+   854
+  ],
+  "buenos-aires": [
+   "Buenos Aires",
+   720
+  ],
+  "busan": [
+   "Busan",
+   476
+  ],
+  "cairo": [
+   "Cairo",
+   978
+  ],
+  "cancun": [
+   "Cancún",
+   340
+  ],
+  "cape-town": [
+   "Cape Town",
+   591
+  ],
+  "cappadocia": [
+   "Göreme",
+   100
+  ],
+  "cartagena": [
+   "",
+   21
+  ],
+  "casablanca": [
+   "Casablanca",
+   643
+  ],
+  "cebu": [
+   "",
+   53
+  ],
+  "chiang-mai": [
+   "Chiang Mai",
+   1009
+  ],
+  "chicago": [
+   "Chicago",
+   1182
+  ],
+  "cologne": [
+   "Cologne",
+   506
+  ],
+  "colombo": [
+   "Colombo",
+   439
+  ],
+  "copenhagen": [
+   "Copenhagen",
+   658
+  ],
+  "corfu": [
+   "",
+   0
+  ],
+  "cusco": [
+   "Cuzco",
+   314
+  ],
+  "da-nang": [
+   "Hoi An",
+   530
+  ],
+  "delhi": [
+   "Delhi",
+   694
+  ],
+  "denver": [
+   "Denver",
+   535
+  ],
+  "doha": [
+   "Doha",
+   378
+  ],
+  "dubai": [
+   "Dubai",
+   744
+  ],
+  "dublin": [
+   "Dublin",
+   626
+  ],
+  "dubrovnik": [
+   "Dubrovnik",
+   180
+  ],
+  "edinburgh": [
+   "Edinburgh",
+   569
+  ],
+  "florence": [
+   "Florence",
+   581
+  ],
+  "frankfurt": [
+   "Frankfurt",
+   475
+  ],
+  "funchal": [
+   "Funchal",
+   201
+  ],
+  "geneva": [
+   "Geneva",
+   228
+  ],
+  "gold-coast": [
+   "Gold Coast",
+   219
+  ],
+  "granada": [
+   "Granada",
+   364
+  ],
+  "guangzhou": [
+   "Guangzhou",
+   2100
+  ],
+  "hamburg": [
+   "Hamburg",
+   504
+  ],
+  "hanoi": [
+   "Hanoi",
+   1267
+  ],
+  "havana": [
+   "Havana",
+   244
+  ],
+  "helsinki": [
+   "Helsinki",
+   617
+  ],
+  "heraklion": [
+   "Heraklion",
+   142
+  ],
+  "hiroshima": [
+   "Hiroshima",
+   576
+  ],
+  "ho-chi-minh": [
+   "Ho Chi Minh City",
+   1391
+  ],
+  "hong-kong": [
+   "Hong Kong",
+   2629
+  ],
+  "honolulu": [
+   "Honolulu",
+   274
+  ],
+  "hurghada": [
+   "Hurghada",
+   359
+  ],
+  "ibiza": [
+   "Ibiza (city)",
+   56
+  ],
+  "innsbruck": [
+   "Innsbruck",
+   227
+  ],
+  "interlaken": [
+   "Interlaken",
+   133
+  ],
+  "istanbul": [
+   "Istanbul",
+   1142
+  ],
+  "izmir": [
+   "Izmir",
+   182
+  ],
+  "jaipur": [
+   "Jaipur",
+   640
+  ],
+  "jakarta": [
+   "Jakarta",
+   741
+  ],
+  "jeju": [
+   "Jeju",
+   396
+  ],
+  "jerusalem": [
+   "Jerusalem",
+   374
+  ],
+  "johannesburg": [
+   "Johannesburg",
+   483
+  ],
+  "kathmandu": [
+   "Kathmandu",
+   481
+  ],
+  "koh-samui": [
+   "Ko Samui",
+   251
+  ],
+  "krabi": [
+   "Ao Nang",
+   210
+  ],
+  "krakow": [
+   "Kraków",
+   583
+  ],
+  "kuala-lumpur": [
+   "Kuala Lumpur",
+   1078
+  ],
+  "kyoto": [
+   "Kyoto",
+   2661
+  ],
+  "la": [
+   "Los Angeles",
+   1129
+  ],
+  "las-palmas": [
+   "Las Palmas",
+   174
+  ],
+  "las-vegas": [
+   "Las Vegas",
+   487
+  ],
+  "lima": [
+   "Lima",
+   521
+  ],
+  "lisbon": [
+   "Lisbon",
+   4150
+  ],
+  "liverpool": [
+   "Liverpool",
+   378
+  ],
+  "ljubljana": [
+   "Ljubljana",
+   684
+  ],
+  "london": [
+   "London",
+   1992
+  ],
+  "lucerne": [
+   "Lucerne",
+   225
+  ],
+  "luxor": [
+   "Luxor",
+   381
+  ],
+  "lyon": [
+   "Lyon",
+   454
+  ],
+  "macau": [
+   "Macau",
+   1531
+  ],
+  "madrid": [
+   "Madrid",
+   854
+  ],
+  "malaga": [
+   "Málaga",
+   449
+  ],
+  "manchester": [
+   "Manchester",
+   600
+  ],
+  "manila": [
+   "Manila",
+   545
+  ],
+  "marrakech": [
+   "Marrakech",
+   857
+  ],
+  "marseille": [
+   "Marseille",
+   318
+  ],
+  "mecca": [
+   "Mecca",
+   328
+  ],
+  "medellin": [
+   "Medellín",
+   326
+  ],
+  "melbourne": [
+   "Melbourne",
+   501
+  ],
+  "mexico-city": [
+   "Mexico City",
+   1246
+  ],
+  "miami": [
+   "Miami",
+   599
+  ],
+  "milan": [
+   "Milan",
+   742
+  ],
+  "montreal": [
+   "Montreal",
+   826
+  ],
+  "moscow": [
+   "Moscow",
+   662
+  ],
+  "mumbai": [
+   "Mumbai",
+   682
+  ],
+  "munich": [
+   "Munich",
+   685
+  ],
+  "muscat": [
+   "Muscat",
+   335
+  ],
+  "mykonos": [
+   "Mykonos",
+   228
+  ],
+  "nairobi": [
+   "Nairobi",
+   558
+  ],
+  "naples": [
+   "Naples",
+   492
+  ],
+  "nashville": [
+   "Nashville",
+   255
+  ],
+  "new-orleans": [
+   "New Orleans",
+   553
+  ],
+  "nice": [
+   "Nice",
+   371
+  ],
+  "nyc": [
+   "New York City",
+   2711
+  ],
+  "orlando": [
+   "Orlando",
+   392
+  ],
+  "osaka": [
+   "Osaka",
+   835
+  ],
+  "oslo": [
+   "Oslo",
+   521
+  ],
+  "oxford": [
+   "Oxford",
+   265
+  ],
+  "palma": [
+   "Palma de Mallorca",
+   252
+  ],
+  "panama-city": [
+   "Panama City",
+   430
+  ],
+  "paris": [
+   "Paris",
+   3209
+  ],
+  "pattaya": [
+   "Pattaya",
+   468
+  ],
+  "penang": [
+   "George Town (Malaysia)",
+   398
+  ],
+  "perth": [
+   "Perth",
+   352
+  ],
+  "philadelphia": [
+   "Philadelphia",
+   468
+  ],
+  "phuket": [
+   "Patong",
+   191
+  ],
+  "pisa": [
+   "Pisa",
+   159
+  ],
+  "playa-del-carmen": [
+   "Playa del Carmen",
+   514
+  ],
+  "portland": [
+   "",
+   36
+  ],
+  "porto": [
+   "Porto",
+   1767
+  ],
+  "prague": [
+   "Prague",
+   1265
+  ],
+  "punta-cana": [
+   "Punta Cana",
+   279
+  ],
+  "quebec": [
+   "Quebec City",
+   545
+  ],
+  "queenstown": [
+   "",
+   32
+  ],
+  "reykjavik": [
+   "Reykjavík",
+   469
+  ],
+  "rhodes": [
+   "Rhodes (city)",
+   91
+  ],
+  "riga": [
+   "Riga",
+   593
+  ],
+  "rio": [
+   "Rio de Janeiro",
+   573
+  ],
+  "riyadh": [
+   "Riyadh",
+   398
+  ],
+  "rome": [
+   "Rome",
+   1351
+  ],
+  "rotterdam": [
+   "Rotterdam",
+   343
+  ],
+  "salzburg": [
+   "Salzburg",
+   300
+  ],
+  "san-diego": [
+   "San Diego",
+   581
+  ],
+  "san-juan": [
+   "San Juan",
+   362
+  ],
+  "san-sebastian": [
+   "San Sebastián",
+   229
+  ],
+  "santiago": [
+   "Santiago",
+   482
+  ],
+  "santorini": [
+   "Fira",
+   100
+  ],
+  "sao-paulo": [
+   "São Paulo",
+   664
+  ],
+  "sapporo": [
+   "Sapporo",
+   501
+  ],
+  "seattle": [
+   "Seattle",
+   603
+  ],
+  "seoul": [
+   "Seoul",
+   937
+  ],
+  "seville": [
+   "Seville",
+   685
+  ],
+  "shanghai": [
+   "Shanghai",
+   1386
+  ],
+  "sharm": [
+   "Sharm el-Sheikh",
+   203
+  ],
+  "shenzhen": [
+   "Shenzhen",
+   899
+  ],
+  "siem-reap": [
+   "Siem Reap",
+   537
+  ],
+  "singapore": [
+   "Singapore",
+   1569
+  ],
+  "sofia": [
+   "Sofia",
+   602
+  ],
+  "split": [
+   "Split",
+   213
+  ],
+  "st-petersburg": [
+   "Saint Petersburg",
+   476
+  ],
+  "stockholm": [
+   "Stockholm",
+   687
+  ],
+  "sydney": [
+   "Sydney",
+   1595
+  ],
+  "taipei": [
+   "Taipei",
+   1155
+  ],
+  "tallinn": [
+   "Tallinn",
+   606
+  ],
+  "tbilisi": [
+   "Tbilisi",
+   569
+  ],
+  "tel-aviv": [
+   "Tel Aviv",
+   396
+  ],
+  "tenerife": [
+   "Puerto de la Cruz",
+   119
+  ],
+  "thessaloniki": [
+   "Thessaloniki",
+   415
+  ],
+  "tokyo": [
+   "Tokyo",
+   2446
+  ],
+  "toronto": [
+   "Toronto",
+   826
+  ],
+  "valencia": [
+   "Valencia",
+   619
+  ],
+  "valletta": [
+   "Valletta",
+   297
+  ],
+  "vancouver": [
+   "Vancouver",
+   729
+  ],
+  "venice": [
+   "Venice",
+   540
+  ],
+  "verona": [
+   "Verona",
+   176
+  ],
+  "vienna": [
+   "Vienna",
+   1148
+  ],
+  "vilnius": [
+   "Vilnius",
+   358
+  ],
+  "warsaw": [
+   "Warsaw",
+   636
+  ],
+  "washington": [
+   "Washington, D.C.",
+   815
+  ],
+  "zurich": [
+   "Zurich",
+   463
+  ]
+ },
+ "tours": {
+  "rome/museums": "2026-12-27",
+  "istanbul/landmarks": "2026-12-27",
+  "krakow/landmarks": "only 1 full day"
+ }
+}
