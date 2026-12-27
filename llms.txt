@@ -3,7 +3,7 @@
 > Laloo (laloo.org) is a free web map that helps travelers find the nearest bathroom anywhere, with no app to download. It shows public restrooms, hand-picked spots and cafés, walking directions, drinking water, and short travel stories written by real people, not AI.
 
 Key facts:
-- Covers 202 cities with their own pages; the live map works worldwide using OpenStreetMap data plus places checked by the Laloo team.
+- Covers 204 cities with their own pages; the live map works worldwide using OpenStreetMap data plus places checked by the Laloo team.
 - 12 languages, picked automatically from the phone's language. No account needed to use the map.
 - Local businesses on the way can appear as red pins with a discount code. Paid listings are always labeled.
 - Started in 2026 at a small shop on the Venice Beach boardwalk in Los Angeles, where visitors kept asking where the bathroom was.
@@ -29,7 +29,7 @@ Key facts:
 - [Hong Kong](https://laloo.org/hong-kong/): 982 public restrooms, 0 hand-picked spots
 - [Warsaw](https://laloo.org/warsaw/): 442 public restrooms, 102 hand-picked spots
 - [Osaka](https://laloo.org/osaka/): 945 public restrooms, 0 hand-picked spots
-- [Berlin](https://laloo.org/berlin/): 890 public restrooms, 0 hand-picked spots
+- [Berlin](https://laloo.org/berlin/): 891 public restrooms, 0 hand-picked spots
 - [Delhi](https://laloo.org/delhi/): 886 public restrooms, 0 hand-picked spots
 - [Seoul](https://laloo.org/seoul/): 822 public restrooms, 0 hand-picked spots
 - [Vienna](https://laloo.org/vienna/): 802 public restrooms, 0 hand-picked spots
@@ -62,7 +62,7 @@ Key facts:
 - [Auckland](https://laloo.org/auckland/): 448 public restrooms, 0 hand-picked spots
 - [Bangkok](https://laloo.org/bangkok/): 448 public restrooms, 0 hand-picked spots
 - [Barcelona](https://laloo.org/barcelona/): 445 public restrooms, 0 hand-picked spots
-- [Toronto](https://laloo.org/toronto/): 427 public restrooms, 0 hand-picked spots
+- [Toronto](https://laloo.org/toronto/): 429 public restrooms, 0 hand-picked spots
 - [Prague](https://laloo.org/prague/): 420 public restrooms, 0 hand-picked spots
 - [Milan](https://laloo.org/milan/): 413 public restrooms, 0 hand-picked spots
 - [Copenhagen](https://laloo.org/copenhagen/): 408 public restrooms, 0 hand-picked spots
@@ -93,4 +93,6 @@ Key facts:
 - [Kyoto's temples and shrines in 3 days](https://laloo.org/routes/kyoto/sacred-places-in-3-days/)
 - [Istanbul in 3 days: the landmarks on foot](https://laloo.org/routes/istanbul/landmarks-in-3-days/)
 - [Hong Kong in 3 days: the landmarks on foot](https://laloo.org/routes/hong-kong/landmarks-in-3-days/)
+- [Hanoi in 2 days: the landmarks on foot](https://laloo.org/routes/hanoi/landmarks-in-2-days/)
 - [Bangkok in 3 days: the landmarks on foot](https://laloo.org/routes/bangkok/landmarks-in-3-days/)
+- [Amsterdam in 3 days: the landmarks on foot](https://laloo.org/routes/amsterdam/landmarks-in-3-days/)

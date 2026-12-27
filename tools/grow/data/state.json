@@ -1,36 +1,6 @@
 {
  "queue": [
   {
-   "id": "glasgow",
-   "t": "Glasgow",
-   "name": "Glasgow",
-   "country": "GB",
-   "min_lat": 55.755,
-   "min_lng": -4.463,
-   "max_lat": 55.975,
-   "max_lng": -4.07,
-   "toilets": 98,
-   "center": 40,
-   "asked": 0,
-   "views": 1153,
-   "checked": "2026-12-27"
-  },
-  {
-   "id": "gothenburg",
-   "t": "Gothenburg",
-   "name": "Gothenburg",
-   "country": "SE",
-   "min_lat": 57.59,
-   "min_lng": 11.761,
-   "max_lat": 57.81,
-   "max_lng": 12.173,
-   "toilets": 162,
-   "center": 47,
-   "asked": 0,
-   "views": 576,
-   "checked": "2026-12-27"
-  },
-  {
    "id": "canberra",
    "t": "Canberra",
    "name": "Canberra",
@@ -178,6 +148,36 @@
    "center": 17,
    "asked": 0,
    "views": 602,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "kolkata",
+   "t": "Kolkata",
+   "name": "Kolkata",
+   "country": "IN",
+   "min_lat": 22.463,
+   "min_lng": 88.245,
+   "max_lat": 22.683,
+   "max_lng": 88.483,
+   "toilets": 74,
+   "center": 10,
+   "asked": 0,
+   "views": 1044,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "stuttgart",
+   "t": "Stuttgart",
+   "name": "Stuttgart",
+   "country": "DE",
+   "min_lat": 48.673,
+   "min_lng": 9.016,
+   "max_lat": 48.893,
+   "max_lng": 9.35,
+   "toilets": 319,
+   "center": 56,
+   "asked": 0,
+   "views": 549,
    "checked": "2026-12-27"
   }
  ],
@@ -995,6 +995,14 @@
   "petra": [
    "Petra",
    215
+  ],
+  "nara": [
+   "Nara",
+   294
+  ],
+  "nicosia": [
+   "Nicosia",
+   166
   ]
  },
  "tours": {
@@ -1013,7 +1021,11 @@
   "tokyo/landmarks": "2026-12-27",
   "sydney/landmarks": "2026-12-27",
   "singapore/landmarks": "2026-12-27 gate: day 3: City Hall comes twice",
-  "macau/landmarks": "2026-12-27"
+  "macau/landmarks": "2026-12-27",
+  "amsterdam/landmarks": "2026-12-27",
+  "ho-chi-minh/landmarks": "2026-12-27 only 6 places passed the map check",
+  "shanghai/landmarks": "2026-12-27 only 1 full day from 32 places (no path on foot)",
+  "hanoi/landmarks": "2026-12-27"
  },
  "opened": [
   {
@@ -1110,6 +1122,18 @@
    "id": "nicosia",
    "name": "Nicosia",
    "country": "CY",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "glasgow",
+   "name": "Glasgow",
+   "country": "GB",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "gothenburg",
+   "name": "Gothenburg",
+   "country": "SE",
    "date": "2026-12-27"
   }
  ]
