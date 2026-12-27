@@ -1,0 +1,218 @@
+== en-US /routes/zurich/limmat-and-rathaus/ us
+     1 mi
+     🚶 0.5 mi · 10 min
+     🚶 0.3 mi · 6 min
+     🚶 1,000 ft · 5 min
+     public toilet · 30 ft from route
+     erived), checked within 150 m (500 ft) then 300 m (
+     1,000 ft) of route segments.
+== en-US /routes/barcelona/ us
+     king-water stops within 300 metres (1,000 ft).
+     1.4 mi · 29 min · 4 stops · 
+     1.7 mi · 34 min · 4 stops · 
+     2.5 mi · 49 min · 4 stops · 
+     1.4 mi · 28 min · 3 stops · 
+== en-US /routes/barcelona/rota-1/ us
+     1.4 mi
+     talana. It’s only about 0.6 km (0.4 mi), so it shoul
+     s a bit further, around 1.1 km (0.7 mi) and about 15
+     , which is just a short 0.5 km (0.3 mi) and about 5 
+      whole route is roughly 2.3 km (1.4 mi) and takes ar
+     🚶 0.4 mi · 8 min
+     🚶 0.7 mi · 14 min
+     🚶 0.3 mi · 7 min
+     Public restroom · Free · 50 ft from route
+== en-US /routes/kyoto/sacred-places-in-3-days/ us
+     11 mi
+     ree days, 14 stops and 17.1 km (11 mi) on foot, in w
+      stretch without one is 1.9 km (1.2 mi), on day 2.
+     3.8 mi · 80 min of walking ·
+     🚶 0.7 mi · 15 min
+     🚶 0.4 mi · 9 min
+     🚶 1.1 mi · 24 min
+     🚶 1.1 mi · 23 min
+     🚻 Public toilet · 250 ft off the walk
+== en-US /routes/los-angeles/ us
+     king-water stops within 300 metres (1,000 ft).
+     1.3 mi · 26 min · 4 stops · 
+     1.4 mi · 27 min · 4 stops · 
+     1.9 mi · 38 min · 4 stops · 
+== en-US /routes/santa-monica-to-venice-beach-bathrooms/ us
+     It's about 2.5 miles (4 km (2.5 mi)) from Santa 
+      on the beach path, about 1 mile south of the pier
+== en-US /tr/routes/santa-monica-to-venice-beach-bathrooms/ us
+     i kaykay parkına yaklaşık 4 km (2,5 mi) var. Düz, gü
+     nda, iskelenin yaklaşık 0,9 mi güneyinde
+== en-US /es/routes/santa-monica-to-venice-beach-bathrooms/ us
+     Hay unos 4 km (2,5 millas) del muel
+     en el paseo de playa, a 0,9 mi al sur del muelle
+== en-US /tr/los-angeles/ us
+     ce Beach'e mi yürüyorsun? 4 km'lik (2,5 mi) sahil yo
+== en-US /rome/ us
+     oot: 3 days, 18 stops, 10.7 km (6.6 mi), with a map,
+== en-US /about/ us
+     🚶 7 min · 0.3 mi
+     lic restrooms along the 2.5-mile beach path, where the
+     lic bathrooms. Here's a 2.5-mile Midtown walk with fre
+== en-US /tr/about/ us
+     🚶 7 min · 0,3 mi
+     ce Beach'e mi yürüyorsun? 4 km'lik (2,5 mi) sahil yo
+     a ücretsiz tuvalet molalı 4 km'lik (2,5 mi) bir Midt
+== en-US /sss/rome/ us
+     s Maximus. The route is 2.4 km (1.5 mi) long and tak
+     avona. The route covers 3.2 km (2 mi) and takes roug
+     s the longest, covering 6.3 km (3.9 mi) and taking a
+== en-US /blog/2026-11-18-barcelona/ us
+     tre. The journey covers 2.3 km (1.4 mi) and will tak
+     enues. This route spans 2.7 km (1.7 mi) and is estim
+     te 3. This route covers 4.0 km (2.5 mi) and will tak
+== en-US /blog/2026-11-24-amsterdam/ us
+     . The total distance is 2.3 kilometers (1.4 mi), which shoul
+     Vondelpark" route. This 3.2-kilometer (2 mi) walk starts at
+== en-US /blog/2026-11-20-barcelona/ us
+     is key – aim for around 3-4 km per hour to avoid exh
+     ict. The journey covers 2.3 km (1.4 mi) and will tak
+     ute is a must. Covering 2.7 km (1.7 mi) and taking a
+     reen spaces. Stretching 4.0 km (2.5 mi) and taking a
+== en-US /routes/macau/landmarks-in-3-days/ us
+     6.5 mi
+     ree days, 18 stops and 10.5 km (6.5 mi) on foot, in 
+      stretch without one is 900 m (0.6 mi), on day 1.
+     2.4 mi · 51 min of walking ·
+     🚶 1.6 mi · 34 min
+     o Lago Sai Van · 24/7 · 300 ft off the walk
+     A prominent, 261m tall hotel located ri
+     🚶 0.3 mi · 6 min
+     🚶 650 ft · 3 min
+== de-DE /routes/zurich/limmat-and-rathaus/ km
+     1.6 km
+     🚶 0.8 km · 10 min
+     🚶 0.5 km · 6 min
+     🚶 0.3 km · 5 min
+     public toilet · 9 m from route
+     erived), checked within 150 m then 300 m of route s
+== de-DE /routes/barcelona/ km
+     king-water stops within 300 metres.
+     2.3 km · 29 min · 4 stops · 
+     2.7 km · 34 min · 4 stops · 
+     4.0 km · 49 min · 4 stops · 
+     2.2 km · 28 min · 3 stops · 
+== de-DE /routes/barcelona/rota-1/ km
+     2.3 km
+     talana. It’s only about 0.6 km, so it shouldn't take
+     s a bit further, around 1.1 km and about 15 minutes 
+     , which is just a short 0.5 km and about 5 minutes. 
+      whole route is roughly 2.3 km and takes around 30 m
+     🚶 0.6 km · 8 min
+     🚶 1.1 km · 14 min
+     🚶 0.5 km · 7 min
+     Public restroom · Free · 15 m from route
+== de-DE /routes/kyoto/sacred-places-in-3-days/ km
+     17.1 km
+     ree days, 14 stops and 17.1 km on foot, in walking o
+      stretch without one is 1.9 km, on day 2.
+     6.1 km · 80 min of walking ·
+     🚶 1.1 km · 15 min
+     🚶 700 m · 9 min
+     🚶 1.8 km · 24 min
+     🚶 1.7 km · 23 min
+     🚻 Public toilet · 70 m off the walk
+== de-DE /routes/los-angeles/ km
+     king-water stops within 300 metres.
+     2.1 km · 26 min · 4 stops · 
+     2.3 km · 27 min · 4 stops · 
+     3.0 km · 38 min · 4 stops · 
+== de-DE /routes/santa-monica-to-venice-beach-bathrooms/ km
+     It's about 2.5 miles (4 km) from Santa Monica Pi
+      on the beach path, about 1 mile (1.6 km) south of the
+== de-DE /tr/routes/santa-monica-to-venice-beach-bathrooms/ km
+     i kaykay parkına yaklaşık 4 km var. Düz, güneşli ve 
+     nda, iskelenin yaklaşık 1,5 km güneyinde
+== de-DE /es/routes/santa-monica-to-venice-beach-bathrooms/ km
+     Hay unos 4 km (2,5 millas) del muel
+     en el paseo de playa, a 1,5 km al sur del muelle
+== de-DE /tr/los-angeles/ km
+     ce Beach'e mi yürüyorsun? 4 km'lik sahil yolundaki ü
+== de-DE /rome/ km
+     oot: 3 days, 18 stops, 10.7 km, with a map, walking 
+== de-DE /about/ km
+     🚶 7 min · 525 m
+     tlichen Toiletten auf dem 4 km langen Strandweg, wo 
+     e Toiletten. Hier ist ein 4 km langer Spaziergang du
+== de-DE /tr/about/ km
+     🚶 7 min · 525 m
+     ce Beach'e mi yürüyorsun? 4 km'lik sahil yolundaki ü
+     a ücretsiz tuvalet molalı 4 km'lik bir Midtown yürüy
+== de-DE /sss/rome/ km
+     s Maximus. The route is 2.4 km long and takes approx
+     avona. The route covers 3.2 km and takes roughly 40 
+     s the longest, covering 6.3 km and taking approximat
+== de-DE /blog/2026-11-18-barcelona/ km
+     tre. The journey covers 2.3 km and will take approxi
+     enues. This route spans 2.7 km and is estimated to t
+     te 3. This route covers 4.0 km and will take approxi
+== de-DE /blog/2026-11-24-amsterdam/ km
+     . The total distance is 2.3 kilometers, which should take ap
+     Vondelpark" route. This 3.2-kilometer walk starts at Rijksm
+== de-DE /blog/2026-11-20-barcelona/ km
+     is key – aim for around 3-4 km per hour to avoid exh
+     ict. The journey covers 2.3 km and will take approxi
+     ute is a must. Covering 2.7 km and taking around 34 
+     reen spaces. Stretching 4.0 km and taking approximat
+== de-DE /routes/macau/landmarks-in-3-days/ km
+     10.5 km
+     ree days, 18 stops and 10.5 km on foot, in walking o
+      stretch without one is 900 m, on day 1.
+     3.8 km · 51 min of walking ·
+     🚶 2.5 km · 34 min
+     do Lago Sai Van · 24/7 · 90 m off the walk
+     A prominent, 261m tall hotel located ri
+     🚶 450 m · 6 min
+     🚶 200 m · 3 min
+== en-GB /routes/zurich/limmat-and-rathaus/ uk
+     1 mi
+     🚶 0.5 mi · 10 min
+     🚶 0.3 mi · 6 min
+     🚶 330 yd · 5 min
+     public toilet · 10 yd from route
+     erived), checked within 150 m (160 yd) then 300 m (
+     330 yd) of route segments.
+== en-GB /routes/barcelona/ uk
+     king-water stops within 300 metres (330 yd).
+     1.4 mi · 29 min · 4 stops · 
+     1.7 mi · 34 min · 4 stops · 
+     2.5 mi · 49 min · 4 stops · 
+     1.4 mi · 28 min · 3 stops · 
+== en-GB /routes/barcelona/rota-1/ uk
+     1.4 mi
+     talana. It’s only about 0.6 km (0.4 mi), so it shoul
+     s a bit further, around 1.1 km (0.7 mi) and about 15
+     , which is just a short 0.5 km (0.3 mi) and about 5 
+      whole route is roughly 2.3 km (1.4 mi) and takes ar
+     🚶 0.4 mi · 8 min
+     🚶 0.7 mi · 14 min
+     🚶 0.3 mi · 7 min
+     Public restroom · Free · 20 yd from route
+== en-GB /routes/kyoto/sacred-places-in-3-days/ uk
+     11 mi
+     ree days, 14 stops and 17.1 km (11 mi) on foot, in w
+      stretch without one is 1.9 km (1.2 mi), on day 2.
+     3.8 mi · 80 min of walking ·
+     🚶 0.7 mi · 15 min
+     🚶 0.4 mi · 9 min
+     🚶 1.1 mi · 24 min
+     🚶 1.1 mi · 23 min
+     🚻 Public toilet · 80 yd off the walk
+== ev en-US Europe/Amsterdam 300 ft us 60 ft 200 ft 250 ft 300 ft 300 ft 300 ft 350 ft 400 ft 550 ft 550 ft 600 ft 600 ft 650 ft 650 ft 700 ft 700 ft 700 ft 750 ft 750 ft 750 ft 800 ft 800 ft 800 ft 800 ft 800 ft 800 ft 850 ft 850 ft 850 ft 850 ft
+   secince km 100 m km 20 m 60 m 80 m 90 m 90 m 90 m 110 m 120 m 170 m 170 m 180 m 190 m 200 m 200 m 210 m 210 m 220 m 220 m 220 m 220 m 240 m 240 m 240 m 250 m 250 m 250 m 250 m 260 m 260 m 270 m kmtrue,mifalse
+   rota ['1.6 km', '🚶 0.8 km · 10 min', '🚶 0.5 km · 6 min']
+   3D 1. Zurich Main Station · next: Bahnhofstrasse · 1.6 km left
+== ev en-GB Europe/London 100 yd uk 20 yd 70 yd 80 yd 100 yd 100 yd 100 yd 120 yd 130 yd 190 yd 190 yd 190 yd 210 yd 220 yd 220 yd 230 yd 230 yd 240 yd 240 yd 250 yd 250 yd 260 yd 260 yd 270 yd 270 yd 270 yd 270 yd 280 yd 280 yd 290 yd 290 yd
+   secince km 100 m km 20 m 60 m 80 m 90 m 90 m 90 m 110 m 120 m 170 m 170 m 180 m 190 m 200 m 200 m 210 m 210 m 220 m 220 m 220 m 220 m 240 m 240 m 240 m 250 m 250 m 250 m 250 m 260 m 260 m 270 m kmtrue,mifalse
+   rota ['1.6 km', '🚶 0.8 km · 10 min', '🚶 0.5 km · 6 min']
+== ev tr-TR America/Los_Angeles 100 m km 20 m 60 m 80 m 90 m 90 m 90 m 110 m 120 m 170 m 170 m 180 m 190 m 200 m 200 m 210 m 210 m 220 m 220 m 220 m 220 m 240 m 240 m 240 m 250 m 250 m 250 m 250 m 260 m 260 m 270 m
+   secince mi 300 ft us 60 ft 200 ft 250 ft 300 ft 300 ft 300 ft 350 ft 400 ft 550 ft 550 ft 600 ft 600 ft 650 ft 650 ft 700 ft 700 ft 700 ft 750 ft 750 ft 750 ft 800 ft 800 ft 800 ft 800 ft 800 ft 800 ft 850 ft 850 ft 850 ft 850 ft kmfalse,mitrue
+   rota ['1 mi', '🚶 0.5 mi · 10 min', '🚶 0.3 mi · 6 min']
+== ev tr America/Los_Angeles 300 ft us 60 ft 200 ft 250 ft 300 ft 300 ft 300 ft 350 ft 400 ft 550 ft 550 ft 600 ft 600 ft 650 ft 650 ft 700 ft 700 ft 700 ft 750 ft 750 ft 750 ft 800 ft 800 ft 800 ft 800 ft 800 ft 800 ft 850 ft 850 ft 850 ft 850 ft
+   secince km 100 m km 20 m 60 m 80 m 90 m 90 m 90 m 110 m 120 m 170 m 170 m 180 m 190 m 200 m 200 m 210 m 210 m 220 m 220 m 220 m 220 m 240 m 240 m 240 m 250 m 250 m 250 m 250 m 260 m 260 m 270 m kmtrue,mifalse
+   rota ['1.6 km', '🚶 0.8 km · 10 min', '🚶 0.5 km · 6 min']
