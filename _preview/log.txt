@@ -1,5 +1,5 @@
 == 1 acilista izin
-    seen ['0.1s|19.973 9.844 2 bekliyor Loading bathrooms…', '3.4s|33.994 -118.479 16 acik Venice Beach restrooms at Rose']
+    seen ['0.1s|19.973 9.844 2 bekliyor Loading bathrooms…', '3.6s|33.994 -118.479 16 acik Venice Beach restrooms at Rose']
     here true here-button
     bar -
     label Nearest free restroom
@@ -10,7 +10,7 @@
     credits true
     over 0
 == 1c
-    seen ['0.1s|19.973 9.844 2 bekliyor Loading bathrooms…', '3.4s|33.994 -118.479 16 acik Venice Beach restrooms at Rose']
+    seen ['0.1s|19.973 9.844 2 bekliyor Loading bathrooms…', '3.6s|33.994 -118.479 16 acik Venice Beach restrooms at Rose']
     here true here-button
     bar -
     label Nearest free restroom
@@ -21,7 +21,7 @@
     credits false
     over 0
 == 1e kaydirinca
-    seen ['0.1s|19.973 9.844 2 bekliyor Loading bathrooms…', '3.4s|33.994 -118.479 16 acik Venice Beach restrooms at Rose', '18.8s|33.995 -118.479 16 acik Venice Beach restrooms at Rose']
+    seen ['0.1s|19.973 9.844 2 bekliyor Loading bathrooms…', '3.6s|33.994 -118.479 16 acik Venice Beach restrooms at Rose', '20.1s|33.995 -118.479 16 acik Venice Beach restrooms at Rose']
     here false here-button
     bar -
     label Nearest free restroom
@@ -32,7 +32,7 @@
     credits true
     over 0
 == 1f dugmeyle geri
-    seen ['0.1s|19.973 9.844 2 bekliyor Loading bathrooms…', '3.4s|33.994 -118.479 16 acik Venice Beach restrooms at Rose', '18.8s|33.995 -118.479 16 acik Venice Beach restrooms at Rose', '24.2s|33.994 -118.479 16 acik Venice Beach restrooms at Rose']
+    seen ['0.1s|19.973 9.844 2 bekliyor Loading bathrooms…', '3.6s|33.994 -118.479 16 acik Venice Beach restrooms at Rose', '20.1s|33.995 -118.479 16 acik Venice Beach restrooms at Rose', '27.2s|33.994 -118.479 16 acik Venice Beach restrooms at Rose']
     here true here-button
     bar -
     label Nearest free restroom
@@ -43,7 +43,7 @@
     credits true
     over 0
 == 2 ret
-    seen ['0.1s|19.973 9.844 2 bekliyor Loading bathrooms…', '2.8s|34.052 -118.244 15 acik Little Tokyo Branch Library', '3.2s|34.052 -118.244 15 acik Public restroom']
+    seen ['0.2s|19.973 9.844 2 bekliyor Loading bathrooms…', '2.8s|34.052 -118.244 15 acik Little Tokyo Branch Library', '3.5s|34.052 -118.244 15 acik Public restroom']
     here false here-button off
     bar 
 Turn on location
@@ -56,7 +56,7 @@ Turn on location
     credits true
     over 0
 == 2b engelli
-    seen ['0.1s|19.973 9.844 2 bekliyor Loading bathrooms…', '2.8s|34.052 -118.244 15 acik Little Tokyo Branch Library', '3.2s|34.052 -118.244 15 acik Public restroom']
+    seen ['0.2s|19.973 9.844 2 bekliyor Loading bathrooms…', '2.8s|34.052 -118.244 15 acik Little Tokyo Branch Library', '3.5s|34.052 -118.244 15 acik Public restroom']
     here false here-button off
     bar Location is blocked for laloo.org. Allow it in your browser or phone settings.
 
@@ -69,7 +69,7 @@ Turn on location
     credits false
     over 0
 == 2c kapat
-    seen ['0.1s|19.973 9.844 2 bekliyor Loading bathrooms…', '2.8s|34.052 -118.244 15 acik Little Tokyo Branch Library', '3.2s|34.052 -118.244 15 acik Public restroom']
+    seen ['0.2s|19.973 9.844 2 bekliyor Loading bathrooms…', '2.8s|34.052 -118.244 15 acik Little Tokyo Branch Library', '3.5s|34.052 -118.244 15 acik Public restroom']
     here false here-button off
     bar -
     label Nearest to the map center
@@ -80,7 +80,7 @@ Turn on location
     credits false
     over 0
 == 3a soruyor
-    seen ['0.1s|19.973 9.844 2 bekliyor Tuvaletler yükleniyor…', '1.8s|34.052 -118.244 15 acik Little Tokyo Branch Library', '2.2s|34.052 -118.244 15 acik Umumi tuvalet']
+    seen ['0.3s|19.973 9.844 2 bekliyor Tuvaletler yükleniyor…', '1.7s|34.052 -118.244 15 acik Little Tokyo Branch Library', '2.2s|34.052 -118.244 15 acik Umumi tuvalet']
     here false here-button off busy
     bar 
 Konumu aç
@@ -90,10 +90,10 @@ Konumu aç
     line Los AngelesWhere is the restroom?
     splash False
     geo {'calls': 2, 'cleared': 1}
-    credits true
+    credits false
     over 0
 == 3b sonra izin
-    seen ['0.1s|19.973 9.844 2 bekliyor Tuvaletler yükleniyor…', '1.8s|34.052 -118.244 15 acik Little Tokyo Branch Library', '2.2s|34.052 -118.244 15 acik Umumi tuvalet', '8.7s|52.373 4.893 16 acik De Bijenkorf']
+    seen ['0.3s|19.973 9.844 2 bekliyor Tuvaletler yükleniyor…', '1.7s|34.052 -118.244 15 acik Little Tokyo Branch Library', '2.2s|34.052 -118.244 15 acik Umumi tuvalet', '8.9s|52.373 4.893 16 acik De Bijenkorf']
     here true here-button
     bar -
     label En yakın ücretsiz tuvalet
@@ -104,7 +104,7 @@ Konumu aç
     credits false
     over 0
 == 4 onceden izinli, kaba sonra ince
-    seen ['0.1s|34.020 -118.460 14 acik Loading bathrooms…', '0.4s|34.020 -118.460 14 acik Public restroom', '2.3s|33.994 -118.479 16 acik Venice Beach restrooms at Rose']
+    seen ['0.2s|34.020 -118.460 14 acik Loading bathrooms…', '0.6s|34.020 -118.460 14 acik Public restroom', '2.3s|33.994 -118.479 16 acik Venice Beach restrooms at Rose']
     here true here-button
     bar -
     label Nearest free restroom
@@ -115,7 +115,7 @@ Konumu aç
     credits false
     over 0
 == 5 cevap yok, sehir merkezi
-    seen ['0.1s|19.973 9.844 2 bekliyor Loading bathrooms…', '7.3s|34.052 -118.244 15 acik Little Tokyo Branch Library', '7.7s|34.052 -118.244 15 acik Public restroom']
+    seen ['0.1s|19.973 9.844 2 bekliyor Loading bathrooms…', '7.5s|34.052 -118.244 15 acik Little Tokyo Branch Library', '7.9s|34.052 -118.244 15 acik Public restroom']
     here false here-button busy
     bar 
 Turn on location
@@ -128,7 +128,7 @@ Turn on location
     credits false
     over 0
 == 5c gec izin
-    seen ['0.1s|19.973 9.844 2 bekliyor Loading bathrooms…', '7.3s|34.052 -118.244 15 acik Little Tokyo Branch Library', '7.7s|34.052 -118.244 15 acik Public restroom', '15.8s|52.373 4.893 16 acik De Bijenkorf']
+    seen ['0.1s|19.973 9.844 2 bekliyor Loading bathrooms…', '7.5s|34.052 -118.244 15 acik Little Tokyo Branch Library', '7.9s|34.052 -118.244 15 acik Public restroom', '15.8s|52.373 4.893 16 acik De Bijenkorf']
     here true here-button
     bar -
     label Nearest free restroom
@@ -150,7 +150,7 @@ Turn on location
     credits false
     over 0
 == 6b hic yok
-    seen ['0.1s|19.973 9.844 2 bekliyor Loading bathrooms…', '0.6s|34.052 -118.244 15 acik Little Tokyo Branch Library', '1s|34.052 -118.244 15 acik Public restroom']
+    seen ['0.1s|19.973 9.844 2 bekliyor Loading bathrooms…', '0.6s|34.052 -118.244 15 acik Little Tokyo Branch Library', '0.8s|34.052 -118.244 15 acik Public restroom']
     here false here-button off
     bar 
 Turn on location
@@ -163,7 +163,7 @@ Turn on location
     credits false
     over 0
 == 7 link
-    seen ['0.2s|52.373 4.893 16 acik Loading bathrooms…', '0.4s|52.373 4.893 16 acik Royal Palace Amsterdam']
+    seen ['0.1s|52.373 4.893 16 acik Loading bathrooms…', '0.4s|52.373 4.893 16 acik Simit Sarayi', '0.4s|52.373 4.893 16 acik Royal Palace Amsterdam']
     here false here-button
     bar -
     label Nearest to the map center
@@ -174,7 +174,7 @@ Turn on location
     credits true
     over 0
 == 7b linkte dugme
-    seen ['0.2s|52.373 4.893 16 acik Loading bathrooms…', '0.4s|52.373 4.893 16 acik Royal Palace Amsterdam', '7.7s|33.994 -118.479 16 acik Venice Beach restrooms at Rose']
+    seen ['0.1s|52.373 4.893 16 acik Loading bathrooms…', '0.4s|52.373 4.893 16 acik Simit Sarayi', '0.4s|52.373 4.893 16 acik Royal Palace Amsterdam', '8.4s|33.994 -118.479 16 acik Venice Beach restrooms at Rose']
     here true here-button
     bar -
     label Nearest free restroom
@@ -185,7 +185,7 @@ Turn on location
     credits false
     over 0
 == 8 gec
-    seen ['0.1s|20.138 9.844 2 bekliyor Toiletten werden geladen…', '2.3s|52.520 13.405 15 acik Toiletten werden geladen…', '3s|52.520 13.405 15 acik City WC']
+    seen ['0.1s|20.138 9.844 2 bekliyor Toiletten werden geladen…', '2.6s|52.520 13.405 15 acik Toiletten werden geladen…', '3s|52.520 13.405 15 acik City WC']
     here false here-button busy
     bar 
 Standort einschalten
@@ -198,7 +198,7 @@ Standort einschalten
     credits true
     over 0
 == 9 webkit gercek izin
-    seen ['0.1s|52.373 4.893 16 acik Loading bathrooms…', '3.2s|52.373 4.893 16 acik Public restroom', '4s|52.373 4.893 16 acik De Bijenkorf']
+    seen ['0.1s|52.373 4.893 16 acik Loading bathrooms…', '0.3s|52.373 4.893 16 acik Public restroom', '0.5s|52.373 4.893 16 acik De Bijenkorf']
     here true here-button
     bar -
     label Nearest free restroom
@@ -209,7 +209,7 @@ Standort einschalten
     credits false
     over 0
 == 9b webkit gercek ret
-    seen ['0.1s|34.052 -118.244 15 acik Loading bathrooms…', '0.8s|34.052 -118.244 15 acik Public restroom', '1.1s|34.053 -118.243 15 acik Public restroom', '1.4s|34.054 -118.243 15 acik Public restroom']
+    seen ['0.2s|34.052 -118.244 15 acik Loading bathrooms…', '0.4s|34.052 -118.244 15 acik Public restroom', '0.6s|34.053 -118.243 15 acik Public restroom', '1.5s|34.054 -118.243 15 acik Public restroom']
     here false here-button off
     bar 
 Turn on location
@@ -222,7 +222,7 @@ Turn on location
     credits false
     over 0
 == 10 android
-    seen ['0.4s|52.373 4.893 16 acik Loading bathrooms…', '1.7s|52.373 4.893 16 acik Public restroom', '2.6s|52.373 4.893 16 acik De Bijenkorf']
+    seen ['0.5s|52.373 4.893 16 acik Loading bathrooms…', '0.7s|52.373 4.893 16 acik De Bijenkorf']
     here true here-button
     bar -
     label Nearest free restroom
@@ -233,7 +233,7 @@ Turn on location
     credits false
     over 0
 == 10c masa
-    seen ['0.1s|52.373 4.893 16 acik Loading bathrooms…', '3s|52.373 4.893 16 acik Public restroom', '3.7s|52.373 4.893 16 acik De Bijenkorf']
+    seen ['0.6s|52.373 4.893 16 acik Loading bathrooms…', '0.9s|52.373 4.893 16 acik De Bijenkorf']
     here true here-button
     bar -
     label Nearest free restroom
@@ -244,7 +244,7 @@ Turn on location
     credits false
     over 0
 == 11 embed
-    seen ['0.1s|41.009 28.976 15 acik Loading bathrooms…', '1s|41.009 28.976 15 acik Sultanahmet public WC (Divan Y']
+    seen ['0.2s|41.009 28.976 15 acik Loading bathrooms…', '0.5s|41.009 28.976 15 acik Sultanahmet public WC (Divan Y']
     here false here-button
     bar -
     label Nearest to the map center
@@ -255,7 +255,7 @@ Turn on location
     credits true
     over 0
 == 12 geri donus
-    seen ['0.1s|52.373 4.893 16 acik Loading bathrooms…', '1.1s|52.373 4.893 16 acik Public restroom', '1.2s|52.373 4.893 16 acik De Bijenkorf', '6s|33.994 -118.479 16 acik Venice Beach restrooms at Rose']
+    seen ['0.1s|52.373 4.893 16 acik Loading bathrooms…', '0.5s|52.373 4.893 16 acik Public restroom', '0.6s|52.373 4.893 16 acik De Bijenkorf', '6.3s|33.994 -118.479 16 acik Venice Beach restrooms at Rose']
     here true here-button
     bar -
     label Nearest free restroom
