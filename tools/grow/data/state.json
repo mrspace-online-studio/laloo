@@ -1,36 +1,6 @@
 {
  "queue": [
   {
-   "id": "palermo",
-   "t": "Palermo",
-   "name": "Palermo",
-   "country": "IT",
-   "min_lat": 38.007,
-   "min_lng": 13.227,
-   "max_lat": 38.227,
-   "max_lng": 13.507,
-   "toilets": 28,
-   "center": 12,
-   "asked": 0,
-   "views": 457,
-   "checked": "2026-12-27"
-  },
-  {
-   "id": "luxembourg",
-   "t": "Luxembourg (city)",
-   "name": "Luxembourg",
-   "country": "LU",
-   "min_lat": 49.502,
-   "min_lng": 5.96,
-   "max_lat": 49.722,
-   "max_lng": 6.3,
-   "toilets": 114,
-   "center": 34,
-   "asked": 0,
-   "views": 297,
-   "checked": "2026-12-27"
-  },
-  {
    "id": "pompeii",
    "t": "Pompeii",
    "name": "Pompeii",
@@ -179,6 +149,36 @@
    "asked": 0,
    "views": 929,
    "checked": "2026-12-27"
+  },
+  {
+   "id": "accra",
+   "t": "Accra",
+   "name": "Accra",
+   "country": "GH",
+   "min_lat": 5.44,
+   "min_lng": -0.327,
+   "max_lat": 5.66,
+   "max_lng": -0.106,
+   "toilets": 324,
+   "center": 9,
+   "asked": 0,
+   "views": 518,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "tampere",
+   "t": "Tampere",
+   "name": "Tampere",
+   "country": "FI",
+   "min_lat": 61.39,
+   "min_lng": 23.536,
+   "max_lat": 61.61,
+   "max_lng": 23.997,
+   "toilets": 112,
+   "center": 30,
+   "asked": 0,
+   "views": 260,
+   "checked": "2026-12-28"
   }
  ],
  "rejected": {
@@ -209,6 +209,14 @@
   "Islamabad": [
    "2026-12-27",
    "not enough toilets yet (50 in city, 1 in center)"
+  ],
+  "Ohrid": [
+   "2026-12-28",
+   "not enough toilets yet (6 in city, 5 in center)"
+  ],
+  "Addis Ababa": [
+   "2026-12-28",
+   "not enough toilets yet (23 in city, 0 in center)"
   ]
  },
  "titles": {
@@ -1035,6 +1043,14 @@
   "canberra": [
    "Canberra",
    341
+  ],
+  "brno": [
+   "Brno",
+   240
+  ],
+  "pristina": [
+   "Pristina",
+   260
   ]
  },
  "tours": {
@@ -1062,7 +1078,9 @@
   "mexico-city/landmarks": "2026-12-27 gate: day 3: Palacio de Minería to Palacio Postal is not at walking pace",
   "chicago/landmarks": "2026-12-27",
   "taipei/landmarks": "2026-12-27",
-  "vienna/landmarks": "2026-12-27"
+  "vienna/landmarks": "2026-12-27",
+  "la/landmarks": "2026-12-28",
+  "berlin/landmarks": "2026-12-28"
  },
  "opened": [
   {
@@ -1196,6 +1214,18 @@
    "name": "Brno",
    "country": "CZ",
    "date": "2026-12-27"
+  },
+  {
+   "id": "palermo",
+   "name": "Palermo",
+   "country": "IT",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "luxembourg",
+   "name": "Luxembourg",
+   "country": "LU",
+   "date": "2026-12-28"
   }
  ]
 }

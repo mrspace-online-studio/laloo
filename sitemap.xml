@@ -700,6 +700,9 @@
     <loc>https://www.laloo.org/de/lucerne/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/de/luxembourg/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/de/luxor/</loc>
   </url>
   <url>
@@ -800,6 +803,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/de/oxford/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/de/palermo/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/de/palma-de-mallorca/</loc>
@@ -1369,6 +1375,9 @@
     <loc>https://www.laloo.org/es/lucerne/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/es/luxembourg/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/es/luxor/</loc>
   </url>
   <url>
@@ -1469,6 +1478,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/es/oxford/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/es/palermo/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/es/palma-de-mallorca/</loc>
@@ -2017,6 +2029,9 @@
     <loc>https://www.laloo.org/fr/lucerne/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/fr/luxembourg/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/fr/luxor/</loc>
   </url>
   <url>
@@ -2117,6 +2132,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/fr/oxford/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/fr/palermo/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/fr/palma-de-mallorca/</loc>
@@ -2488,6 +2506,9 @@
     <loc>https://www.laloo.org/lucerne/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/luxembourg/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/luxor/</loc>
   </url>
   <url>
@@ -2590,6 +2611,9 @@
     <loc>https://www.laloo.org/oxford/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/palermo/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/palma-de-mallorca/</loc>
   </url>
   <url>
@@ -2633,6 +2657,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/pristina/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/privacy.html</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/punta-cana/</loc>
@@ -2699,6 +2726,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/routes/berlin/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/routes/berlin/landmarks-in-3-days/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/routes/berlin/museum-island-and-alexanderplatz/</loc>
@@ -2777,6 +2807,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/routes/los-angeles/hollywood-boulevard/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/routes/los-angeles/landmarks-in-3-days/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/routes/los-angeles/rota-1/</loc>
@@ -3478,6 +3511,9 @@
     <loc>https://www.laloo.org/tr/lucerne/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/tr/luxembourg/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/tr/luxor/</loc>
   </url>
   <url>
@@ -3578,6 +3614,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/tr/oxford/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/tr/palermo/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/tr/palma-de-mallorca/</loc>
@@ -3849,24 +3888,4 @@
   <url>
     <loc>https://www.laloo.org/zurich/</loc>
   </url>
-<url><loc>https://www.laloo.org/routes/barcelona/rota-2/</loc></url>
-<url><loc>https://www.laloo.org/routes/barcelona/rota-3/</loc></url>
-<url><loc>https://www.laloo.org/routes/berlin/rota-2/</loc></url>
-<url><loc>https://www.laloo.org/routes/london/rota-3/</loc></url>
-<url><loc>https://www.laloo.org/routes/los-angeles/rota-2/</loc></url>
-<url><loc>https://www.laloo.org/routes/los-angeles/rota-3/</loc></url>
-<url><loc>https://www.laloo.org/routes/madrid/rota-1/</loc></url>
-<url><loc>https://www.laloo.org/routes/melbourne/rota-1/</loc></url>
-<url><loc>https://www.laloo.org/routes/melbourne/rota-2/</loc></url>
-<url><loc>https://www.laloo.org/routes/milan/rota-2/</loc></url>
-<url><loc>https://www.laloo.org/routes/paris/rota-1/</loc></url>
-<url><loc>https://www.laloo.org/routes/paris/rota-2/</loc></url>
-<url><loc>https://www.laloo.org/routes/roma/rota-1/</loc></url>
-<url><loc>https://www.laloo.org/routes/roma/rota-3/</loc></url>
-<url><loc>https://www.laloo.org/routes/sydney/rota-2/</loc></url>
-<url><loc>https://www.laloo.org/routes/taipei/rota-1/</loc></url>
-<url><loc>https://www.laloo.org/routes/taipei/rota-2/</loc></url>
-<url><loc>https://www.laloo.org/routes/tokyo/rota-1/</loc></url>
-<url><loc>https://www.laloo.org/routes/tokyo/rota-2/</loc></url>
-<url><loc>https://www.laloo.org/routes/zurich/rota-2/</loc></url>
 </urlset>
