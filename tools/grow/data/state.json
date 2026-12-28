@@ -1,36 +1,6 @@
 {
  "queue": [
   {
-   "id": "pristina",
-   "t": "Pristina",
-   "name": "Pristina",
-   "country": "XK",
-   "min_lat": 42.557,
-   "min_lng": 21.017,
-   "max_lat": 42.777,
-   "max_lng": 21.316,
-   "toilets": 21,
-   "center": 5,
-   "asked": 0,
-   "views": 610,
-   "checked": "2026-12-27"
-  },
-  {
-   "id": "brno",
-   "t": "Brno",
-   "name": "Brno",
-   "country": "CZ",
-   "min_lat": 49.09,
-   "min_lng": 16.448,
-   "max_lat": 49.31,
-   "max_lng": 16.785,
-   "toilets": 167,
-   "center": 48,
-   "asked": 0,
-   "views": 264,
-   "checked": "2026-12-27"
-  },
-  {
    "id": "palermo",
    "t": "Palermo",
    "name": "Palermo",
@@ -179,6 +149,36 @@
    "asked": 0,
    "views": 354,
    "checked": "2026-12-27"
+  },
+  {
+   "id": "malmo",
+   "t": "Malmö",
+   "name": "Malmö",
+   "country": "SE",
+   "min_lat": 55.473,
+   "min_lng": 12.805,
+   "max_lat": 55.693,
+   "max_lng": 13.195,
+   "toilets": 99,
+   "center": 19,
+   "asked": 0,
+   "views": 464,
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "ulaanbaatar",
+   "t": "Ulaanbaatar",
+   "name": "Ulaanbaatar",
+   "country": "MN",
+   "min_lat": 47.81,
+   "min_lng": 106.756,
+   "max_lat": 48.03,
+   "max_lng": 107.084,
+   "toilets": 39,
+   "center": 24,
+   "asked": 0,
+   "views": 929,
+   "checked": "2026-12-27"
   }
  ],
  "rejected": {
@@ -205,6 +205,10 @@
   "Manama": [
    "2026-12-27",
    "not enough toilets yet (16 in city, 0 in center)"
+  ],
+  "Islamabad": [
+   "2026-12-27",
+   "not enough toilets yet (50 in city, 1 in center)"
   ]
  },
  "titles": {
@@ -1023,6 +1027,14 @@
   "gothenburg": [
    "Gothenburg",
    376
+  ],
+  "bukhara": [
+   "Bukhara",
+   235
+  ],
+  "canberra": [
+   "Canberra",
+   341
   ]
  },
  "tours": {
@@ -1048,7 +1060,9 @@
   "hanoi/landmarks": "2026-12-27",
   "prague/landmarks": "2026-12-27",
   "mexico-city/landmarks": "2026-12-27 gate: day 3: Palacio de Minería to Palacio Postal is not at walking pace",
-  "chicago/landmarks": "2026-12-27"
+  "chicago/landmarks": "2026-12-27",
+  "taipei/landmarks": "2026-12-27",
+  "vienna/landmarks": "2026-12-27"
  },
  "opened": [
   {
@@ -1169,6 +1183,18 @@
    "id": "bukhara",
    "name": "Bukhara",
    "country": "UZ",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "pristina",
+   "name": "Pristina",
+   "country": "XK",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "brno",
+   "name": "Brno",
+   "country": "CZ",
    "date": "2026-12-27"
   }
  ]
