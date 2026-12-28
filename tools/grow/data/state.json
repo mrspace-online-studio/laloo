@@ -1,36 +1,6 @@
 {
  "queue": [
   {
-   "id": "pompeii",
-   "t": "Pompeii",
-   "name": "Pompeii",
-   "country": "IT",
-   "min_lat": 40.64,
-   "min_lng": 14.414,
-   "max_lat": 40.86,
-   "max_lng": 14.645,
-   "toilets": 54,
-   "center": 22,
-   "asked": 0,
-   "views": 725,
-   "checked": "2026-12-27"
-  },
-  {
-   "id": "strasbourg",
-   "t": "Strasbourg",
-   "name": "Strasbourg",
-   "country": "FR",
-   "min_lat": 48.473,
-   "min_lng": 7.584,
-   "max_lat": 48.693,
-   "max_lng": 7.916,
-   "toilets": 165,
-   "center": 81,
-   "asked": 0,
-   "views": 399,
-   "checked": "2026-12-27"
-  },
-  {
    "id": "kaliningrad",
    "t": "Kaliningrad",
    "name": "Kaliningrad",
@@ -178,6 +148,36 @@
    "center": 30,
    "asked": 0,
    "views": 260,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "toulouse",
+   "t": "Toulouse",
+   "name": "Toulouse",
+   "country": "FR",
+   "min_lat": 43.495,
+   "min_lng": 1.292,
+   "max_lat": 43.715,
+   "max_lng": 1.596,
+   "toilets": 281,
+   "center": 80,
+   "asked": 0,
+   "views": 312,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "yangon",
+   "t": "Yangon",
+   "name": "Yangon",
+   "country": "MM",
+   "min_lat": 16.69,
+   "min_lng": 96.035,
+   "max_lat": 16.91,
+   "max_lng": 96.265,
+   "toilets": 61,
+   "center": 17,
+   "asked": 0,
+   "views": 440,
    "checked": "2026-12-28"
   }
  ],
@@ -1051,6 +1051,14 @@
   "pristina": [
    "Pristina",
    260
+  ],
+  "luxembourg": [
+   "Luxembourg",
+   430
+  ],
+  "palermo": [
+   "Palermo",
+   313
   ]
  },
  "tours": {
@@ -1080,7 +1088,12 @@
   "taipei/landmarks": "2026-12-27",
   "vienna/landmarks": "2026-12-27",
   "la/landmarks": "2026-12-28",
-  "berlin/landmarks": "2026-12-28"
+  "berlin/landmarks": "2026-12-28",
+  "kuala-lumpur/landmarks": "2026-12-28 gate: day 2: the line crosses water or jumps",
+  "barcelona/landmarks": "2026-12-28",
+  "beijing/landmarks": "2026-12-28 gate: day 1: long detour from Read about China at the National Library to Five Pagoda Temple",
+  "chiang-mai/landmarks": "2026-12-28 only 1 full day from 9 places ()",
+  "athens/landmarks": "2026-12-28"
  },
  "opened": [
   {
@@ -1225,6 +1238,18 @@
    "id": "luxembourg",
    "name": "Luxembourg",
    "country": "LU",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "pompeii",
+   "name": "Pompeii",
+   "country": "IT",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "strasbourg",
+   "name": "Strasbourg",
+   "country": "FR",
    "date": "2026-12-28"
   }
  ]
