@@ -979,6 +979,9 @@
     <loc>https://www.laloo.org/de/strasbourg/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/de/stuttgart/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/de/sydney/</loc>
   </url>
   <url>
@@ -1013,6 +1016,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/de/turin/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/de/turku/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/de/valencia/</loc>
@@ -1666,6 +1672,9 @@
     <loc>https://www.laloo.org/es/strasbourg/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/es/stuttgart/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/es/sydney/</loc>
   </url>
   <url>
@@ -1700,6 +1709,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/es/turin/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/es/turku/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/es/valencia/</loc>
@@ -2332,6 +2344,9 @@
     <loc>https://www.laloo.org/fr/strasbourg/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/fr/stuttgart/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/fr/sydney/</loc>
   </url>
   <url>
@@ -2366,6 +2381,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/fr/turin/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/fr/turku/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/fr/valencia/</loc>
@@ -2887,6 +2905,9 @@
     <loc>https://www.laloo.org/routes/madrid/art-triangle/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/routes/madrid/landmarks-in-3-days/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/routes/madrid/rota-2/</loc>
   </url>
   <url>
@@ -2984,6 +3005,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/routes/rome/river-and-squares/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/routes/san-francisco-bay-area/landmarks-in-3-days/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/routes/santa-monica-to-venice-beach-bathrooms/</loc>
@@ -3218,6 +3242,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/strasbourg/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/stuttgart/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/sydney/</loc>
@@ -3850,6 +3877,9 @@
     <loc>https://www.laloo.org/tr/strasbourg/</loc>
   </url>
   <url>
+    <loc>https://www.laloo.org/tr/stuttgart/</loc>
+  </url>
+  <url>
     <loc>https://www.laloo.org/tr/sydney/</loc>
   </url>
   <url>
@@ -3884,6 +3914,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/tr/turin/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/tr/turku/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/tr/valencia/</loc>
@@ -3923,6 +3956,9 @@
   </url>
   <url>
     <loc>https://www.laloo.org/turin/</loc>
+  </url>
+  <url>
+    <loc>https://www.laloo.org/turku/</loc>
   </url>
   <url>
     <loc>https://www.laloo.org/valencia/</loc>

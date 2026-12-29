@@ -1,36 +1,6 @@
 {
  "queue": [
   {
-   "id": "stuttgart",
-   "t": "Stuttgart",
-   "name": "Stuttgart",
-   "country": "DE",
-   "min_lat": 48.673,
-   "min_lng": 9.016,
-   "max_lat": 48.893,
-   "max_lng": 9.35,
-   "toilets": 319,
-   "center": 56,
-   "asked": 0,
-   "views": 549,
-   "checked": "2026-12-27"
-  },
-  {
-   "id": "turku",
-   "t": "Turku",
-   "name": "Turku",
-   "country": "FI",
-   "min_lat": 60.34,
-   "min_lng": 22.044,
-   "max_lat": 60.56,
-   "max_lng": 22.49,
-   "toilets": 72,
-   "center": 19,
-   "asked": 0,
-   "views": 527,
-   "checked": "2026-12-27"
-  },
-  {
    "id": "rabat",
    "t": "Rabat",
    "name": "Rabat",
@@ -179,6 +149,36 @@
    "asked": 0,
    "views": 590,
    "checked": "2026-12-29"
+  },
+  {
+   "id": "chisinau",
+   "t": "Chișinău",
+   "name": "Chișinău",
+   "country": "MD",
+   "min_lat": 46.904,
+   "min_lng": 28.689,
+   "max_lat": 47.124,
+   "max_lng": 29.011,
+   "toilets": 104,
+   "center": 21,
+   "asked": 0,
+   "views": 582,
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "graz",
+   "t": "Graz",
+   "name": "Graz",
+   "country": "AT",
+   "min_lat": 46.957,
+   "min_lng": 15.272,
+   "max_lat": 47.177,
+   "max_lng": 15.595,
+   "toilets": 252,
+   "center": 76,
+   "asked": 0,
+   "views": 221,
+   "checked": "2026-12-29"
   }
  ],
  "rejected": {
@@ -221,6 +221,10 @@
   "Gibraltar": [
    "2026-12-29",
    "gate: map says country GI, not GB"
+  ],
+  "Fez": [
+   "2026-12-29",
+   "not enough toilets yet (14 in city, 2 in center)"
   ]
  },
  "titles": {
@@ -1071,6 +1075,14 @@
   "strasbourg": [
    "Strasbourg",
    369
+  ],
+  "kaliningrad": [
+   "Kaliningrad",
+   450
+  ],
+  "kolkata": [
+   "Kolkata",
+   597
   ]
  },
  "tours": {
@@ -1107,7 +1119,12 @@
   "chiang-mai/landmarks": "2026-12-28 only 1 full day from 9 places ()",
   "athens/landmarks": "2026-12-28",
   "cairo/landmarks": "2026-12-29",
-  "seoul/landmarks": "2026-12-29"
+  "seoul/landmarks": "2026-12-29",
+  "bay/landmarks": "2026-12-29",
+  "shenzhen/landmarks": "2026-12-29 only 6 good places",
+  "marrakech/landmarks": "2026-12-29 only 1 full day from 11 places ()",
+  "budapest/landmarks": "2026-12-29 gate: day 2: the line crosses water or jumps",
+  "madrid/landmarks": "2026-12-29"
  },
  "opened": [
   {
@@ -1276,6 +1293,18 @@
    "id": "kolkata",
    "name": "Kolkata",
    "country": "IN",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "stuttgart",
+   "name": "Stuttgart",
+   "country": "DE",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "turku",
+   "name": "Turku",
+   "country": "FI",
    "date": "2026-12-29"
   }
  ]
