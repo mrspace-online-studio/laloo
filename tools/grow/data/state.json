@@ -1,51 +1,6 @@
 {
  "queue": [
   {
-   "id": "kaliningrad",
-   "t": "Kaliningrad",
-   "name": "Kaliningrad",
-   "country": "RU",
-   "min_lat": 54.607,
-   "min_lng": 20.326,
-   "max_lat": 54.827,
-   "max_lng": 20.707,
-   "toilets": 131,
-   "center": 46,
-   "asked": 0,
-   "views": 410,
-   "checked": "2026-12-27"
-  },
-  {
-   "id": "gibraltar",
-   "t": "Gibraltar",
-   "name": "Gibraltar",
-   "country": "GB",
-   "min_lat": 36.029,
-   "min_lng": -5.484,
-   "max_lat": 36.249,
-   "max_lng": -5.211,
-   "toilets": 40,
-   "center": 17,
-   "asked": 0,
-   "views": 602,
-   "checked": "2026-12-27"
-  },
-  {
-   "id": "kolkata",
-   "t": "Kolkata",
-   "name": "Kolkata",
-   "country": "IN",
-   "min_lat": 22.463,
-   "min_lng": 88.245,
-   "max_lat": 22.683,
-   "max_lng": 88.483,
-   "toilets": 74,
-   "center": 10,
-   "asked": 0,
-   "views": 1044,
-   "checked": "2026-12-27"
-  },
-  {
    "id": "stuttgart",
    "t": "Stuttgart",
    "name": "Stuttgart",
@@ -179,6 +134,51 @@
    "asked": 0,
    "views": 440,
    "checked": "2026-12-28"
+  },
+  {
+   "id": "genoa",
+   "t": "Genoa",
+   "name": "Genoa",
+   "country": "IT",
+   "min_lat": 44.301,
+   "min_lng": 8.779,
+   "max_lat": 44.521,
+   "max_lng": 9.087,
+   "toilets": 140,
+   "center": 51,
+   "asked": 0,
+   "views": 304,
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "christchurch",
+   "t": "Christchurch",
+   "name": "Christchurch",
+   "country": "NZ",
+   "min_lat": -43.64,
+   "min_lng": 172.469,
+   "max_lat": -43.42,
+   "max_lng": 172.773,
+   "toilets": 267,
+   "center": 37,
+   "asked": 0,
+   "views": 404,
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "teotihuacan",
+   "t": "Teotihuacan",
+   "name": "Teotihuacan",
+   "country": "MX",
+   "min_lat": 19.582,
+   "min_lng": -98.961,
+   "max_lat": 19.802,
+   "max_lng": -98.727,
+   "toilets": 15,
+   "center": 10,
+   "asked": 0,
+   "views": 590,
+   "checked": "2026-12-29"
   }
  ],
  "rejected": {
@@ -217,6 +217,10 @@
   "Addis Ababa": [
    "2026-12-28",
    "not enough toilets yet (23 in city, 0 in center)"
+  ],
+  "Gibraltar": [
+   "2026-12-29",
+   "gate: map says country GI, not GB"
   ]
  },
  "titles": {
@@ -1059,6 +1063,14 @@
   "palermo": [
    "Palermo",
    313
+  ],
+  "pompeii": [
+   "Pompeii",
+   173
+  ],
+  "strasbourg": [
+   "Strasbourg",
+   369
   ]
  },
  "tours": {
@@ -1093,7 +1105,9 @@
   "barcelona/landmarks": "2026-12-28",
   "beijing/landmarks": "2026-12-28 gate: day 1: long detour from Read about China at the National Library to Five Pagoda Temple",
   "chiang-mai/landmarks": "2026-12-28 only 1 full day from 9 places ()",
-  "athens/landmarks": "2026-12-28"
+  "athens/landmarks": "2026-12-28",
+  "cairo/landmarks": "2026-12-29",
+  "seoul/landmarks": "2026-12-29"
  },
  "opened": [
   {
@@ -1251,6 +1265,18 @@
    "name": "Strasbourg",
    "country": "FR",
    "date": "2026-12-28"
+  },
+  {
+   "id": "kaliningrad",
+   "name": "Kaliningrad",
+   "country": "RU",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "kolkata",
+   "name": "Kolkata",
+   "country": "IN",
+   "date": "2026-12-29"
   }
  ]
 }
