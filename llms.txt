@@ -3,7 +3,7 @@
 > Laloo (laloo.org) is a free web map that helps travelers find the nearest bathroom anywhere, with no app to download. It shows public restrooms, hand-picked spots and cafés, walking directions, drinking water, and short travel stories written by real people, not AI.
 
 Key facts:
-- Covers 218 cities with their own pages; the live map works worldwide using OpenStreetMap data plus places checked by the Laloo team.
+- Covers 220 cities with their own pages; the live map works worldwide using OpenStreetMap data plus places checked by the Laloo team.
 - 12 languages, picked automatically from the phone's language. No account needed to use the map.
 - Local businesses on the way can appear as red pins with a discount code. Paid listings are always labeled.
 - Started in 2026 at a small shop on the Venice Beach boardwalk in Los Angeles, where visitors kept asking where the bathroom was.
@@ -55,7 +55,7 @@ Key facts:
 - [Vancouver](https://laloo.org/vancouver/): 492 public restrooms, 0 hand-picked spots
 - [Denver](https://laloo.org/denver/): 479 public restrooms, 0 hand-picked spots
 - [Sapporo](https://laloo.org/sapporo/): 478 public restrooms, 0 hand-picked spots
-- [Brisbane](https://laloo.org/brisbane/): 463 public restrooms, 0 hand-picked spots
+- [Brisbane](https://laloo.org/brisbane/): 464 public restrooms, 0 hand-picked spots
 - [Guangzhou](https://laloo.org/guangzhou/): 460 public restrooms, 0 hand-picked spots
 - [Izmir](https://laloo.org/izmir/): 43 public restrooms, 83 hand-picked spots
 - [Cape Town](https://laloo.org/cape-town/): 456 public restrooms, 0 hand-picked spots
@@ -76,15 +76,17 @@ Key facts:
 - [Stockholm](https://laloo.org/stockholm/): 344 public restrooms, 0 hand-picked spots
 - [Lima](https://laloo.org/lima/): 334 public restrooms, 0 hand-picked spots
 - [Riga](https://laloo.org/riga/): 331 public restrooms, 0 hand-picked spots
-- [Seattle](https://laloo.org/seattle/): 322 public restrooms, 0 hand-picked spots
+- [Accra](https://laloo.org/accra/): 324 public restrooms, 0 hand-picked spots
 
 ## Loo Routes (walks with bathroom stops)
 - [Santa Monica to Venice Beach: every bathroom stop on the walk](https://laloo.org/routes/santa-monica-to-venice-beach-bathrooms/)
 - [Midtown Manhattan: a bathroom-friendly walk from Times Square to Central Park](https://laloo.org/routes/midtown-manhattan-bathrooms-walk/)
 - [Eiffel Tower to the Louvre: a Paris walk with bathroom stops](https://laloo.org/routes/eiffel-tower-to-louvre-bathrooms/)
 - [Istanbul's old city on foot: every toilet stop from Sultanahmet to the Spice Bazaar](https://laloo.org/routes/istanbul-old-city-toilets-sultanahmet-grand-bazaar/)
+- [Yerevan in 3 days: the landmarks on foot](https://laloo.org/routes/yerevan/landmarks-in-3-days/)
 - [Washington, DC in 3 days: the landmarks on foot](https://laloo.org/routes/washington-dc/landmarks-in-3-days/)
 - [Toronto in 3 days: the landmarks on foot](https://laloo.org/routes/toronto/landmarks-in-3-days/)
+- [Jakarta in 2 days: the landmarks on foot](https://laloo.org/routes/jakarta/landmarks-in-2-days/)
 - [Seoul in 3 days: the landmarks on foot](https://laloo.org/routes/seoul/landmarks-in-3-days/)
 - [San Francisco Bay Area in 3 days: the landmarks on foot](https://laloo.org/routes/san-francisco-bay-area/landmarks-in-3-days/)
 - [Madrid in 3 days: the landmarks on foot](https://laloo.org/routes/madrid/landmarks-in-3-days/)

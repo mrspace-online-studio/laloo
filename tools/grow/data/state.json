@@ -1,36 +1,6 @@
 {
  "queue": [
   {
-   "id": "ulaanbaatar",
-   "t": "Ulaanbaatar",
-   "name": "Ulaanbaatar",
-   "country": "MN",
-   "min_lat": 47.81,
-   "min_lng": 106.756,
-   "max_lat": 48.03,
-   "max_lng": 107.084,
-   "toilets": 39,
-   "center": 24,
-   "asked": 0,
-   "views": 929,
-   "checked": "2026-12-27"
-  },
-  {
-   "id": "accra",
-   "t": "Accra",
-   "name": "Accra",
-   "country": "GH",
-   "min_lat": 5.44,
-   "min_lng": -0.327,
-   "max_lat": 5.66,
-   "max_lng": -0.106,
-   "toilets": 324,
-   "center": 9,
-   "asked": 0,
-   "views": 518,
-   "checked": "2026-12-28"
-  },
-  {
    "id": "tampere",
    "t": "Tampere",
    "name": "Tampere",
@@ -178,6 +148,36 @@
    "center": 53,
    "asked": 0,
    "views": 446,
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "kosice",
+   "t": "Košice",
+   "name": "Košice",
+   "country": "SK",
+   "min_lat": 48.607,
+   "min_lng": 21.083,
+   "max_lat": 48.827,
+   "max_lng": 21.417,
+   "toilets": 107,
+   "center": 46,
+   "asked": 0,
+   "views": 223,
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "astana",
+   "t": "Astana",
+   "name": "Astana",
+   "country": "KZ",
+   "min_lat": 51.057,
+   "min_lng": 71.241,
+   "max_lat": 51.277,
+   "max_lng": 71.592,
+   "toilets": 39,
+   "center": 11,
+   "asked": 0,
+   "views": 581,
    "checked": "2026-12-30"
   }
  ],
@@ -1091,6 +1091,14 @@
   "turku": [
    "Turku",
    338
+  ],
+  "malmo": [
+   "Malmö",
+   307
+  ],
+  "rabat": [
+   "Rabat",
+   341
   ]
  },
  "tours": {
@@ -1136,7 +1144,11 @@
   "osaka/landmarks": "2026-12-30 only 1 full day from 10 places ()",
   "montreal/landmarks": "2026-12-30 only 1 full day from 21 places (6.3 km, no path on foot)",
   "toronto/landmarks": "2026-12-30",
-  "washington/landmarks": "2026-12-30"
+  "washington/landmarks": "2026-12-30",
+  "yerevan/landmarks": "2026-12-30",
+  "dubai/landmarks": "2026-12-30 only 1 full day from 15 places ()",
+  "milan/landmarks": "2026-12-30 gate: day 3: Biblioteca Nazionale Braidense comes twice",
+  "jakarta/landmarks": "2026-12-30"
  },
  "opened": [
   {
@@ -1329,6 +1341,18 @@
    "id": "malmo",
    "name": "Malmö",
    "country": "SE",
+   "date": "2026-12-30"
+  },
+  {
+   "id": "ulaanbaatar",
+   "name": "Ulaanbaatar",
+   "country": "MN",
+   "date": "2026-12-30"
+  },
+  {
+   "id": "accra",
+   "name": "Accra",
+   "country": "GH",
    "date": "2026-12-30"
   }
  ]
