@@ -1,36 +1,6 @@
 {
  "queue": [
   {
-   "id": "yangon",
-   "t": "Yangon",
-   "name": "Yangon",
-   "country": "MM",
-   "min_lat": 16.69,
-   "min_lng": 96.035,
-   "max_lat": 16.91,
-   "max_lng": 96.265,
-   "toilets": 61,
-   "center": 17,
-   "asked": 0,
-   "views": 440,
-   "checked": "2026-12-28"
-  },
-  {
-   "id": "genoa",
-   "t": "Genoa",
-   "name": "Genoa",
-   "country": "IT",
-   "min_lat": 44.301,
-   "min_lng": 8.779,
-   "max_lat": 44.521,
-   "max_lng": 9.087,
-   "toilets": 140,
-   "center": 51,
-   "asked": 0,
-   "views": 304,
-   "checked": "2026-12-29"
-  },
-  {
    "id": "christchurch",
    "t": "Christchurch",
    "name": "Christchurch",
@@ -178,6 +148,36 @@
    "center": 71,
    "asked": 0,
    "views": 321,
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "york",
+   "t": "York",
+   "name": "York",
+   "country": "GB",
+   "min_lat": 53.853,
+   "min_lng": -1.265,
+   "max_lat": 54.073,
+   "max_lng": -0.891,
+   "toilets": 73,
+   "center": 34,
+   "asked": 0,
+   "views": 526,
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "leipzig",
+   "t": "Leipzig",
+   "name": "Leipzig",
+   "country": "DE",
+   "min_lat": 51.223,
+   "min_lng": 12.207,
+   "max_lat": 51.443,
+   "max_lng": 12.559,
+   "toilets": 211,
+   "center": 48,
+   "asked": 0,
+   "views": 294,
    "checked": "2026-12-31"
   }
  ],
@@ -1111,6 +1111,14 @@
   "ulaanbaatar": [
    "Ulaanbaatar",
    486
+  ],
+  "tampere": [
+   "Tampere",
+   137
+  ],
+  "toulouse": [
+   "Toulouse",
+   269
   ]
  },
  "tours": {
@@ -1163,7 +1171,9 @@
   "jakarta/landmarks": "2026-12-30",
   "vancouver/landmarks": "2026-12-31 only 0 full day from 15 places (7.2 km)",
   "buenos-aires/landmarks": "2026-12-31",
-  "boston/landmarks": "2026-12-31"
+  "boston/landmarks": "2026-12-31",
+  "delhi/landmarks": "2026-12-31",
+  "stockholm/landmarks": "2026-12-31"
  },
  "opened": [
   {
@@ -1380,6 +1390,18 @@
    "id": "toulouse",
    "name": "Toulouse",
    "country": "FR",
+   "date": "2026-12-31"
+  },
+  {
+   "id": "yangon",
+   "name": "Yangon",
+   "country": "MM",
+   "date": "2026-12-31"
+  },
+  {
+   "id": "genoa",
+   "name": "Genoa",
+   "country": "IT",
    "date": "2026-12-31"
   }
  ]

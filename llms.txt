@@ -3,7 +3,7 @@
 > Laloo (laloo.org) is a free web map that helps travelers find the nearest bathroom anywhere, with no app to download. It shows public restrooms, hand-picked spots and cafés, walking directions, drinking water, and short travel stories written by real people, not AI.
 
 Key facts:
-- Covers 222 cities with their own pages; the live map works worldwide using OpenStreetMap data plus places checked by the Laloo team.
+- Covers 224 cities with their own pages; the live map works worldwide using OpenStreetMap data plus places checked by the Laloo team.
 - 12 languages, picked automatically from the phone's language. No account needed to use the map.
 - Local businesses on the way can appear as red pins with a discount code. Paid listings are always labeled.
 - Started in 2026 at a small shop on the Venice Beach boardwalk in Los Angeles, where visitors kept asking where the bathroom was.
@@ -83,6 +83,8 @@ Key facts:
 - [Midtown Manhattan: a bathroom-friendly walk from Times Square to Central Park](https://laloo.org/routes/midtown-manhattan-bathrooms-walk/)
 - [Eiffel Tower to the Louvre: a Paris walk with bathroom stops](https://laloo.org/routes/eiffel-tower-to-louvre-bathrooms/)
 - [Istanbul's old city on foot: every toilet stop from Sultanahmet to the Spice Bazaar](https://laloo.org/routes/istanbul-old-city-toilets-sultanahmet-grand-bazaar/)
+- [Stockholm in 3 days: the landmarks on foot](https://laloo.org/routes/stockholm/landmarks-in-3-days/)
+- [Delhi in 3 days: the landmarks on foot](https://laloo.org/routes/delhi/landmarks-in-3-days/)
 - [Buenos Aires in 2 days: the landmarks on foot](https://laloo.org/routes/buenos-aires/landmarks-in-2-days/)
 - [Boston in 3 days: the landmarks on foot](https://laloo.org/routes/boston/landmarks-in-3-days/)
 - [Yerevan in 3 days: the landmarks on foot](https://laloo.org/routes/yerevan/landmarks-in-3-days/)
