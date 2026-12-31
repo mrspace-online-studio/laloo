@@ -1,36 +1,6 @@
 {
  "queue": [
   {
-   "id": "tampere",
-   "t": "Tampere",
-   "name": "Tampere",
-   "country": "FI",
-   "min_lat": 61.39,
-   "min_lng": 23.536,
-   "max_lat": 61.61,
-   "max_lng": 23.997,
-   "toilets": 112,
-   "center": 30,
-   "asked": 0,
-   "views": 260,
-   "checked": "2026-12-28"
-  },
-  {
-   "id": "toulouse",
-   "t": "Toulouse",
-   "name": "Toulouse",
-   "country": "FR",
-   "min_lat": 43.495,
-   "min_lng": 1.292,
-   "max_lat": 43.715,
-   "max_lng": 1.596,
-   "toilets": 281,
-   "center": 80,
-   "asked": 0,
-   "views": 312,
-   "checked": "2026-12-28"
-  },
-  {
    "id": "yangon",
    "t": "Yangon",
    "name": "Yangon",
@@ -179,6 +149,36 @@
    "asked": 0,
    "views": 581,
    "checked": "2026-12-30"
+  },
+  {
+   "id": "sintra",
+   "t": "Sintra",
+   "name": "Sintra",
+   "country": "PT",
+   "min_lat": 38.687,
+   "min_lng": -9.532,
+   "max_lat": 38.907,
+   "max_lng": -9.28,
+   "toilets": 107,
+   "center": 31,
+   "asked": 0,
+   "views": 616,
+   "checked": "2026-12-31"
+  },
+  {
+   "id": "ghent",
+   "t": "Ghent",
+   "name": "Ghent",
+   "country": "BE",
+   "min_lat": 50.94,
+   "min_lng": 3.558,
+   "max_lat": 51.16,
+   "max_lng": 3.908,
+   "toilets": 175,
+   "center": 71,
+   "asked": 0,
+   "views": 321,
+   "checked": "2026-12-31"
   }
  ],
  "rejected": {
@@ -225,6 +225,10 @@
   "Fez": [
    "2026-12-29",
    "not enough toilets yet (14 in city, 2 in center)"
+  ],
+  "Hyderabad": [
+   "2026-12-31",
+   "not enough toilets yet (57 in city, 0 in center)"
   ]
  },
  "titles": {
@@ -1099,6 +1103,14 @@
   "rabat": [
    "Rabat",
    341
+  ],
+  "accra": [
+   "Accra",
+   319
+  ],
+  "ulaanbaatar": [
+   "Ulaanbaatar",
+   486
   ]
  },
  "tours": {
@@ -1148,7 +1160,10 @@
   "yerevan/landmarks": "2026-12-30",
   "dubai/landmarks": "2026-12-30 only 1 full day from 15 places ()",
   "milan/landmarks": "2026-12-30 gate: day 3: Biblioteca Nazionale Braidense comes twice",
-  "jakarta/landmarks": "2026-12-30"
+  "jakarta/landmarks": "2026-12-30",
+  "vancouver/landmarks": "2026-12-31 only 0 full day from 15 places (7.2 km)",
+  "buenos-aires/landmarks": "2026-12-31",
+  "boston/landmarks": "2026-12-31"
  },
  "opened": [
   {
@@ -1354,6 +1369,18 @@
    "name": "Accra",
    "country": "GH",
    "date": "2026-12-30"
+  },
+  {
+   "id": "tampere",
+   "name": "Tampere",
+   "country": "FI",
+   "date": "2026-12-31"
+  },
+  {
+   "id": "toulouse",
+   "name": "Toulouse",
+   "country": "FR",
+   "date": "2026-12-31"
   }
  ]
 }

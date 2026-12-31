@@ -3,7 +3,7 @@
 > Laloo (laloo.org) is a free web map that helps travelers find the nearest bathroom anywhere, with no app to download. It shows public restrooms, hand-picked spots and cafés, walking directions, drinking water, and short travel stories written by real people, not AI.
 
 Key facts:
-- Covers 220 cities with their own pages; the live map works worldwide using OpenStreetMap data plus places checked by the Laloo team.
+- Covers 222 cities with their own pages; the live map works worldwide using OpenStreetMap data plus places checked by the Laloo team.
 - 12 languages, picked automatically from the phone's language. No account needed to use the map.
 - Local businesses on the way can appear as red pins with a discount code. Paid listings are always labeled.
 - Started in 2026 at a small shop on the Venice Beach boardwalk in Los Angeles, where visitors kept asking where the bathroom was.
@@ -17,7 +17,7 @@ Key facts:
 - [About](https://laloo.org/about/): how Laloo works
 
 ## City pages
-- [San Francisco Bay Area](https://laloo.org/san-francisco-bay-area/): 2105 public restrooms, 96 hand-picked spots
+- [San Francisco Bay Area](https://laloo.org/san-francisco-bay-area/): 2104 public restrooms, 96 hand-picked spots
 - [Tokyo](https://laloo.org/tokyo/): 2500 public restrooms, 0 hand-picked spots
 - [Nairobi](https://laloo.org/nairobi/): 2209 public restrooms, 0 hand-picked spots
 - [Los Angeles](https://laloo.org/los-angeles/): 1188 public restrooms, 118 hand-picked spots
@@ -27,11 +27,11 @@ Key facts:
 - [Taipei](https://laloo.org/taipei/): 1250 public restrooms, 0 hand-picked spots
 - [Sydney](https://laloo.org/sydney/): 1164 public restrooms, 0 hand-picked spots
 - [Hong Kong](https://laloo.org/hong-kong/): 982 public restrooms, 0 hand-picked spots
-- [Warsaw](https://laloo.org/warsaw/): 441 public restrooms, 102 hand-picked spots
-- [Osaka](https://laloo.org/osaka/): 948 public restrooms, 0 hand-picked spots
+- [Warsaw](https://laloo.org/warsaw/): 442 public restrooms, 102 hand-picked spots
+- [Osaka](https://laloo.org/osaka/): 949 public restrooms, 0 hand-picked spots
 - [Berlin](https://laloo.org/berlin/): 891 public restrooms, 0 hand-picked spots
 - [Delhi](https://laloo.org/delhi/): 886 public restrooms, 0 hand-picked spots
-- [Seoul](https://laloo.org/seoul/): 823 public restrooms, 0 hand-picked spots
+- [Seoul](https://laloo.org/seoul/): 824 public restrooms, 0 hand-picked spots
 - [Vienna](https://laloo.org/vienna/): 805 public restrooms, 0 hand-picked spots
 - [Lyon](https://laloo.org/lyon/): 791 public restrooms, 0 hand-picked spots
 - [Istanbul](https://laloo.org/istanbul/): 293 public restrooms, 99 hand-picked spots
@@ -83,6 +83,8 @@ Key facts:
 - [Midtown Manhattan: a bathroom-friendly walk from Times Square to Central Park](https://laloo.org/routes/midtown-manhattan-bathrooms-walk/)
 - [Eiffel Tower to the Louvre: a Paris walk with bathroom stops](https://laloo.org/routes/eiffel-tower-to-louvre-bathrooms/)
 - [Istanbul's old city on foot: every toilet stop from Sultanahmet to the Spice Bazaar](https://laloo.org/routes/istanbul-old-city-toilets-sultanahmet-grand-bazaar/)
+- [Buenos Aires in 2 days: the landmarks on foot](https://laloo.org/routes/buenos-aires/landmarks-in-2-days/)
+- [Boston in 3 days: the landmarks on foot](https://laloo.org/routes/boston/landmarks-in-3-days/)
 - [Yerevan in 3 days: the landmarks on foot](https://laloo.org/routes/yerevan/landmarks-in-3-days/)
 - [Washington, DC in 3 days: the landmarks on foot](https://laloo.org/routes/washington-dc/landmarks-in-3-days/)
 - [Toronto in 3 days: the landmarks on foot](https://laloo.org/routes/toronto/landmarks-in-3-days/)
