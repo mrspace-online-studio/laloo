@@ -1,36 +1,6 @@
 {
  "queue": [
   {
-   "id": "chisinau",
-   "t": "Chișinău",
-   "name": "Chișinău",
-   "country": "MD",
-   "min_lat": 46.904,
-   "min_lng": 28.689,
-   "max_lat": 47.124,
-   "max_lng": 29.011,
-   "toilets": 104,
-   "center": 21,
-   "asked": 0,
-   "views": 582,
-   "checked": "2026-12-29"
-  },
-  {
-   "id": "graz",
-   "t": "Graz",
-   "name": "Graz",
-   "country": "AT",
-   "min_lat": 46.957,
-   "min_lng": 15.272,
-   "max_lat": 47.177,
-   "max_lng": 15.595,
-   "toilets": 252,
-   "center": 76,
-   "asked": 0,
-   "views": 221,
-   "checked": "2026-12-29"
-  },
-  {
    "id": "malacca",
    "t": "Malacca",
    "name": "Malacca",
@@ -178,6 +148,36 @@
    "center": 24,
    "asked": 1,
    "views": 292,
+   "checked": "2027-01-01"
+  },
+  {
+   "id": "houston",
+   "t": "Houston",
+   "name": "Houston",
+   "country": "US",
+   "min_lat": 29.652,
+   "min_lng": -95.496,
+   "max_lat": 29.872,
+   "max_lng": -95.243,
+   "toilets": 87,
+   "center": 6,
+   "asked": 0,
+   "views": 615,
+   "checked": "2027-01-01"
+  },
+  {
+   "id": "uppsala",
+   "t": "Uppsala",
+   "name": "Uppsala",
+   "country": "SE",
+   "min_lat": 59.748,
+   "min_lng": 17.426,
+   "max_lat": 59.968,
+   "max_lng": 17.864,
+   "toilets": 82,
+   "center": 25,
+   "asked": 0,
+   "views": 537,
    "checked": "2027-01-01"
   }
  ],
@@ -1127,6 +1127,14 @@
   "yangon": [
    "Yangon",
    276
+  ],
+  "christchurch": [
+   "Christchurch",
+   247
+  ],
+  "teotihuacan": [
+   "Teotihuacan",
+   201
   ]
  },
  "tours": {
@@ -1186,7 +1194,13 @@
   "seville/landmarks": "2027-01-01",
   "ljubljana/landmarks": "2027-01-01 gate: day 1: National Gallery to National Museum of Slovenia - Prešernova is not at walking pace",
   "mumbai/landmarks": "2027-01-01 only 0 full day from 17 places (10.9 km)",
-  "glasgow/landmarks": "2027-01-01"
+  "glasgow/landmarks": "2027-01-01",
+  "sao-paulo/landmarks": "2027-01-01 only 1 full day from 14 places ()",
+  "moscow/landmarks": "2027-01-01 gate: day 2: Ivan the Great Bell Tower comes twice; day 2: Tsar Cannon comes twice",
+  "copenhagen/landmarks": "2027-01-01",
+  "casablanca/landmarks": "2027-01-01 only 2 good places",
+  "jaipur/landmarks": "2027-01-01 only 0 full day from 10 places ()",
+  "warsaw/landmarks": "2027-01-01"
  },
  "opened": [
   {
@@ -1427,6 +1441,18 @@
    "id": "teotihuacan",
    "name": "Teotihuacan",
    "country": "MX",
+   "date": "2027-01-01"
+  },
+  {
+   "id": "chisinau",
+   "name": "Chișinău",
+   "country": "MD",
+   "date": "2027-01-01"
+  },
+  {
+   "id": "graz",
+   "name": "Graz",
+   "country": "AT",
    "date": "2027-01-01"
   }
  ]
