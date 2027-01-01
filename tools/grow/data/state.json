@@ -1,36 +1,6 @@
 {
  "queue": [
   {
-   "id": "christchurch",
-   "t": "Christchurch",
-   "name": "Christchurch",
-   "country": "NZ",
-   "min_lat": -43.64,
-   "min_lng": 172.469,
-   "max_lat": -43.42,
-   "max_lng": 172.773,
-   "toilets": 267,
-   "center": 37,
-   "asked": 0,
-   "views": 404,
-   "checked": "2026-12-29"
-  },
-  {
-   "id": "teotihuacan",
-   "t": "Teotihuacan",
-   "name": "Teotihuacan",
-   "country": "MX",
-   "min_lat": 19.582,
-   "min_lng": -98.961,
-   "max_lat": 19.802,
-   "max_lng": -98.727,
-   "toilets": 15,
-   "center": 10,
-   "asked": 0,
-   "views": 590,
-   "checked": "2026-12-29"
-  },
-  {
    "id": "chisinau",
    "t": "Chișinău",
    "name": "Chișinău",
@@ -179,6 +149,36 @@
    "asked": 0,
    "views": 294,
    "checked": "2026-12-31"
+  },
+  {
+   "id": "dusseldorf",
+   "t": "Düsseldorf",
+   "name": "Düsseldorf",
+   "country": "DE",
+   "min_lat": 51.123,
+   "min_lng": 6.608,
+   "max_lat": 51.343,
+   "max_lng": 6.959,
+   "toilets": 312,
+   "center": 42,
+   "asked": 1,
+   "views": 583,
+   "checked": "2027-01-01"
+  },
+  {
+   "id": "cambridge",
+   "t": "Cambridge",
+   "name": "Cambridge",
+   "country": "GB",
+   "min_lat": 52.095,
+   "min_lng": -0.058,
+   "max_lat": 52.315,
+   "max_lng": 0.301,
+   "toilets": 75,
+   "center": 24,
+   "asked": 1,
+   "views": 292,
+   "checked": "2027-01-01"
   }
  ],
  "rejected": {
@@ -1119,6 +1119,14 @@
   "toulouse": [
    "Toulouse",
    269
+  ],
+  "genoa": [
+   "Genoa",
+   250
+  ],
+  "yangon": [
+   "Yangon",
+   276
   ]
  },
  "tours": {
@@ -1173,7 +1181,12 @@
   "buenos-aires/landmarks": "2026-12-31",
   "boston/landmarks": "2026-12-31",
   "delhi/landmarks": "2026-12-31",
-  "stockholm/landmarks": "2026-12-31"
+  "stockholm/landmarks": "2026-12-31",
+  "munich/landmarks": "2027-01-01 gate: day 2: St Paul's church to Bavaria statue and Hall of Fame is not at walking pace",
+  "seville/landmarks": "2027-01-01",
+  "ljubljana/landmarks": "2027-01-01 gate: day 1: National Gallery to National Museum of Slovenia - Prešernova is not at walking pace",
+  "mumbai/landmarks": "2027-01-01 only 0 full day from 17 places (10.9 km)",
+  "glasgow/landmarks": "2027-01-01"
  },
  "opened": [
   {
@@ -1403,6 +1416,18 @@
    "name": "Genoa",
    "country": "IT",
    "date": "2026-12-31"
+  },
+  {
+   "id": "christchurch",
+   "name": "Christchurch",
+   "country": "NZ",
+   "date": "2027-01-01"
+  },
+  {
+   "id": "teotihuacan",
+   "name": "Teotihuacan",
+   "country": "MX",
+   "date": "2027-01-01"
   }
  ]
 }
