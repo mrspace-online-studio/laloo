@@ -1,36 +1,6 @@
 {
  "queue": [
   {
-   "id": "kosice",
-   "t": "Košice",
-   "name": "Košice",
-   "country": "SK",
-   "min_lat": 48.607,
-   "min_lng": 21.083,
-   "max_lat": 48.827,
-   "max_lng": 21.417,
-   "toilets": 107,
-   "center": 46,
-   "asked": 0,
-   "views": 223,
-   "checked": "2026-12-30"
-  },
-  {
-   "id": "astana",
-   "t": "Astana",
-   "name": "Astana",
-   "country": "KZ",
-   "min_lat": 51.057,
-   "min_lng": 71.241,
-   "max_lat": 51.277,
-   "max_lng": 71.592,
-   "toilets": 39,
-   "center": 11,
-   "asked": 0,
-   "views": 581,
-   "checked": "2026-12-30"
-  },
-  {
    "id": "sintra",
    "t": "Sintra",
    "name": "Sintra",
@@ -179,6 +149,36 @@
    "asked": 0,
    "views": 666,
    "checked": "2027-01-02"
+  },
+  {
+   "id": "fukuoka",
+   "t": "Fukuoka",
+   "name": "Fukuoka",
+   "country": "JP",
+   "min_lat": 33.473,
+   "min_lng": 130.268,
+   "max_lat": 33.693,
+   "max_lng": 130.532,
+   "toilets": 381,
+   "center": 68,
+   "asked": 0,
+   "views": 618,
+   "checked": "2027-01-02"
+  },
+  {
+   "id": "yogyakarta",
+   "t": "Yogyakarta",
+   "name": "Yogyakarta",
+   "country": "ID",
+   "min_lat": -7.911,
+   "min_lng": 110.254,
+   "max_lat": -7.691,
+   "max_lng": 110.476,
+   "toilets": 47,
+   "center": 11,
+   "asked": 0,
+   "views": 595,
+   "checked": "2027-01-02"
   }
  ],
  "rejected": {
@@ -229,6 +229,14 @@
   "Hyderabad": [
    "2026-12-31",
    "not enough toilets yet (57 in city, 0 in center)"
+  ],
+  "Santo Domingo": [
+   "2027-01-02",
+   "not enough toilets yet (16 in city, 3 in center)"
+  ],
+  "Johor Bahru": [
+   "2027-01-02",
+   "already covered by singapore"
   ]
  },
  "titles": {
@@ -1143,6 +1151,14 @@
   "graz": [
    "Graz",
    200
+  ],
+  "malacca": [
+   "Malacca",
+   504
+  ],
+  "nuremberg": [
+   "Nuremberg",
+   334
   ]
  },
  "tours": {
@@ -1211,7 +1227,10 @@
   "warsaw/landmarks": "2027-01-01",
   "brussels/landmarks": "2027-01-02 gate: day 2: Congress Column comes twice",
   "dublin/landmarks": "2027-01-02",
-  "valencia/landmarks": "2027-01-02"
+  "valencia/landmarks": "2027-01-02",
+  "helsinki/landmarks": "2027-01-02",
+  "tallinn/landmarks": "2027-01-02 only 1 full day from 10 places ()",
+  "seattle/landmarks": "2027-01-02"
  },
  "opened": [
   {
@@ -1476,6 +1495,18 @@
    "id": "nuremberg",
    "name": "Nuremberg",
    "country": "DE",
+   "date": "2027-01-02"
+  },
+  {
+   "id": "kosice",
+   "name": "Košice",
+   "country": "SK",
+   "date": "2027-01-02"
+  },
+  {
+   "id": "astana",
+   "name": "Astana",
+   "country": "KZ",
    "date": "2027-01-02"
   }
  ]

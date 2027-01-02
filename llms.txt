@@ -3,7 +3,7 @@
 > Laloo (laloo.org) is a free web map that helps travelers find the nearest bathroom anywhere, with no app to download. It shows public restrooms, hand-picked spots and cafés, walking directions, drinking water, and short travel stories written by real people, not AI.
 
 Key facts:
-- Covers 230 cities with their own pages; the live map works worldwide using OpenStreetMap data plus places checked by the Laloo team.
+- Covers 232 cities with their own pages; the live map works worldwide using OpenStreetMap data plus places checked by the Laloo team.
 - 12 languages, picked automatically from the phone's language. No account needed to use the map.
 - Local businesses on the way can appear as red pins with a discount code. Paid listings are always labeled.
 - Started in 2026 at a small shop on the Venice Beach boardwalk in Los Angeles, where visitors kept asking where the bathroom was.
@@ -33,7 +33,7 @@ Key facts:
 - [Delhi](https://laloo.org/delhi/): 886 public restrooms, 0 hand-picked spots
 - [Seoul](https://laloo.org/seoul/): 827 public restrooms, 0 hand-picked spots
 - [Vienna](https://laloo.org/vienna/): 804 public restrooms, 0 hand-picked spots
-- [Lyon](https://laloo.org/lyon/): 791 public restrooms, 0 hand-picked spots
+- [Lyon](https://laloo.org/lyon/): 790 public restrooms, 0 hand-picked spots
 - [Istanbul](https://laloo.org/istanbul/): 293 public restrooms, 99 hand-picked spots
 - [London](https://laloo.org/london/): 788 public restrooms, 0 hand-picked spots
 - [Kyoto](https://laloo.org/kyoto/): 769 public restrooms, 0 hand-picked spots
@@ -56,7 +56,7 @@ Key facts:
 - [Denver](https://laloo.org/denver/): 479 public restrooms, 0 hand-picked spots
 - [Sapporo](https://laloo.org/sapporo/): 478 public restrooms, 0 hand-picked spots
 - [Brisbane](https://laloo.org/brisbane/): 464 public restrooms, 0 hand-picked spots
-- [Guangzhou](https://laloo.org/guangzhou/): 460 public restrooms, 0 hand-picked spots
+- [Guangzhou](https://laloo.org/guangzhou/): 461 public restrooms, 0 hand-picked spots
 - [Izmir](https://laloo.org/izmir/): 43 public restrooms, 83 hand-picked spots
 - [Cape Town](https://laloo.org/cape-town/): 456 public restrooms, 0 hand-picked spots
 - [Auckland](https://laloo.org/auckland/): 449 public restrooms, 0 hand-picked spots
@@ -66,7 +66,7 @@ Key facts:
 - [Prague](https://laloo.org/prague/): 420 public restrooms, 0 hand-picked spots
 - [Milan](https://laloo.org/milan/): 414 public restrooms, 0 hand-picked spots
 - [Copenhagen](https://laloo.org/copenhagen/): 409 public restrooms, 0 hand-picked spots
-- [Helsinki](https://laloo.org/helsinki/): 402 public restrooms, 0 hand-picked spots
+- [Helsinki](https://laloo.org/helsinki/): 403 public restrooms, 0 hand-picked spots
 - [Lisbon](https://laloo.org/lisbon/): 393 public restrooms, 0 hand-picked spots
 - [Madrid](https://laloo.org/madrid/): 379 public restrooms, 0 hand-picked spots
 - [Hamburg](https://laloo.org/hamburg/): 370 public restrooms, 0 hand-picked spots
@@ -84,6 +84,8 @@ Key facts:
 - [Eiffel Tower to the Louvre: a Paris walk with bathroom stops](https://laloo.org/routes/eiffel-tower-to-louvre-bathrooms/)
 - [Istanbul's old city on foot: every toilet stop from Sultanahmet to the Spice Bazaar](https://laloo.org/routes/istanbul-old-city-toilets-sultanahmet-grand-bazaar/)
 - [Valencia in 3 days: the landmarks on foot](https://laloo.org/routes/valencia/landmarks-in-3-days/)
+- [Seattle in 2 days: the landmarks on foot](https://laloo.org/routes/seattle/landmarks-in-2-days/)
+- [Helsinki in 3 days: the landmarks on foot](https://laloo.org/routes/helsinki/landmarks-in-3-days/)
 - [Dublin in 3 days: the landmarks on foot](https://laloo.org/routes/dublin/landmarks-in-3-days/)
 - [Warsaw in 3 days: the landmarks on foot](https://laloo.org/routes/warsaw/landmarks-in-3-days/)
 - [Seville in 2 days: the landmarks on foot](https://laloo.org/routes/seville/landmarks-in-2-days/)
@@ -121,4 +123,3 @@ Key facts:
 - [Hanoi in 2 days: the landmarks on foot](https://laloo.org/routes/hanoi/landmarks-in-2-days/)
 - [Chicago in 3 days: the landmarks on foot](https://laloo.org/routes/chicago/landmarks-in-3-days/)
 - [Bangkok in 3 days: the landmarks on foot](https://laloo.org/routes/bangkok/landmarks-in-3-days/)
-- [Amsterdam in 3 days: the landmarks on foot](https://laloo.org/routes/amsterdam/landmarks-in-3-days/)
