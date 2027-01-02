@@ -1,36 +1,6 @@
 {
  "queue": [
   {
-   "id": "malacca",
-   "t": "Malacca",
-   "name": "Malacca",
-   "country": "MY",
-   "min_lat": 2.096,
-   "min_lng": 102.146,
-   "max_lat": 2.316,
-   "max_lng": 102.366,
-   "toilets": 43,
-   "center": 29,
-   "asked": 0,
-   "views": 481,
-   "checked": "2026-12-30"
-  },
-  {
-   "id": "nuremberg",
-   "t": "Nuremberg",
-   "name": "Nuremberg",
-   "country": "DE",
-   "min_lat": 49.34,
-   "min_lng": 10.914,
-   "max_lat": 49.56,
-   "max_lng": 11.253,
-   "toilets": 210,
-   "center": 53,
-   "asked": 0,
-   "views": 446,
-   "checked": "2026-12-30"
-  },
-  {
    "id": "kosice",
    "t": "Košice",
    "name": "Košice",
@@ -179,6 +149,36 @@
    "asked": 0,
    "views": 537,
    "checked": "2027-01-01"
+  },
+  {
+   "id": "ahmedabad",
+   "t": "Ahmedabad",
+   "name": "Ahmedabad",
+   "country": "IN",
+   "min_lat": 22.916,
+   "min_lng": 72.46,
+   "max_lat": 23.136,
+   "max_lng": 72.699,
+   "toilets": 54,
+   "center": 9,
+   "asked": 0,
+   "views": 430,
+   "checked": "2027-01-02"
+  },
+  {
+   "id": "aarhus",
+   "t": "Aarhus",
+   "name": "Aarhus",
+   "country": "DK",
+   "min_lat": 56.04,
+   "min_lng": 10.02,
+   "max_lat": 56.26,
+   "max_lng": 10.414,
+   "toilets": 156,
+   "center": 64,
+   "asked": 0,
+   "views": 666,
+   "checked": "2027-01-02"
   }
  ],
  "rejected": {
@@ -1135,6 +1135,14 @@
   "teotihuacan": [
    "Teotihuacan",
    201
+  ],
+  "chisinau": [
+   "Chișinău",
+   284
+  ],
+  "graz": [
+   "Graz",
+   200
   ]
  },
  "tours": {
@@ -1200,7 +1208,10 @@
   "copenhagen/landmarks": "2027-01-01",
   "casablanca/landmarks": "2027-01-01 only 2 good places",
   "jaipur/landmarks": "2027-01-01 only 0 full day from 10 places ()",
-  "warsaw/landmarks": "2027-01-01"
+  "warsaw/landmarks": "2027-01-01",
+  "brussels/landmarks": "2027-01-02 gate: day 2: Congress Column comes twice",
+  "dublin/landmarks": "2027-01-02",
+  "valencia/landmarks": "2027-01-02"
  },
  "opened": [
   {
@@ -1454,6 +1465,18 @@
    "name": "Graz",
    "country": "AT",
    "date": "2027-01-01"
+  },
+  {
+   "id": "malacca",
+   "name": "Malacca",
+   "country": "MY",
+   "date": "2027-01-02"
+  },
+  {
+   "id": "nuremberg",
+   "name": "Nuremberg",
+   "country": "DE",
+   "date": "2027-01-02"
   }
  ]
 }
